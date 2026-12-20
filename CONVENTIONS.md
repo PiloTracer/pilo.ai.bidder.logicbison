@@ -1,0 +1,53 @@
+# Bidder OS — Framework Conventions
+
+## Naming conventions
+
+### Skills
+- Format: `{prefix}-{role}` in **kebab-case** (lowercase ASCII, hyphens).
+- Bidder OS prefix: `bidder-` (e.g. `bidder-profile`, `bidder-intake`, `bidder-offer`).
+- Platform presence: `platforms/<platform>/<profile-id>/` under `.work.bidder/` (`profile-copy.md`, `listings.md`, `setup-checklist.md`, `claims-map.md`), ledger `platforms/README.md`.
+- System skills: `bidder-session`, `bidder-bootstrap`, `bidder-deploy-basic`, `bidder-director` (meta-orchestrator).
+- Every skill lives at `skills/<id>/skill.md` with YAML frontmatter (`name`, `description`).
+
+### Documents
+- Profiles: `profiles/<profile-id>/PROFILE.md` under `.work.bidder/`, with `evidence/` beside it. Profile ids are kebab-case (`senior-backend`, `data-ml-ops`).
+- Opportunity briefs: `opportunities/<opp-id>/brief.md`. Opp ids: `<platform>-<YYYYMMDD>-<slug>` (e.g. `upwork-20261220-erp-sync`). Platform tokens are canonical slugs: `upwork | freelancer | fiverr | malt | peopleperhour | workana | guru | contra | truelancer | twine | generic` (registry: `concepts/platform-adaptation/README.md`).
+- Plans: `plans/plan_<topic>.md`, plus `NEXT.md` / `UNKNOWNS.md`.
+- Research: `research/research_<topic>.md`.
+- Drafts (pre-opportunity material): `drafts/draft_<topic>.md`.
+- Reports of record: `reports/YYYYMMDD-<topic>.md`.
+
+**Plan vs report (binding).** A **plan** is forward-looking and gets superseded: `plans/plan_<topic>.md` with a Status header. A **report** records work already measured and is never rewritten: `reports/YYYYMMDD-<topic>.md`; a follow-up writes a new dated file.
+
+### Project memory (`.work.bidder/`)
+- `gates.md` — readiness ledger (authoritative gate state)
+- `profiles/` — operator profiles + evidence
+- `platforms/` — public presence per platform (profile copy, listings) + presence ledger
+- `opportunities/` — one dir per opportunity (`brief.md`, `source/`, `fit.md`, `offer/`)
+- `opportunities/tracker.md` — the stage ledger across all opportunities
+- `context/HANDOFF.md` — session handoff
+- `plans/NEXT.md` — next actions
+- `plans/UNKNOWNS.md` — open questions
+- `reference/PLATFORM_NOTES.md` — per-platform submission norms learned in practice
+- `research/`, `drafts/`, `reports/` — as above
+
+### Commit messages
+- `BID-<n>: description` when a task ref is known, else `type: description` (`feat`, `fix`, `docs`, `chore`).
+- Never commit with `type:` format when a ref is known or could reasonably be asked for.
+- No `Co-authored-by:` trailers and no agent attribution.
+
+## Core operating principles
+
+1. **Profile before pitch.** No offer is generated from thin air; every offer is built from a certified profile's capabilities and evidence.
+2. **Evidence over opinion.** Every capability claim cites an evidence path; every outcome claim is tagged `measured` | `estimated` | `assumption` | `unknown`.
+3. **One operator, many profiles.** Profiles partition the operator's work (e.g. by domain or seniority). An opportunity bids from exactly one profile per bid.
+4. **Creative, never fictional.** When a profile doesn't literally fit, bridge from transferable capabilities and frame gaps honestly. Inventing proof is always a stop condition.
+5. **Platform-adapted.** Offer length, structure, tone, and pricing presentation follow `standards/20261220-OFFER-STANDARD.md` § Platform adaptation.
+6. **Truth before speed.** Never claim completion when the tracker shows gaps; demote stale gates.
+
+## Gate discipline
+
+- The only **global** gate is `profiles-ready`, promoted solely by `@bidder-profile audit`.
+- Opportunities advance through a **stage machine** recorded in `opportunities/tracker.md`: `captured → qualified → drafted → submitted → won | lost | passed`. Each stage has one promoting skill (see `standards/20261220-BIDDER-CONVENTIONS.md`).
+- Gated skills read `gates.md` and the tracker in their own I0 pre-check; they do not rely on `bidder-director` having checked first.
+- A gate/stage that no longer holds is demoted, never left stale. `@bidder-review status` reconciles the ledger.

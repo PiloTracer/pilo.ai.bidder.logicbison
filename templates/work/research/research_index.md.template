@@ -1,0 +1,14 @@
+# Research index
+
+> One row per research file (`research_<topic>.md`). Research feeds profile proof
+> points, platform notes, and match scoring — never invented into a profile
+> without evidence.
+
+| File | Topic | Date | Feeds | Status |
+|------|-------|------|-------|--------|
+| <research_topic.md> | <topic> | <YYYY-MM-DD> | <profile id / platform note / fit rubric> | <current/superseded> |
+
+## Next action
+
+Run `@bidder-review monthly` to surface research that should feed profile updates
+or platform notes — or add a `research_<topic>.md` file here first.

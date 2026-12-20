@@ -1,0 +1,17 @@
+# Reports — records of work
+
+> Reports record work already measured and are **never rewritten**: one dated file
+> per report (`YYYYMMDD-<topic>.md`); a follow-up writes a new dated file. This is
+> the binding plan-vs-report split (see `standards/20261220-BIDDER-CONVENTIONS.md`).
+
+| File | Date | Subject | Outcome tags used |
+|------|------|---------|-------------------|
+| <YYYYMMDD-topic.md> | <YYYY-MM-DD> | <subject> | <measured/estimated/assumption/unknown> |
+
+**Conventions:** outcome claims carry `measured | estimated | assumption | unknown`
+tags; quantitative claims cite the evidence they were measured from; client-identifying
+data stays out of reports unless the operator explicitly cleared it.
+
+## Next action
+
+Run `@bidder-review weekly` — its retro output lands here as a dated report.

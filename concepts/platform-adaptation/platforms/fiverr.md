@@ -1,0 +1,75 @@
+# Platform dossier — Fiverr (`fiverr`)
+
+> **Knowledge base as of 2026-12-20.** Briefs mechanics `checked 2026-12-20` against https://help.fiverr.com/hc/en-us/articles/4415608857745 (the official page is thin; seller-side matching details partly rest on community sources). Everything else not live-verified: fees, levels, and gig limits carry `estimated` tags — verify at https://help.fiverr.com/ before relying on them. Dated entries in a consumer project's `reference/PLATFORM_NOTES.md` override this dossier. Registry: `concepts/platform-adaptation/README.md`.
+
+## Model & mechanics
+
+Motions: **listing** (primary) · **inbound**. Fiverr is a **gig marketplace**: the seller publishes productized services ("gigs") and buyers purchase them. There is **no open job board to bid on**. Work arrives three ways:
+
+1. **Gig orders** — a buyer buys a package as listed.
+2. **Messages → custom offer** — a buyer messages first; the seller replies and sends a custom offer (scope, price, delivery days, revisions).
+3. **Briefs** — a buyer posts a project brief; Fiverr matches it to sellers whose gigs fit, and invited sellers may send a tailored offer (a buyer receives up to ~5 offers). Sellers cannot browse and pick briefs freely; invitations depend on gig relevance and seller standing (`checked 2026-12-20`; matching rules `estimated`).
+
+So on Fiverr **the listing is the offer**. Without good gigs, nothing reaches the pipeline.
+
+## Platform profile & listings
+
+- **Seller profile:** display name, photo, one-line description, about text, languages, skills, education/certifications (only held ones), portfolio.
+- **Gig** (one per productized service; several gigs per seller):
+  - Title — "I will …" form, keyword-first, short (`estimated` limit ~80 characters).
+  - Category + subcategory + search tags (`estimated` up to 5).
+  - **Three packages** (Basic / Standard / Premium): deliverables, delivery days, revisions, price. Optional extras (faster delivery, add-ons).
+  - Description (`estimated` limit ~1,200 characters) + FAQ.
+  - Requirements: what the buyer must provide before work starts — this is the scope shield on Fiverr.
+  - Gallery: images, an optional short video, PDFs (`estimated` limits).
+- **Seller levels** (New → Level 1 → Level 2 → Top Rated; Fiverr Pro by application) gate visibility and brief invitations (`estimated`).
+
+## Search & discovery
+
+No job search for sellers. Discovery means: buyers find the gig through Fiverr search and categories; the seller watches the **Inbox** (messages), the **Briefs** tab (invitations), and gig analytics (impressions, clicks, conversion). Fix weak gigs from analytics, not from guesses.
+
+## Bidding & proposal grammar
+
+- **Custom offer / brief offer:** short — 60–150 words of description plus the structured fields (price, delivery days, revisions, what's included). Mirror the buyer's words, restate the deliverable, name what's not included.
+- **First reply to a message:** fast and specific; ask the 1–2 questions that change price or scope.
+- No cover-letter culture; long proposals read as off-platform style.
+
+## Pricing presentation
+
+- Packages are **listed prices**: each tier is a point inside the profile's posture band for that engagement type. Basic is never below the floor **net of Fiverr's seller fee**.
+- Custom offers: price from the band; extras priced, never thrown in.
+- Flexibility = a smaller package, not a discount.
+
+## Client-quality signals
+
+Buyer's order history and reviews given (visible in some flows) · whether requirements are concrete · whether the buyer asks for "a sample first" (free work) · urgency vs budget realism.
+
+## Costs & fees (volatile — `estimated`)
+
+- Seller fee: ~20% of each order, including tips (`estimated` — verify at https://help.fiverr.com/).
+- Buyer service fee is charged on top to the buyer (`estimated`).
+- Revenue clearance delay before withdrawal (`estimated` ~7–14 days by level).
+- Responding to Briefs does not count toward response rate (`checked 2026-12-20`).
+
+## API
+
+No public seller API documented (`estimated`). Work is operator-driven from the seller dashboard.
+
+## Red flags
+
+- Requests to communicate or pay outside Fiverr (also a terms violation that can suspend the account).
+- "Do a free sample to prove yourself."
+- Buyer stuffing a custom scope into the Basic package price.
+- Unlimited revisions requested; vague requirements followed by many revision requests.
+- Review-for-discount offers.
+
+## Bidder OS adaptation rules
+
+- **Presence:** each gig maps to **one capability cluster** in the certified profile with evidence; package tiers come from the pricing posture band. A gig without evidence behind it is not written. Requirements + "not included" carry the scope shield.
+- **Intake:** record the channel — `order` (as listed, no offer needed), `message` (custom offer), or `brief` (invited brief). Motion: `listing` for orders, `inbound` for messages and briefs.
+- **Match:** competition intensity reads as the brief's offer cap (~5) and level gating, not as a bid list. Gig orders as listed skip match unless the buyer asks for scope changes.
+- **Offer:** inbound shape — custom-offer text + structured fields (`pricing.md` holds price, delivery days, revisions, extras). `claims-map.md` and the scope shield stay in the package even though the client-facing text is short.
+
+## Next action
+
+None — reference dossier. Dated overrides live in a consumer project's `reference/PLATFORM_NOTES.md`; `@bidder-review monthly` proposes new entries from win/loss evidence.

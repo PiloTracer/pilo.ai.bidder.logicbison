@@ -1,0 +1,66 @@
+---
+name: bidder-review
+description: >-
+  Retrospective and ledger reconciliation. Modes: weekly (reconcile the
+  opportunity tracker, update win/loss stats, extract lessons into
+  profile-update suggestions), monthly (audit past passes and bridges
+  against outcomes — were the calls right?), status (reconcile: demote
+  stages/gates whose evidence is missing, then report ledger health,
+  stage counts, stale drafts). Requires at least
+  one tracker row beyond `captured` for weekly/monthly.
+---
+
+# bidder-review
+
+**Purpose:** Close the loop. Bids that were sent, won, or lost are data: they tell you which bridges worked, which passes were wrong, and what to feed back into `@bidder-profile update`. Without this, the system optimizes blind.
+
+Honors the **operator handoff contract** (`skills/SKILL_DEPENDENCIES.md`) and the **document clarity contract** (reports are dated records, never rewritten).
+
+---
+
+## I0 — Pre-check
+
+`opportunities/tracker.md` must have ≥1 row with stage beyond `captured` (drafted/submitted/won/lost/passed with an outcome note). Missing → status still runs; weekly/monthly redirect with the reason.
+
+---
+
+## weekly
+
+1. **Reconcile the ledger:** for each row, verify evidence matches the stage (a `drafted` row needs an `offer/` package; a `submitted` row needs a date note; a `won/lost` row needs an outcome note). Demote stages whose evidence vanished.
+2. **Stats:** offers sent this week, win/loss/pending, pass count, bridge-bid count, and the **funnel** per platform from the tracker `Response` column — reply rate, interview rate, close rate (`concepts/winning-playbook/README.md` §1). State sample sizes; below ~5 submitted offers on a platform, call the rate noise.
+3. **Lessons:** for each outcome, one line — what worked, what didn't, which profile/bridge was involved.
+4. **Profile feedback:** suggestions for `@bidder-profile update` (e.g. "bridge pattern A won 2/2 — add to voice/proof points"; "passed on budget floor 3× — raise floor"). Suggestions are advisory; the operator approves via the contract close.
+5. Write `reports/YYYYMMDD-weekly-review.md` (clarity contract); update UNKNOWNS.md with new questions only.
+6. Reconcile `gates.md`: demote `profiles-ready` if its evidence no longer holds.
+
+## monthly
+
+1. **Pass audit:** every `passed` row from the last month — re-score it against what actually happened in similar markets (client data available). Wrong passes get flagged; right passes get confirmed.
+2. **Bridge audit:** every bridge-bid — outcome per bridge pattern; which patterns earn promotion into `concepts/opportunity-fit/README.md` (via a `reports/` note the operator can adopt).
+3. **Tactic audit:** reply/win rates grouped by the tactic IDs in each offer's `claims-map.md` § Tactics used (playbook §8). Report which tactics co-occur with replies and wins, with sample sizes; recommend adopt / keep testing / drop. Never claim causation from a handful of offers.
+4. **Presence check:** inbound volume per platform (invites, briefs, quote requests, orders captured) vs the presence ledger — platforms with live presence but no inbound get a `@bidder-presence review` suggestion.
+5. **Posture check:** pricing posture vs observed win/loss at price points; capacity vs submission volume.
+6. Write `reports/YYYYMMDD-monthly-review.md`.
+
+## status
+
+Reconcile, then report. This is the mode the standards name as the reconciler (`standards/20261220-BIDDER-CONVENTIONS.md` § Lifecycle), so it is **not** read-only:
+
+1. Demote any tracker stage whose evidence is missing (`qualified` without `fit.md` → `captured`; `drafted` without `offer/` → `qualified`) and any `profiles-ready` PASS whose cited profile no longer exists. Each demotion is one line in the report with the evidence path checked.
+2. Report: gate ledger (PASS/NOT MET per gate), tracker stage counts, stale drafts (>14 days in `drafted` without submission note), profiles with `stale` audit state, presence rows that are `drafted` but not `live`.
+3. No report file is written; demotions are the only writes.
+
+---
+
+## Hard rules
+
+- Reports are records: never rewrite a past report; a correction is a new dated report.
+- Demotion is mandatory when evidence is missing — a stale PASS is worse than no gate.
+- Lesson suggestions never auto-apply to profiles; they are proposals for `@bidder-profile update`.
+- Client PII stays out of reports (use opp-ids).
+
+## Anti-patterns
+
+- Weekly stats without ledger reconciliation (stats built on stale stages).
+- Rewriting last month's report.
+- Turning lessons into profile edits without operator approval.

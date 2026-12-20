@@ -1,0 +1,81 @@
+# ---------------------------------------------------------------
+# Secrets — never commit (see .cursorrules: "Commit secrets")
+# Matches these folders at any depth.
+# ---------------------------------------------------------------
+secrets/
+secret/
+.secrets/
+.secret/
+
+# Environment files (keep shareable examples)
+.env
+.env.*
+*.env
+!.env.example
+!.env.sample
+!.env.template
+
+# Keys and credentials
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+*.keystore
+id_rsa*
+id_ed25519*
+credentials.json
+service-account*.json
+.netrc
+.npmrc
+.pypirc
+
+# ---------------------------------------------------------------
+# Temporary folders — matched at any depth
+# ---------------------------------------------------------------
+tmp/
+temp/
+.tmp/
+.temp/
+
+# Temporary / backup files
+*.tmp
+*.temp
+*.bak
+*.swp
+*.swo
+*~
+.#*
+
+# ---------------------------------------------------------------
+# Logs
+# ---------------------------------------------------------------
+*.log
+logs/
+
+# ---------------------------------------------------------------
+# OS junk
+# ---------------------------------------------------------------
+.DS_Store
+._*
+Thumbs.db
+desktop.ini
+
+# ---------------------------------------------------------------
+# Editors / IDEs (local settings only)
+# ---------------------------------------------------------------
+.vscode/*
+!.vscode/extensions.json
+.idea/
+*.code-workspace
+.claude/settings.local.json
+
+# ---------------------------------------------------------------
+# Tooling caches
+# ---------------------------------------------------------------
+node_modules/
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.cache/

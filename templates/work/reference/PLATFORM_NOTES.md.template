@@ -1,0 +1,31 @@
+# PLATFORM_NOTES — learned-in-practice submission norms
+
+> Dated entries recorded here **override** `standards/20261220-OFFER-STANDARD.md`
+> § Platform adaptation for the noted platform. `@bidder-offer` loads this file at
+> write time; `@bidder-review monthly` proposes new entries from win/loss evidence.
+> Baseline norms and per-platform dossiers live in the framework at
+> `concepts/platform-adaptation/` (registry + `platforms/<platform>.md`).
+
+| Platform | Slug | Baseline norm (framework) | Local override (dated) | Evidence |
+|----------|------|---------------------------|------------------------|----------|
+| Upwork | `upwork` | `concepts/platform-adaptation/platforms/upwork.md` | <none yet> | — |
+| Freelancer | `freelancer` | `concepts/platform-adaptation/platforms/freelancer.md` | <none yet> | — |
+| Fiverr | `fiverr` | `concepts/platform-adaptation/platforms/fiverr.md` | <none yet> | — |
+| Malt | `malt` | `concepts/platform-adaptation/platforms/malt.md` | <none yet> | — |
+| Workana | `workana` | `concepts/platform-adaptation/platforms/workana.md` | <none yet> | — |
+| PeoplePerHour | `peopleperhour` | `concepts/platform-adaptation/platforms/peopleperhour.md` | <none yet> | — |
+| Guru | `guru` | `concepts/platform-adaptation/platforms/guru.md` | <none yet> | — |
+| Truelancer | `truelancer` | `concepts/platform-adaptation/platforms/truelancer.md` | <none yet> | — |
+| Contra | `contra` | `concepts/platform-adaptation/platforms/contra.md` | <none yet> | — |
+| Twine | `twine` | `concepts/platform-adaptation/platforms/twine.md` | <none yet> | — |
+
+## Entry format (binding)
+
+One dated row per observation: `<YYYY-MM-DD> — <what was observed> → <norm change>`
+with evidence (a submitted offer path, client feedback, or a tracker outcome).
+Norms without evidence stay in the framework dossiers, not here.
+
+## Next action
+
+Run `@bidder-intake ingest - <job post>` on your first opportunity; its platform slug
+selects the dossier `@bidder-offer` will adapt to.

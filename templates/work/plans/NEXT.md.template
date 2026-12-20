@@ -1,0 +1,16 @@
+# NEXT — tactical next actions
+
+> Ordered list. Item 1 is what to do next. Superseded by refresh, never appended
+> forever — completed items move to the session's HANDOFF, not here.
+
+| # | Action | Command | Blocked by |
+|---|--------|---------|------------|
+| 1 | <next action> | `<command>` | <gate/stage or `—`> |
+
+## Active phase
+
+<one line: e.g. "Building first profile" / "Scoring in-flight opportunities" / "Drafting offers">
+
+## Next action
+
+Work item 1 above, or run `@bidder-session start` to load fresh context.

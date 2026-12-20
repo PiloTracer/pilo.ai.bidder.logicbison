@@ -1,0 +1,23 @@
+# Opportunity tracker — stage ledger
+
+> Stage machine per opportunity: `captured → qualified → drafted → submitted → won | lost | passed`.
+> One writer per stage (see `standards/20261220-BIDDER-CONVENTIONS.md`); the operator may
+> record outcomes and submission dates here directly. Stale rows are demoted by
+> `@bidder-review status`, never left as-is.
+
+| Opp id | Platform | Motion | Stage | Response | Profile | Bid mode | Budget signal | Score | Next action | Notes |
+|--------|----------|--------|-------|----------|---------|----------|---------------|-------|-------------|-------|
+| <platform>-<YYYYMMDD>-<slug> | <platform or generic> | <bid/inbound/listing> | captured | — | — | — | <stated range or `unknown`> | — | `@bidder-match score <opp-id>` | <one line> |
+
+**Platform slugs (canonical):** `upwork | freelancer | fiverr | malt | peopleperhour | workana | guru | contra | truelancer | twine | generic`.
+
+**Motion tokens (exact):** `bid`, `inbound`, `listing` (`concepts/platform-adaptation/README.md` § Sales motions).
+
+**Response tokens (exact; operator-written after submission):** `none`, `viewed`, `replied`, `interview` — the funnel `@bidder-review` measures (`concepts/winning-playbook/README.md` §1). Note follow-ups in Notes as `followup <YYYY-MM-DD>`.
+
+**Stage tokens (exact):** `captured`, `qualified`, `drafted`, `submitted`, `won`, `lost`, `passed`.
+Trailing commentary is fine; an empty cell or `Draft` is not a stage.
+
+## Next action
+
+For the oldest `captured` row above, run `@bidder-match score <opp-id>` (or `@bidder-session start` if context is stale).

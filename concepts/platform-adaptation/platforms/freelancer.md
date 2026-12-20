@@ -1,0 +1,68 @@
+# Platform dossier — Freelancer (`freelancer`)
+
+> **Knowledge base as of 2026-12-20.** Fees `checked 2026-12-20` by web search (sources noted inline); the rest not live-verified against platform documentation. Volatile facts — fees, subscription tiers, API availability — carry `estimated` tags: verify at https://www.freelancer.com/support before relying on them. Dated entries in a consumer project's `reference/PLATFORM_NOTES.md` override this dossier. Registry: `concepts/platform-adaptation/README.md`.
+
+## Model & mechanics
+
+Motions: **bid (primary; contests secondary)** (see registry § Sales motions).
+
+Projects are structured as **milestones**: the client posts a project, freelancers bid, and the awarded project advances milestone by milestone. Bids are submitted on a **public bid board** — bid amount and delivery time are first-class fields visible to the client and to every other bidder. Separately, **contests** exist: the client posts spec work, freelancers submit unsolicited solutions, and one winner takes the prize (unpaid until won).
+
+## Platform profile & listings
+
+What must be live before the first offer (`@bidder-presence write freelancer` drafts it):
+
+- **Headline** + **summary** (keyword-first), **hourly rate** (public), **skills** (`estimated` limit depends on membership tier), **portfolio**, education, certifications actually held.
+- **Verifications**: email, phone, payment, identity ("KYC") badges raise trust and are visible on every bid (`estimated`).
+- **Freelancer exams/certifications** (paid, platform-run) add badges — optional; never claim one not passed.
+- Bid quota per month depends on membership (free tier limited, `estimated`); paid memberships also add skills slots.
+- No reviews yet → bid on small, fast projects first; the public review count drives later awards.
+
+## Search & discovery
+
+- Project search filtered by your **skills** (the feed only shows projects matching selected skills — choose them deliberately), project type (fixed/hourly), budget, client country, and **"verified payment"**.
+- Turn on notifications for new projects in your skills: early bids get read; bid #80 rarely does.
+- Contests listing is separate — see the match rule below.
+
+## Bidding & proposal grammar
+
+- Bid = amount + delivery time + cover letter; all three render on the public board.
+- Because the board is public, **price is public** — competitors see it. Outcome framing beats feature lists: what the client gets, by when.
+- Milestone structure is expected: the bid should preview how the work splits.
+
+## Pricing presentation
+
+- **Milestone table mandatory** in the offer package: deliverable · payment · acceptance criteria per milestone.
+- Bid amount never below the profile's walk-away floor; price from the posture band, never from the client's budget ceiling.
+- Flexibility offered as scope change, not discount.
+
+## Client-quality signals
+
+Payment verified · client's awarded-project history · rating · whether the post is a project or a contest · milestone structure that pays sensibly against delivery.
+
+## Costs & fees (volatile — `estimated`)
+
+- Project fee: **10% of each payment, minimum $5** on fixed-price and hourly; paid memberships reduce the fixed-price fee (reported ~3–5%) but not hourly (`checked 2026-12-20` — https://www.freelancer.com/feesandcharges; tier numbers vary by source).
+- Bids: free accounts get a small monthly allowance (reported 6/month) and need a minimum account balance to bid; paid tiers raise it (Basic ~50/month) (`checked 2026-12-20`, `estimated` counts).
+- Client fee is separate (~3%) and not your cost.
+
+## API
+
+REST API v4 with public developer docs — the most open of the registry's platforms (`estimated`) — see https://developer.freelancer.com/. v0.1 discovery is operator-driven via https://www.freelancer.com/jobs/; no skill fetches listings automatically.
+
+## Red flags
+
+- Budget-pressure posts ("budget: $30–50" for professional scope).
+- Contests used as free-labor pipelines.
+- "Test task" asks before award that are unpaid and unscoped.
+- Milestone structures that front-load all payment against late delivery.
+
+## Bidder OS adaptation rules
+
+- **Intake:** note the milestone structure and the visible bid fields (amount + timeline are public).
+- **Match:** **contests = pass by default** — operator opt-in only as a deliberate portfolio play; competition intensity reads bid-board crowding.
+- **Offer:** milestone table mandatory; outcome framing; bid amount never below the floor; public-board awareness — never price against the client's ceiling.
+
+## Next action
+
+None — reference dossier. Dated overrides live in a consumer project's `reference/PLATFORM_NOTES.md`; `@bidder-review monthly` proposes new entries from win/loss evidence.

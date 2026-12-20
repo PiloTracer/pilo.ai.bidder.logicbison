@@ -1,0 +1,33 @@
+# HANDOFF — session bookmark
+
+> Quoted from the operator's words, dated. Status line and needs stay current;
+> history below is append-only per session.
+
+**Goal:** <one line — what this session is for>
+**Status:** Closed <YYYY-MM-DD> — <what changed>
+**Needs:** <decision/review required, or none>
+
+## Current session
+
+| Field | Value |
+|-------|-------|
+| Session | <open/closed> <date> |
+| Scope | <what this session touched> |
+| Gate state | <profiles-ready state at open> |
+| Commit | <SHA or `none — nothing committed`> |
+
+## Pending
+
+| Item | Where it lives | Next move |
+|------|----------------|-----------|
+| <opportunity or profile item> | <path> | <command> |
+
+## Key decisions
+
+| Date | Decision | Where recorded |
+|------|----------|----------------|
+| <YYYY-MM-DD> | <one line> | <path> |
+
+## Next action
+
+Run `@bidder-session start` to open the next session.

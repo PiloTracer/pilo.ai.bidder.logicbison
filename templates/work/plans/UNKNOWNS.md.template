@@ -1,0 +1,13 @@
+# UNKNOWNS — open questions and blocked decisions
+
+> One entry per open question. Each entry names who or what can resolve it and
+> what is blocked until then. Resolved entries are removed (the resolution lives
+> in the document they unblocked), not kept as history.
+
+| # | Question | Raised | Blocks | Resolution path |
+|---|----------|--------|--------|-----------------|
+| 1 | <question> | <YYYY-MM-DD> | <what is blocked> | <who/what resolves it> |
+
+## Next action
+
+Answer or resolve item 1; run `@bidder-session close` to refresh this list.

@@ -1,0 +1,146 @@
+# Skill Dependencies & Prerequisite Gates
+
+## Gate model
+
+Bidder OS has **one global gate** and **one per-opportunity stage machine**.
+
+```text
+bidder-bootstrap init          (scaffold only — no gates)
+       │
+       ▼
+bidder-profile create/update   ← reads operator material (docs, repos, PDFs, notes)
+       │
+       │  Produces: profiles/<id>/PROFILE.md + evidence/
+       ▼
+bidder-profile audit           ONLY writer of the global gate
+       │
+       │  Gate: profiles-ready  (≥1 profile passes the profile-standard audit)
+       ▼
+bidder-presence plan/write     requires profiles-ready
+       │
+       │  Produces: plans/plan_presence.md · platforms/<platform>/<profile-id>/ · presence ledger (drafted → live by operator)
+       ▼
+bidder-intake ingest           ungated — capture can happen before profiles exist
+       │
+       │  Produces: opportunities/<opp-id>/brief.md · stage: captured
+       ▼
+bidder-match score/decide      requires profiles-ready
+       │
+       │  Produces: fit.md · stage: qualified (bid) | passed
+       ▼
+bidder-offer write             requires profiles-ready + stage ≥ qualified
+       │
+       │  Produces: offer/ package · stage: drafted
+       ▼
+operator submits               stage: submitted (logged in tracker.md)
+       │
+       ▼
+bidder-review weekly/monthly   requires ≥1 tracked row beyond captured
+       │
+       └── feeds back into bidder-profile update (win/loss lessons)
+```
+
+### Ungated by design
+
+`bidder-session`, `bidder-bootstrap`, `bidder-deploy-basic`, `bidder-intake`, every skill's `status` mode, and `bidder-director` routing run without a gate. Intake is ungated so an opportunity is never lost while a profile is still being built; match/offer then catch up.
+
+## Global gate ledger
+
+| Gate | Ledger location | Promoted by (only writer) | Evidence required |
+|------|-----------------|---------------------------|-------------------|
+| `profiles-ready` | `.work.bidder/gates.md` | `@bidder-profile audit` | ≥1 `profiles/<id>/PROFILE.md` with every capability row citing an evidence path that resolves, proof points dated, pricing posture filled |
+
+A gate counts as met only when its `**Status:**` value starts with the word `PASS`. Demotion is mandatory: `@bidder-profile audit` demotes `profiles-ready` when the evidence no longer holds, and `@bidder-review status` reconciles the ledger.
+
+## Opportunity stage machine
+
+Recorded per opportunity in `.work.bidder/opportunities/tracker.md`:
+
+```text
+captured → qualified → drafted → submitted → won | lost | passed
+```
+
+| Stage | Promoted by (only writer) | Evidence |
+|-------|---------------------------|----------|
+| `captured` | `@bidder-intake ingest` | `opportunities/<opp-id>/brief.md` exists with source material in `source/` |
+| `qualified` | `@bidder-match decide - bid` (or `bridge-bid`) | `fit.md` exists with a fit score and, for bridge-bid, at least one honest bridge |
+| `drafted` | `@bidder-offer write` (or `revise`) | `offer/` package exists and passes the offer-standard coherence audit |
+| `submitted` | operator (tracker edit or stated to `@bidder-review`) | tracker row notes submission date/platform |
+| `won` / `lost` / `passed` | operator, reconciled by `@bidder-review weekly` | outcome note in tracker row |
+
+The operator may edit the tracker directly; skills reconcile rather than overwrite. A stale stage is demoted by `@bidder-review status`, never left as-is.
+
+## Two-layer enforcement
+
+Every gated skill self-verifies the ledger in its own I0 pre-check, and `bidder-director` checks before routing. Neither layer is the only one.
+
+| Skill | Gate its I0 enforces | Ungated modes |
+|-------|---------------------|---------------|
+| `bidder-match` | `profiles-ready` (score/decide) | `status` |
+| `bidder-offer` | `profiles-ready` + stage ≥ `qualified` (write/review); stage `submitted` for followup/interview (`drafted` allowed for interview on `inbound`) | `status` |
+| `bidder-review` | ≥1 tracker row beyond `captured` (weekly/monthly) | `status` |
+| `bidder-presence` | `profiles-ready` (plan/write/review) | `live`, `status` |
+| `bidder-intake` | — | all |
+| `bidder-profile` | — (audit is the promoter, not a consumer) | all |
+| `bidder-session`, `bidder-bootstrap`, `bidder-deploy-basic` | — | all |
+
+---
+
+## Operator handoff contract
+
+Every operator-facing response that completes a task must close so the
+operator can see — without asking — what, if anything, they must do next.
+Every `skills/<id>/skill.md` references this contract, and every
+operator-facing report template closes with Form A or Form B.
+
+1. **Terse output.** Report only what changed and what's needed next. No
+   restating the task, no filler, no unrequested rationale.
+2. **Approvals** go under `**Needs your approval:**` as a numbered list —
+   one decision per item, each citing the exact `path:L<n>` to review.
+3. **Questions** go under `**Needs your answer:**` as their own numbered
+   list — each self-contained, never mixed with decisions.
+4. **Exactly one `**Next step:**`** — the immediate command or action in the
+   exact syntax to run/type. If several sequential actions exist, present
+   only the immediate one.
+5. **Form A (nothing needed):** close with a single line, e.g.
+   `Next: nothing - work complete`. Do not render empty sections.
+6. **Form B (input needed):** `**Needs your approval:**` and/or
+   `**Needs your answer:**`, then `**Next step:**`. Omit any section that
+   has nothing in it.
+7. Report-template sections ("Follow-ups", "Remaining", "Recommended next")
+   never substitute for this close — any operator-required approval or
+   question inside them must also appear in the labeled closing sections.
+
+Enforcement: `scripts/framework-verify.sh` hard-fails when a skill.md does
+not reference this contract.
+
+---
+
+## Document clarity contract
+
+Every generated document (profile, brief, fit sheet, offer draft, report,
+review) must make it immediately obvious what it is, what state it is in,
+and what — if anything — the reader must do next. Every doc-generating
+`skill.md` references this contract.
+
+1. **Status/Needs header (≤4 lines).** Every document opens with:
+   - **What** this is (one sentence).
+   - **Status** — `Draft` | `In review` | `Approved` | `Superseded` (+ date).
+   - **Needs** — one line: the decision or review required, or `none`.
+2. **Brevity.** No boilerplate or filler; every section informs a decision
+   or an action; the first 5 lines carry the gist.
+3. **Exact references.** Claims cite `path:L<n>` (repo-relative);
+   quantitative claims are tagged `measured` | `estimated` | `assumption` |
+   `unknown`.
+4. **Decisions and Open questions in separate lists.** Numbered, each
+   self-contained, never mixed, never buried in prose.
+5. **Exactly one `## Next action`.** Documents that require follow-through
+   end with a `## Next action` section holding one action in the exact
+   syntax to run/type. If nothing is needed, one line instead:
+   `Next action: none — <reason>`.
+6. **No leftover scaffolding.** `REPLACE:*` tokens and instructional
+   comments must be stripped or filled before a document is presented as
+   complete. Never render an empty or placeholder section.
+
+Enforcement: `scripts/framework-verify.sh` hard-fails when a doc-generating
+skill.md does not reference this contract.

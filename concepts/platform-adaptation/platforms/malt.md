@@ -1,0 +1,64 @@
+# Platform dossier — Malt (`malt`)
+
+> **Knowledge base as of 2026-12-20.** Commission and quote flow `checked 2026-12-20` against https://help.malt.com/ (fees pages); Malt's help pages disagreed with each other and a third-party source reports three revisions of the freelancer fee terms in 2026 — treat every fee number as `estimated` and verify at https://help.malt.com/ and https://www.malt.com/c/pricing before relying on it. Dated entries in a consumer project's `reference/PLATFORM_NOTES.md` override this dossier. Registry: `concepts/platform-adaptation/README.md`.
+
+## Model & mechanics
+
+Motion: **inbound**. European marketplace (strongest in France; also Spain, Germany, Belgium, Netherlands, and others — check current markets). There is **no open bid board**: clients search freelancer profiles (or ask Malt to search for them), message the freelancer about a project, and the freelancer answers with a **proposal / quote** on the platform. The quote becomes the contract once both sides accept; only the freelancer can modify it before it is accepted (`checked 2026-12-20`). Freelancers can also bring their own clients onto Malt by sending them a quote.
+
+On Malt **the profile is the funnel**: search ranking and profile completeness decide whether any request arrives.
+
+## Platform profile & listings
+
+- **Headline** (job title) + location / remote preference + availability status (keep it current — stale availability hurts ranking, `estimated`).
+- **Daily rate** (*TJM* — taux journalier moyen): Malt culture prices by the day, not the hour. Displayed publicly.
+- **Skills** (ordered; the first ones weigh most in search, `estimated`), **description**, **portfolio / missions**, experience, education, languages.
+- **Recommendations** from past clients/colleagues (Malt-specific; can be requested from off-platform clients) and on-platform reviews.
+- Badges such as "Super Malter" reward response rate, reviews and activity (`estimated`).
+- Language: write the profile in the language of the target market (FR for France, etc.); a second-language profile is a bridge, not a native claim.
+
+## Search & discovery
+
+No job search to browse. Discovery = being found: watch **messages / project requests**, keep availability current, and track profile views/search appearances in the dashboard. Bringing an existing client onto Malt via a quote is also a valid entry path.
+
+## Bidding & proposal grammar
+
+- **First reply** to a project request: fast, short (80–200 words), in the client's language; restate the need in their words, ask the 2–3 questions that change scope, propose a call. Many clients contact several freelancers at once — speed matters.
+- **Quote (proposal):** structured — mission title, description of deliverables, duration in days, daily rate or fixed price, start date, payment terms. The scope shield goes in the description.
+
+## Pricing presentation
+
+- **Daily rate (TJM) × days** is the default; fixed price for well-bounded deliverables.
+- Day rate is a point inside the posture band. The **net after Malt's commission** must clear the walk-away floor.
+- Flexibility = fewer days or a smaller scope, never a lower TJM to win.
+
+## Client-quality signals
+
+Company identified (Malt is B2B-heavy) · specificity of the request · whether the client answers follow-ups · start date and duration realism · request to contract outside Malt after Malt introduced you (red flag, often against terms).
+
+## Costs & fees (volatile — `estimated`)
+
+- Freelancer commission: reported as ~10% of the mission amount for a first mission with a client, dropping to ~5% after a period with the same client; ~2% when the freelancer brings their own client; some markets (UK, NL) reported with no freelancer-side fee (`checked 2026-12-20` — sources conflicted; verify).
+- Client-side service fees are charged to the client on top (`estimated`).
+
+## API
+
+No public API documented (`estimated`).
+
+## Red flags
+
+- Pressure to sign or invoice off-Malt after the client found you on Malt.
+- Requests for a free test day or detailed solution before a quote.
+- Day-rate haggling framed as "standard market rate".
+- Missions that are disguised full-time employment (fixed hours, line management) — a legal and fit risk in several EU countries.
+
+## Bidder OS adaptation rules
+
+- **Presence:** profile copy in the market's language; TJM from the posture band; skills ordered by evidenced strength; portfolio items each map to a proof point. Recommendations requested only from real past clients — never invented.
+- **Intake:** motion `inbound`; record the request language, company, duration in days, start date, remote/on-site.
+- **Match:** competition intensity reads as "how many freelancers were likely contacted" (unknown → partial credit); client quality leans on company identity and request specificity.
+- **Offer:** inbound shape — `cover-letter.md` holds the first reply; `pricing.md` holds the quote (days × TJM or fixed), net-of-commission floor check shown.
+
+## Next action
+
+None — reference dossier. Dated overrides live in a consumer project's `reference/PLATFORM_NOTES.md`; `@bidder-review monthly` proposes new entries from win/loss evidence.

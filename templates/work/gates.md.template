@@ -1,0 +1,46 @@
+# Gates — readiness ledger
+
+Machine-readable record of which Bidder OS readiness states this project has reached.
+Gated skills read this file in their I0 pre-check before doing any work.
+
+## Schema
+
+One `## <gate-id>` section per gate, each with the five fields below.
+
+**Reading rule (tolerant on purpose, because real ledgers get annotated by hand):**
+
+- A gate counts as met **only** when its `**Status:**` value *starts with* the word `PASS`.
+  Trailing commentary is fine: `**Status:** PASS 2026-12-20 - senior-backend certified
+  (evidence: profiles/senior-backend/PROFILE.md)` counts as met.
+- Anything else means not met: `NOT MET`, `FAIL`, a missing `Status` line, or a
+  missing section.
+- Extra sections beyond the known gates are allowed; nothing reads them as gates.
+
+| Field | Meaning |
+|-------|---------|
+| `**Status:**` | `PASS` or `NOT MET` |
+| `**Certified:**` | ISO date the gate was promoted, or `—` when not met |
+| `**By:**` | The skill and verb allowed to promote this gate |
+| `**Evidence:**` | Paths that prove the gate |
+| `**Next gate:**` | What to work on next |
+
+**Rules:**
+
+- Only the skill named in `**By:**` may promote its gate to PASS. For
+  `profiles-ready` that is `@bidder-profile audit` — the only writer.
+- Never hand-edit a `Status` to PASS. Run the promoting skill so the evidence gets written too.
+- A gate demotes to `NOT MET` when its evidence disappears or its audit fails.
+  `@bidder-review status` reconciles the ledger.
+
+---
+
+## profiles-ready
+**Status:** NOT MET
+**Certified:** —
+**By:** @bidder-profile audit
+**Evidence:** `.work.bidder/profiles/<id>/PROFILE.md` passing all 7 checks in `standards/20261220-PROFILE-STANDARD.md`
+**Next gate:** none — `profiles-ready` is the only global gate; opportunities then advance through the per-opportunity stage machine in `opportunities/tracker.md`
+
+## Next action
+
+Run `@bidder-profile create - <path to your CV / portfolio / project docs>`, then `@bidder-profile audit` to promote this gate.

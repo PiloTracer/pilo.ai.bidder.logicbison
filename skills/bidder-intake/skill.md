@@ -1,0 +1,80 @@
+---
+name: bidder-intake
+description: >-
+  Capture a potential opportunity in any format — pasted text, images,
+  screenshots, PDFs, job-board exports, URLs — into a structured
+  opportunity brief. Modes: ingest (capture + extract + file), list
+  (tracker summary), status (read-only). Ungated: capture must never be
+  blocked by profile state. Extracts structured fields (client, budget,
+  timeline, deliverables, stack, screening questions); never prices,
+  bids, or judges fit — that is bidder-match.
+---
+
+# bidder-intake
+
+**Purpose:** Turn "I saw this job" into a filed, structured brief so nothing is lost and match/offer can work from facts, not screenshots-in-context.
+
+Honors the **operator handoff contract** (`skills/SKILL_DEPENDENCIES.md`) and the **document clarity contract** (brief.md opens with a Status/Needs header).
+
+---
+
+## I0 — Accepted inputs
+
+| Input | Handling |
+|-------|----------|
+| Pasted text (job post, DM, email) | store verbatim in `source/` |
+| Image / screenshot | store; extract text from any visible post content |
+| PDF / document | store; extract text |
+| Job-board export (CSV/JSON) | store; treat each row as one opportunity |
+| URL | store the URL + any fetchable text; note if fetch was unavailable |
+
+If the input contains no opportunity (e.g. a resume), stop: report what was received and ask whether it was meant for `@bidder-profile`.
+
+---
+
+## ingest
+
+1. **Assign id:** `<platform>-<YYYYMMDD>-<slug>` (e.g. `upwork-20261220-erp-sync`). Platform guessed from content, normalized to a canonical slug (`upwork | freelancer | fiverr | malt | peopleperhour | workana | guru | contra | truelancer | twine | generic` — registry: `concepts/platform-adaptation/README.md`); `generic` when unknown. Collision → suffix `-2`, `-3`.
+2. **File it:** `opportunities/<opp-id>/source/` (raw material) + `brief.md`.
+3. **Extract** (leave `unknown` rather than guess):
+   - Client: name/handle, country, spend, rating, hire history (if shown).
+   - Problem **in the client's words** (quote, don't paraphrase away nuance).
+   - Deliverables / scope signals.
+   - Tech stack or domain terms.
+   - Budget or bid range, payment type (fixed/hourly), timeline.
+   - Screening questions (verbatim) and required answers.
+   - Platform norms implied: proposal fields, interview stage, connects cost.
+   - **Motion and channel** (registry § Sales motions): `bid` (public post), `inbound` (invite, message, Fiverr brief, Malt project request), or `listing` (a buyer wants changes to a published package). Record the channel in the platform's own words (e.g. `invite`, `brief`, `custom-offer request`, `quote request`).
+   - Language of the post (critical on Workana and Malt).
+4. **Write brief.md** per the clarity contract: Status `Draft`, Needs = missing fields the operator should fill (or `none`).
+5. **Tracker:** append row to `opportunities/tracker.md`, stage `captured`.
+6. **Gaps:** each missing critical field → one UNKNOWNS.md entry **or** one `**Needs your answer:**` item; never both.
+
+Critical fields (missing one blocks a good match): deliverables, budget signal, timeline, platform, motion.
+
+A plain Fiverr gig order or PeoplePerHour Hourlie bought as listed is **not** an opportunity to bid on — the work is already sold. Don't file it; tell the operator to deliver it. File it only when the buyer asks for a change in scope or price.
+
+## list
+
+Read-only: tracker table — opp-id · platform · stage · budget signal · next action per row.
+
+## status
+
+Read-only counts: captured / qualified / drafted / submitted / closed, plus oldest untouched `captured` row (the leak risk).
+
+---
+
+## Hard rules
+
+- **Never price or bid** here — no numbers beyond what the client stated.
+- **Never judge fit** here — that is `bidder-match score`.
+- Raw source is immutable: never edit files in `source/`.
+- Client PII stays in the opp directory; never in HANDOFF, offers, or reports.
+- If `opportunities/tracker.md` is missing → redirect: `To proceed: @bidder-bootstrap init`.
+
+## Anti-patterns
+
+- Summarizing away the client's exact words (quote the problem).
+- Filling budget/timeline with guesses.
+- Dropping screenshots without storing them in `source/`.
+- Creating briefs without a tracker row (the opportunity becomes invisible).

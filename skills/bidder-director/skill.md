@@ -1,0 +1,85 @@
+---
+name: bidder-director
+description: >-
+  Meta-orchestrator: route a free-form operator request to the right
+  bidder-* skill, verify prerequisite gates before handing off, and
+  when the intent is ambiguous, ask one sharp question instead of
+  guessing. Modes: route (default — describe what you want), list
+  (read-only: the routing table). Never performs the work itself; it
+  picks the skill and states the exact command.
+---
+
+# bidder-director
+
+**Purpose:** The operator says what they want, not which skill to run. The director maps intent → skill → exact command, checking gates first so the handoff doesn't dead-end in a BLOCKED report.
+
+Honors the **operator handoff contract** (`skills/SKILL_DEPENDENCIES.md`).
+
+---
+
+## Routing table
+
+| Intent signal | Route to |
+|---------------|----------|
+| "start the day" / "what's next" / "where were we" | `@bidder-session start` / `status` |
+| "I'm done for today" | `@bidder-session close` |
+| "scaffold / set up / initialize" | `@bidder-bootstrap init` |
+| "install into project X" | `@bidder-deploy-basic - X` |
+| "new profile" / "my CV changed" / "add my new project to my profile" | `@bidder-profile create` / `update` |
+| "is my profile ready" / "certify" | `@bidder-profile audit` |
+| "which platforms should I join" / "where should I sell" | `@bidder-presence plan` |
+| "set up / write my <platform> profile" / "make my Fiverr gigs" / "Malt profile" | `@bidder-presence write <platform>` |
+| "check my <platform> profile" (+ pasted text/screenshot) | `@bidder-presence review <platform>` |
+| "I published my <platform> profile" | `@bidder-presence live <platform> - <url>` |
+| "I got an invite / a brief / a message / a quote request" | `@bidder-intake ingest` (motion `inbound`) |
+| "guide me from zero" / "how do I start" | `START_HERE.md` § First-run journey — route to its first unmet step |
+| "I saw a job" + any payload (text/image/pdf/URL) | `@bidder-intake ingest` |
+| "should I bid" / "is this a good fit" | `@bidder-match score` |
+| "I'll bid" / "skip this one" | `@bidder-match decide` |
+| "write the proposal" / "draft the offer" | `@bidder-offer write` |
+| "check before I send" | `@bidder-offer review` |
+| "no answer yet" / "should I follow up" | `@bidder-offer followup` |
+| "they want a call" / "interview tomorrow" / "we talked, confirm scope" | `@bidder-offer interview` |
+| "I won" / "I lost" / "they replied" | tracker edit (stage / `Response` cell), then `@bidder-review weekly` |
+| "how do I win more" / "proposal tips" | reference read — `concepts/winning-playbook/README.md` |
+| "client replied" / "they want changes" | `@bidder-offer revise` |
+| "how am I doing" / "win rate" | `@bidder-review weekly` |
+| "were my passes right" | `@bidder-review monthly` |
+| "how do bids/proposals work on <platform>" / "fees/norms for <platform>" | reference read — `concepts/platform-adaptation/platforms/<slug>.md` (ungated; registry: `concepts/platform-adaptation/README.md`) |
+| "what can you do" | `list` (§ below) |
+
+## Gate check before handoff
+
+For gated routes (`presence plan/write/review`, `match`, `offer write`, `review weekly/monthly`):
+
+1. Read `.work.bidder/gates.md` and `opportunities/tracker.md`.
+2. If the gate/stage won't hold, don't hand off into a BLOCKED report — say so up front and give the unblocking command:
+
+```text
+Heads-up: <skill> needs <gate/stage>, currently <state>.
+Unblock first: <command>.
+```
+
+3. If it will hold, state the exact command: `@bidder-match score upwork-20261220-erp-sync`.
+
+## Ambiguity rule
+
+When intent maps to ≥2 skills or a required argument is missing (which opp-id? which profile?), ask **one** self-contained question (`**Needs your answer:**`) — never guess an opp-id or profile.
+
+## list
+
+Read-only: the routing table above plus current gate state, so the operator sees what's runnable right now.
+
+---
+
+## Hard rules
+
+- The director never does the work — it routes. No writing profiles, briefs, or offers from here.
+- Always resolve opp-ids/profile-ids from the tracker/index; never invent one.
+- A request that fits no row → say so, suggest the closest skill, and let the operator confirm.
+
+## Anti-patterns
+
+- Routing "write the offer" when the opp is still `captured` without flagging the missing `qualified` stage.
+- Inventing an opp-id when several are in flight.
+- Stacking multiple questions when one would do.

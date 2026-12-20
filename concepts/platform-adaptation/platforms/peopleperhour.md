@@ -1,0 +1,65 @@
+# Platform dossier — PeoplePerHour (`peopleperhour`)
+
+> **Knowledge base as of 2026-12-20.** Fees `checked 2026-12-20` by web search (sources noted inline); the rest not live-verified against platform documentation. Volatile facts — fee rates, Hourlies packaging rules, API availability — carry `estimated` tags: verify at https://support.peopleperhour.com/ before relying on them. Dated entries in a consumer project's `reference/PLATFORM_NOTES.md` override this dossier. Registry: `concepts/platform-adaptation/README.md`.
+
+## Model & mechanics
+
+Motions: **bid (Projects) · listing (Hourlies)** (see registry § Sales motions).
+
+UK/EU-focused marketplace with a **dual rail**: **Projects** (bid-based — the client posts a job, freelancers bid) and **Hourlies** (productized, fixed-deliverable packages the freelancer sells off the shelf — no bidding round; the client buys the package directly). One operator profile must serve both rails; they are different sales motions.
+
+## Platform profile & listings
+
+What must be live before the first offer (`@bidder-presence write peopleperhour` drafts it):
+
+- **Profile**: job title, about, skills, hourly rate, portfolio, location, languages. Profiles are reviewed/approved by PPH before you can bid (`estimated`).
+- **Hourlies / Offers** (listing motion): productized fixed-price packages — title, deliverables, delivery time, price, add-ons. Build one per evidenced capability cluster, like Fiverr gigs.
+- **Proposal credits**: a monthly free allowance of proposals; extra credits cost money (`estimated`).
+- Response rate and repeat clients drive "Top Cert"-style badges (`estimated`).
+
+## Search & discovery
+
+- Project search filtered by category, budget, fixed/hourly, and recency; set email alerts.
+- Hourlies are found through buyer search — no action beyond keeping them sharp and answering messages fast.
+
+## Bidding & proposal grammar
+
+- Projects rail: 100–250 words; short, concrete bids win — this market rewards speed and clarity over length.
+- Hourlies rail: no bid; the package itself (deliverable + price + turnaround) is the pitch. Productize small scopes into a named package.
+- Fast, short responses are expected; a slow, long reply reads as disengagement.
+
+## Pricing presentation
+
+- Productize small scopes: state deliverable + price + turnaround in the first paragraph.
+- Price from the profile's posture band; flexibility offered as scope change, not discount.
+- The Hourlies package price is a listed price, not a negotiation opening.
+
+## Client-quality signals
+
+Payment verified · client's project/buy history · rating · budget realism. Client-quality signals run **thinner** than Upwork's here — lean harder on payment-verified status and purchase history before scoring.
+
+## Costs & fees (volatile — `estimated`)
+
+- Freelancer service fee, **per client, on lifetime billing with that client**: 20% → 7.5% → 3.5% as billing grows (`checked 2026-12-20`; the breakpoints differ by source — £250/£500 and £5,000/£10,000 — verify at https://support.peopleperhour.com/). The first small job with a new client carries the 20% rate: price it accordingly.
+- Minimum fee per invoice exists (£1–£2.50 reported, `estimated`). Buyer fee charged separately.
+- Proposal credits: monthly free allowance, extra credits paid (`estimated` — not confirmed).
+
+## API
+
+No public API documented (`estimated`). v0.1 discovery is operator-driven via https://www.peopleperhour.com/freelance-jobs; no skill fetches listings automatically.
+
+## Red flags
+
+- Same-day "quick fix" asks on tiny budgets.
+- Custom scope smuggled into a fixed Hourlies package.
+- Clients treating Hourlies as a bespoke-quote channel rather than a listed package.
+
+## Bidder OS adaptation rules
+
+- **Intake:** note which rail the opportunity is on (Project vs Hourlie) — it changes the whole offer shape.
+- **Match:** client-quality signals are thinner → lean harder on payment-verified + purchase history; competition reads bid crowding on the Projects rail only.
+- **Offer:** Projects → short bid + milestone table. Hourlies → package-fit answer: if the listed package doesn't cover the ask, say what would be added at what price (scope change, not discount).
+
+## Next action
+
+None — reference dossier. Dated overrides live in a consumer project's `reference/PLATFORM_NOTES.md`; `@bidder-review monthly` proposes new entries from win/loss evidence.

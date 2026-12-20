@@ -1,0 +1,92 @@
+<!-- BIDDER_OS_BEGIN -->
+# Bidder OS — managed rules
+
+> This region is owned by Bidder OS (`templates/cursorrules.bidder.template`).
+> Do not hand-edit inside the markers — `@bidder-deploy-basic update` refreshes
+> this region. Everything outside the markers belongs to another framework and
+> must not be touched.
+
+## Memory & source of truth
+
+- Project memory lives in `.work.bidder/`. Write it through `bidder-*` skills only.
+- Never hand-promote a gate or stage: `profiles-ready` in `gates.md` is written
+  solely by `@bidder-profile audit`; opportunity stages in
+  `opportunities/tracker.md` are written by their promoting skill or the operator.
+- A stale gate/stage is demoted, never left as-is (`@bidder-review status` reconciles).
+
+## Source resolution (MANDATORY before reading any framework path)
+
+Bidder OS source pointer (set by `@bidder-deploy-basic`):
+
+BIDDER_SOURCE=REPLACE_BIDDER_SOURCE
+
+1. `.cursorrules` (this file) and `.work.bidder/**` — always read from the
+   **local** project, in every mode.
+2. **Thin-client** (`BIDDER_SOURCE` set and readable as a directory): read every
+   other framework path — `skills/<id>/skill.md`, `skills/SKILL_DEPENDENCIES.md`,
+   `standards/**`, `concepts/**`, `scripts/**`, `templates/**` — from
+   `$BIDDER_SOURCE/<path>`. Never assume a local framework copy exists.
+3. **Thin-client + unreachable source:** if `BIDDER_SOURCE` is set but the
+   directory does not exist or `skills/README.md` is unreadable, **stop** and
+   report `bidder-os source unreachable: $BIDDER_SOURCE`. Do not fall back to a
+   guessed path.
+
+## Skills
+
+| Skill | Purpose | Gate enforced in I0 |
+|-------|---------|---------------------|
+| `@bidder-session` | Session open/close, context, status, scoped git ops | none |
+| `@bidder-bootstrap` | Scaffold `.work.bidder/` skeleton | none |
+| `@bidder-deploy-basic` | Thin-client deploy / update / status | none |
+| `@bidder-profile` | Create/update/list/audit profiles | none (audit *promotes* `profiles-ready`) |
+| `@bidder-presence` | Plan platforms; draft platform profile copy + listings; record live | `profiles-ready` (plan/write/review) |
+| `@bidder-intake` | Ingest an opportunity (text/image/PDF/URL) into a brief | none |
+| `@bidder-match` | Score fit vs profile; creative bridges; decide bid/pass | `profiles-ready` (score/decide) |
+| `@bidder-offer` | Generate the full offer package | `profiles-ready` + stage ≥ `qualified` (write) |
+| `@bidder-review` | Weekly/monthly retro; reconcile ledgers | ≥1 tracked row beyond `captured` |
+| `@bidder-director` | Route free-form requests to the right skill | routes; checks gates |
+
+## Pipeline invariants
+
+- One global gate: `profiles-ready`, promoted ONLY by `@bidder-profile audit`.
+- Opportunity stages: `captured → qualified → drafted → submitted → won | lost | passed`,
+  recorded in `opportunities/tracker.md`.
+- Both contracts bind every output: **operator handoff contract** and **document
+  clarity contract** (`skills/SKILL_DEPENDENCIES.md`).
+- Offers price from the profile's pricing posture band, never from the client's
+  budget ceiling; the walk-away floor is absolute.
+- Creative bridging is allowed only from evidenced transferable capabilities;
+  inventing proof is a stop condition (`standards/20261220-OFFER-STANDARD.md`).
+- Platform shape follows `concepts/platform-adaptation/` (registry of 10 platforms,
+  sales motions bid / inbound / listing, per-platform dossiers); dated entries in
+  `reference/PLATFORM_NOTES.md` override.
+- The walk-away floor is tested on the price net of the platform's fee.
+- Offers apply and record tactics from `concepts/winning-playbook/README.md`;
+  `@bidder-review` measures them against the tracker's `Response` funnel.
+- No skill publishes a platform profile or listing, submits an offer, or messages
+  a client — the operator does.
+
+## Commands
+
+| Task | Command |
+|------|---------|
+| Open the day | `@bidder-session start` |
+| Where am I? | `@bidder-session status` |
+| Build/refresh a profile | `@bidder-profile create - <path|repo|paste>` / `@bidder-profile update <id>` |
+| Certify profiles | `@bidder-profile audit` |
+| Choose platforms | `@bidder-presence plan` |
+| Platform profile + listings | `@bidder-presence write <platform>` |
+| Record published profile | `@bidder-presence live <platform> - <url>` |
+| Capture an opportunity | `@bidder-intake ingest - <job post / image / pdf / url>` |
+| Score fit | `@bidder-match score <opp-id>` |
+| Bid or pass | `@bidder-match decide <opp-id> - <bid|bridge-bid|pass>` |
+| Write the offer | `@bidder-offer write <opp-id>` |
+| Pre-send check | `@bidder-offer review <opp-id>` |
+| Follow up / prep a call | `@bidder-offer followup <opp-id>` / `@bidder-offer interview <opp-id>` |
+| Retro | `@bidder-review weekly` |
+| Close the day | `@bidder-session close` |
+
+## Next action
+
+Run `@bidder-session start` to open a session.
+<!-- BIDDER_OS_END -->
