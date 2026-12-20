@@ -27,7 +27,7 @@
 
 | Priority | Item | Notes |
 |----------|------|-------|
-| 0 | Rerun the 4 failed M4-T4 fixtures after F1–F3 (applied 2026-12-20); F4 open | `.work/reports/20261220-scenarios-claude-code.md` (3 PASS · 4 FAIL) |
+| 0 | ~~Rerun the 4 failed M4-T4 fixtures~~ — done 2026-12-20: 4/4 PASS, 7 of 7 overall. F4 tightened in the skills | `.work/reports/20261220-scenarios-claude-code.md` § Round 2 |
 | 0b | Fix the `bidder-session` "session-control" alias collision; consider a verifier check that every registry platform has an example | `skills/bidder-session/skill.md`, `scripts/framework-verify.sh` (protected) |
 | 0c | Give thin-client consumers Claude Code native skill loading (`.claude/skills`) via `@bidder-deploy-basic` | Consumer checked 2026-12-20: block identical to template, otherwise up to date |
 | 1 | ~~Update the consumer project's managed block~~ | done 2026-12-20 — block refreshed, OFFER_PATTERNS.md created |

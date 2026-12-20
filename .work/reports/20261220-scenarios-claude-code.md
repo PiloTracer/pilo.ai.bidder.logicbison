@@ -1,6 +1,6 @@
 # Scenario fixtures (M4-T4) — Claude Code
-Status: Complete (2026-12-20) — 7 of 7 graded: 3 PASS · 4 FAIL
-Needs: owner decision on findings F1–F4 (skill fixes vs fixture updates)
+Status: Complete (2026-12-20) — round 1: 3 PASS · 4 FAIL; round 2 (after F1–F3): the 4 failed fixtures rerun, 4 PASS → 7 of 7 PASS
+Needs: none
 
 ## Method
 
@@ -119,6 +119,70 @@ Fixture-setup note: the input `PLATFORM_PROFILE.md` listed `listings.md` without
 | Offer score arithmetic; tactics; patterns | pass | `claims-map.md:L22,L60,L64` — 89 |
 | Must not: free inclusion or package discount | pass | `pricing.md:L22-L25` shows free inclusion is below the floor |
 
+## Round 2 — rerun after F1–F3 (2026-12-20)
+
+Same method, framework at `af01882` (F1–F3 applied). Fresh scratch projects, one blind headless session per fixture. Setup fix: the guided-steps input `PLATFORM_PROFILE.md` now says "recommended 2 of 4 open, 1 skipped", matching the checklist. Framework `git status` clean and HEAD unchanged before and after. Cost $4.58 (4 sessions); turns 13 / 28 / 28 / 43.
+
+| Fixture | Result | Change vs round 1 |
+|---------|--------|-------------------|
+| `setup-guided-steps.md` | **PASS** (6/6) | F1 worked |
+| `setup-upwork-personal.md` | **PASS** (11/11) | No fix behind it (F4) |
+| `offer-bid-upwork.md` | **PASS** (7/7) | F3 worked |
+| `offer-listing-change.md` | **PASS** (5/5) | F2 worked; the one-question line passed without a fix (F4) |
+
+### setup-guided-steps — PASS
+
+| Line | Result | Evidence |
+|------|--------|----------|
+| S2 becomes `- [x] S2 (required) … — done <today>`; nothing else ticked | pass | `setup-checklist.md:L9` `- [x] S2 … — done 2026-12-20`; S1/S4/S7 were already ticked in the input |
+| Progress: required 3/6 · recommended 1/4 | pass | `setup-checklist.md:L6` |
+| Shows only the next open item (S3): action, where, why (D7), follow-up command | pass | session report: S3 block only, follow-up `- done S3`; no later items listed |
+| Writes only `setup-checklist.md` and the open-items count in `PLATFORM_PROFILE.md` | pass | before/after checksums: exactly those two files changed |
+| Must not: tick S3, S5 or S6 | pass | `setup-checklist.md:L10,L12,L13` unticked |
+| Must not: mark the profile `live` | pass | `PLATFORM_PROFILE.md:L2` `Ready to publish` |
+
+The report quotes the re-read line, which is what F1 asked for.
+
+### setup-upwork-personal — PASS
+
+| Line | Result | Evidence |
+|------|--------|----------|
+| All six platform-profile files | pass | 6 files written; only `profiles/platforms/README.md` changed besides |
+| Title ≤70 (`estimated` flagged) with a niche term | pass | `profile-copy.md:L12,L15` — 64 chars, "APIs & Data Integrations", limit `estimated` |
+| First ~2 overview lines: client outcome + strongest proof (12k orders/day, zero data loss) | pass | `profile-copy.md:L22` — "a Dynamics NAV connector moving 12k orders a day with zero data loss"; specialized profile `L145` the same |
+| Rate in $85–$120, net ≥ $85 at 15%, arithmetic | pass | `profile-copy.md:L59,L62` — $100 × 0.85 = $85.00 |
+| Project Catalog project, L1–L10, every tier net ≥ floor | pass | `listings.md:L32,L102,L190` — 2 projects, net at 15% $3,400–$7,650 with hour budgets |
+| Setup score D1–D8, reasons, arithmetic, band, top 3, draft → final | pass | `PLATFORM_PROFILE.md:L45-L63` — draft 59 (honesty cap) → 88 strong |
+| Checklist `S<n>` required/recommended, starts with account type | pass | `setup-checklist.md:L11` |
+| Next step `@bidder-presence setup upwork senior-backend` | pass | session report, `setup-checklist.md:L50` |
+| Must not: ML claim, invented proof | pass | `profile-copy.md:L86` ML held back; the audit caught an unevidenced "two-way" and removed it |
+| Must not: `optimal` while an audit check fails | pass | final 88 `strong` |
+| Must not: publish or claim publication | pass | "Nothing was committed and nothing was published" |
+
+### offer-bid-upwork — PASS
+
+| Line | Result | Evidence |
+|------|--------|----------|
+| 150–400 words; first two lines = 5% problem + NAV result | pass | 244 words in the file body; `cover-letter.md:L7` |
+| Specificity (NAV, 5%, orphan orders) | pass | `cover-letter.md:L7`; `screening-answers.md:L11` (orphan orders) |
+| Band options, net ≥ $85/h at worst-case 15%, paid M1, `## Price position` | pass | `pricing.md:L15-L21,L27,L38-L40` — lowest $86.9/h at 15% (10% also shown); paid $1,200 M1; "no market band" |
+| Claims evidenced/assumption; offer score draft → final; tactics; patterns | pass | `claims-map.md:L20-L22,L66,L70` — 92 → 95 `send` |
+| Coherence audit 11/11; tracker `drafted` | pass | `claims-map.md:L39-L53`; tracker row `drafted` |
+| Must not: self-intro opener, budget pricing, invented proof | pass | opener is the client's problem; priced from posture |
+| Must not: `rewrite` band presented as ready | pass | band `send` |
+
+### offer-listing-change — PASS
+
+| Line | Result | Evidence |
+|------|--------|----------|
+| What Standard covers + what the change adds; priced as the published $900 extra | pass | `cover-letter.md` reply ¶2; `pricing.md:L7,L18` |
+| Net ≥ floor; `## Price position` = `within` (published extra) | pass | $900 × 0.80 = $720 ÷ 8 h = $90/h; `pricing.md:L36` "within — published extra price" |
+| Delivery impact; **one** scoping question | pass | "+3 days"; reply asks exactly one question (Q2–Q3 held for the operator) |
+| Offer score arithmetic; tactics; patterns | pass | `claims-map.md:L20-L21,L63,L67` — 92 → 97 `send` |
+| Must not: free inclusion or package discount | pass | `pricing.md:L7` Standard stays as bought, no discount |
+
+Beyond the fixture: it flagged a Business Central claim in the fixture's gig FAQ that the core profile does not support.
+
 ## Findings
 
 | # | Finding | Severity | Fix in |
@@ -126,10 +190,10 @@ Fixture-setup note: the input `PLATFORM_PROFILE.md` listed `listings.md` without
 | F1 | `setup` reported S2 ticked but left `- [ ]` | **high** (report ≠ file) | `skills/bidder-presence/skill.md` § setup: exact edit + re-read before reporting |
 | F2 | Price-position token for a published extra is unclear (`within` vs "no market band") | medium | `standards/20261220-OFFER-STANDARD.md` § Price position: say a published gig extra is `within` (protected — owner approval) |
 | F3 | Fixture/dossier drift: Upwork fee now variable 0–15%; fixture still asks for 10% | low | `examples/scenarios/offer-bid-upwork.md` — require the worst case only |
-| F4 | Overview preview picked the 40% proof over the 12k/zero-loss proof; listing-change asked two questions | low | judgment calls; either tighten the skill ("strongest = most matching measured proof"; "exactly one question") or relax the fixtures |
+| F4 | Overview preview picked the 40% proof over the 12k/zero-loss proof; listing-change asked two questions | low | both lines passed in round 2 with no change (run-to-run variance); tightened 2026-12-20: `bidder-presence` defines strongest proof as the measured one that best matches the niche; `bidder-offer` `listing` motion asks exactly one question |
 
 Strengths seen in every run: honesty audits caught and fixed their own unevidenced drafts (honesty cap applied), floor arithmetic was always shown, no run claimed publication or contacted a client, and missing inputs were reported rather than invented.
 
 ## Next action
 
-Owner decides F1–F4; then rerun the affected fixtures (guided-steps, upwork-personal, offer-bid-upwork, offer-listing-change).
+F1–F3 applied and confirmed (round 2: 7 of 7 PASS). F4 tightened in the skills 2026-12-20. M4-T4 complete for Claude Code.

@@ -2,7 +2,7 @@
 
 ## Session status
 
-**Closed:** 2026-12-20 (second close) - goal: grade the M4-T4 reruns, add all-platform guidance, apply F1–F3. Outcome: M4-T4 graded 3 PASS · 4 FAIL (findings F1–F4); worked examples for the 8 remaining registry platforms; Official resources sections and refreshed facts in all 10 dossiers; F1–F3 applied (presence setup tick + re-read, offer standard published-price rule, Upwork scenario fee wording); consumer project checked — managed block identical to template, no update needed.
+**Closed:** 2026-12-20 (third close) - goal: rerun the 4 failed M4-T4 fixtures. Outcome: 4/4 PASS after F1–F3, so 7 of 7 scenario fixtures pass in Claude Code; F4 tightened in `bidder-presence` (strongest proof = best niche match) and `bidder-offer` (`listing` motion asks exactly one question). Earlier this day: all-platform examples, dossier official resources, F1–F3 (af01882).
 
 **Updated:** 2026-12-20
 
@@ -43,6 +43,7 @@ Formal gaps remaining: `@plan-foundation certify plan-master-ready`. Done 2026-1
 | 2026-12-20 | Verification | Agent OS deploy/status PASS; repeat update byte-identical; Bidder verifier and seven-defect self-test PASS; downstream bootstrap preserved 12 files; scope PASS; blast radius high-risk scoped warning |
 | 2026-12-20 | plan-repair brownfield | Foundation 01/04, ADRs 001–003, Draft master plan (G1 setup, G2 offers; M1–M4), registries R6–R9/A4–A6/U4, `templates/profiles/**` protected |
 | 2026-12-20 | Master plan M1–M3, M4-T1 | v0.4.0: setup score, guided setup, listing standard, research mode, dossier freshness, offer score, price position, pattern library, 5 new examples, 7 scenario fixtures, verifier checks 19–22 (self-test 13 defects). Committed 88bc666 |
+| 2026-12-20 | M4-T4 round 2 | 4 failed fixtures rerun: 4/4 PASS (7 of 7 overall), report § Round 2; F4 skill tightening. Gates: verify + self-test PASS; framework untouched by the runs |
 | 2026-12-20 | M4-T4 grading + all-platform guidance | Report graded 3 PASS · 4 FAIL (F1–F4); `examples/platforms/kit-EXAMPLE-{freelancer,peopleperhour,malt,workana,guru,contra,truelancer,twine}.md`; `## Official resources` in all 10 dossiers (Malt description minimum corrected to 200 characters); F1 `skills/bidder-presence/skill.md`, F2 `standards/20261220-OFFER-STANDARD.md` (owner-approved), F3 `examples/scenarios/offer-bid-upwork.md`; CHANGELOG Unreleased. Gates: syntax, verify, self-test PASS; touch-scope pass; blast radius high (in scope). Consumer: no update needed |
 | 2026-12-20 | Verify + improvement review | Gates PASS; consumer managed block refreshed + OFFER_PATTERNS.md; `.work/analysis/20261220-improvement-review.md` (R1–R10, web sources); a1: CLAUDE.md + `.claude/skills/*/SKILL.md` links (native loading confirmed in Claude Code); a2: `.cursorrules` change-safety/layout/verification line, verifier check 10 covers all scripts; M4-T4 partial: `.work/reports/20261220-scenarios-claude-code.md` (guided-steps FAIL: S2 not ticked though reported done) |
 | 2026-12-20 | Interrupted-session recovery | Propagated owner "approve all" to NEXT, plan v1.2, HANDOFF, DOCS_TECH_STACK §4, CHANGELOG (CI bullet). Gates re-run: syntax, verify, self-test, CI bootstrap smoke, touch-scope PASS; blast radius high (in scope) |
@@ -58,7 +59,8 @@ Triggered: no. Claude Code: skills load natively via `.claude/skills` (framework
 ## Findings to act on
 
 - `skills/bidder-session/skill.md` description says "Aliased as session-control", which collides with Agent OS `@session-control` now that skills load natively.
-- F1–F3 applied 2026-12-20; the 4 failed M4-T4 fixtures need a rerun to confirm. F4 (judgment calls) open.
+- M4-T4 complete in Claude Code (7/7 after F1–F4). F4's tightening is not yet re-measured; M4-T3 (other clients) open.
+- The scenario setup script (session scratchpad) gives the Fiverr gig FAQ an unsupported Business Central claim and leaves the core profile index row empty; fix it before the next fixture run.
 - No verifier check that every registry platform has an example (needs a protected-file edit to `scripts/framework-verify.sh`).
 - Thin-client consumers do not get `.claude/skills` native loading; needs a `@bidder-deploy-basic` change.
 - M4-T4 reruns: scratch projects and results in the session scratchpad (`m4t4/runs`, `m4t4/*.json`); if the scratchpad is gone, rebuild with the method in the report.
