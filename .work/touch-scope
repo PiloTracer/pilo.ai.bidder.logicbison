@@ -1,7 +1,7 @@
 {
   "ref": "",
   "updated": "2026-12-20",
-  "goal": "Master plan M1-M4: platform setup excellence and offer excellence (approved 2026-12-20)",
+  "goal": "Owner-approved 2026-12-20: a1 CLAUDE.md + .claude/skills; a2 .cursorrules drift + verifier check 10; M4-T4 scenario run",
   "allowed_paths": [
     ".cursorrules",
     "DOCS_TECH_STACK.md",
@@ -11,7 +11,8 @@
     "scripts/touch-scope-verify.sh",
     "scripts/blast-radius-check.sh",
     "CHANGELOG.md",
-    "CONVENTIONS.md"
+    "CONVENTIONS.md",
+    "CLAUDE.md"
   ],
   "allowed_patterns": [
     ".work/**",
@@ -22,6 +23,7 @@
     "examples/**",
     "templates/**",
     "scripts/framework-verify.sh",
-    ".github/workflows/verify.yml"
+    ".github/workflows/verify.yml",
+    ".claude/skills/**"
   ]
 }

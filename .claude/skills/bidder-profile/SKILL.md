@@ -1,0 +1,1 @@
+../../../skills/bidder-profile/skill.md

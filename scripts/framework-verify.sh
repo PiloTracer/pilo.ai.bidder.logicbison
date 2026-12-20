@@ -169,8 +169,8 @@ for needle in 'Tactics used' 'followup' 'interview' 'winning-playbook'; do
   if grep -qF "$needle" skills/bidder-offer/skill.md; then ok "bidder-offer has: $needle"; else die "bidder-offer missing: $needle"; fi
 done
 
-# 10. Shell syntax of both scripts
-for f in templates/bootstrap.sh scripts/framework-verify.sh; do
+# 10. Shell syntax of every framework script
+for f in templates/bootstrap.sh scripts/*.sh; do
   if bash -n "$f" 2>/dev/null; then ok "bash -n $f"; else die "syntax error in $f"; fi
 done
 

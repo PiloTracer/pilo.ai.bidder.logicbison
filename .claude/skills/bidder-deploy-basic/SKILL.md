@@ -1,0 +1,1 @@
+../../../skills/bidder-deploy-basic/skill.md

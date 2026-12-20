@@ -1,0 +1,1 @@
+../../../skills/bidder-bootstrap/skill.md

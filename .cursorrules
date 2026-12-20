@@ -143,7 +143,8 @@ Run before claiming completion of any framework change:
 | Gate | Command | Fail when |
 |------|---------|-----------|
 | Framework verify | `bash scripts/framework-verify.sh` | Any check fails (non-zero exit) |
-| Shell syntax | `bash -n templates/bootstrap.sh scripts/framework-verify.sh` | Syntax error |
+| Self-test | `bash scripts/framework-verify.sh --self-test` | A planted defect is not caught |
+| Shell syntax | `set -e; for script in templates/bootstrap.sh scripts/*.sh; do bash -n "$script"; done` | Syntax error |
 
 ---
 
@@ -210,7 +211,7 @@ Canonical registry: `{PLATFORM_REGISTRY}` — 10 freelance platforms (`upwork | 
 - Winning playbook: `concepts/winning-playbook/README.md` — tactics T1–T25 (selection, offer, follow-up, interview, after-win flywheel). Offers record the tactic IDs they use; `@bidder-review` measures them. They are heuristics until the operator's data confirms them.
 - Platform profiles (profile copy, gigs, Hourlies, catalog projects, setup checklist, operating guide) are built by `@bidder-presence` from one certified core profile — personal or business — into `profiles/platforms/<platform>/<profile-id>/` (`standards/20261220-PLATFORM-PROFILE-STANDARD.md`); the operator publishes them.
 - Operator decision 2026-12-20: Fiverr and Malt added. Still excluded: Toptal, Turing, Andela, Remote OK, Wellfound — talent matching or recruitment. Do not add platforms without an operator decision.
-- No live verification has been done in this environment: volatile facts carry `estimated` tags — verify at the platform's documentation URL before relying on them.
+- Each dossier's `**Last verified:**` date and `checked <date>` tags mark facts checked against the cited source on that date; every other volatile fact carries `estimated` — verify it at the platform's documentation URL before relying on it.
 
 ---
 
@@ -289,14 +290,18 @@ Scope discipline: only produce deliverables directly related to the current requ
 ```
 /
 ├── .cursorrules                  (this file — agent rules)
-├── AGENTS.md                     (pointer to this file)
-├── README.md · START_HERE.md · CONVENTIONS.md · CHANGELOG.md
+├── AGENTS.md · CLAUDE.md         (pointers to this file)
+├── README.md · START_HERE.md · CONVENTIONS.md · CHANGELOG.md · DOCS_TECH_STACK.md
 ├── skills/                       (10 bidder-* skills + SKILL_DEPENDENCIES.md)
 ├── standards/                    (binding standards)
 ├── concepts/                     (profile-model, platform-adaptation, opportunity-fit, winning-playbook)
 ├── templates/                    (bootstrap.sh, work/ + profiles/ skeletons, cursorrules template)
 ├── examples/                     (fabricated reference artifacts — not memory)
-├── scripts/framework-verify.sh
+├── scripts/                      (framework-verify.sh + Agent OS gate wrappers: touch-scope-verify.sh, blast-radius-check.sh)
+├── .claude/skills/               (SKILL.md links to skills/<id>/skill.md for native skill loading)
+├── .github/workflows/verify.yml  (CI: syntax, verify, self-test, bootstrap smoke)
+├── .opencode/                    (OpenCode MCP server)
+├── .work/                        (Agent OS engineering memory — plans, decisions, handoff)
 └── (consumer projects only)      profiles/ (core + platform profiles) · .work.bidder/ (memory) — templates/ stands in here
 ```
 

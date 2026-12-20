@@ -1,0 +1,1 @@
+../../../skills/bidder-intake/skill.md

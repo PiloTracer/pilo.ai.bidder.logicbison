@@ -1,0 +1,1 @@
+../../../skills/bidder-presence/skill.md

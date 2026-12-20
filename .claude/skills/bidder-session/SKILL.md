@@ -1,0 +1,1 @@
+../../../skills/bidder-session/skill.md

@@ -1,0 +1,1 @@
+../../../skills/bidder-offer/skill.md
