@@ -1,0 +1,9 @@
+# AGENTS.md
+
+This file is a pointer, not a rules document.
+
+All agent rules for this project live in [`.cursorrules`](.cursorrules), including the Bidder OS managed block (between `BIDDER_OS_BEGIN` and `BIDDER_OS_END`) and any other framework's rules. Read it in full before any work here. Do not restate, fork, weaken, or bypass its contents from this file; if the two ever disagree, `.cursorrules` wins.
+
+## Next action
+
+Read `.cursorrules`, then follow it.

@@ -3,7 +3,8 @@ name: bidder-deploy-basic
 description: >-
   Thin-client bootstrap of Bidder OS into a target project. Writes ONLY
   the minimal scaffold — a .cursorrules managed block (with the
-  BIDDER_SOURCE pointer to the source framework) and the .work.bidder/
+  BIDDER_SOURCE pointer to the source framework), a root AGENTS.md
+  pointer to .cursorrules when the target has none, and the .work.bidder/
   skeleton. Framework assets (skills, standards, concepts, scripts) are
   NOT copied; the agent resolves them from the source at runtime per the
   block's source-resolution rule. A target that already runs another OS
@@ -17,7 +18,7 @@ description: >-
 
 # bidder-deploy-basic
 
-**Purpose:** Wire Bidder OS into a consumer project as a **thin client**: the project owns `.cursorrules` (one managed block) + `profiles/` (core and platform profiles) + `.work.bidder/` (memory); skills, standards, concepts, and scripts stay in the **source** and are loaded on demand via the `BIDDER_SOURCE` pointer.
+**Purpose:** Wire Bidder OS into a consumer project as a **thin client**: the project owns `.cursorrules` (one managed block) + `AGENTS.md` (a pointer to `.cursorrules`) + `profiles/` (core and platform profiles) + `.work.bidder/` (memory); skills, standards, concepts, and scripts stay in the **source** and are loaded on demand via the `BIDDER_SOURCE` pointer.
 
 Honors the **operator handoff contract** in `skills/SKILL_DEPENDENCIES.md`.
 
@@ -49,6 +50,7 @@ Honors the **operator handoff contract** in `skills/SKILL_DEPENDENCIES.md`.
    - File owned by another framework → append the block between `<!-- BIDDER_OS_BEGIN -->` and `<!-- BIDDER_OS_END -->`. Existing bytes preserved. `--no-merge` opts out.
    - Block already present → refresh only that region (update mode); never duplicate.
    - `--force` overwrite requires the operator to name `confirm-overwrite-cursorrules`; otherwise BLOCKED with the content that would be lost.
+3b. **`AGENTS.md`** (every mode that writes: `deploy`, `update`, `--no-merge`): if the target root has no `AGENTS.md`, copy `templates/AGENTS.md.template` there verbatim. Its only role is to point agents to `.cursorrules`; it holds no rules. An existing `AGENTS.md` is never overwritten or edited: if it does not link to `.cursorrules`, report `[WARN]` with the suggested line ``All agent rules live in [`.cursorrules`](.cursorrules).`` for the operator to add.
 4. **Skeleton:** run `REPO_ROOT=<target> bash <source>/templates/bootstrap.sh` (copy-if-missing; never clobbers existing memory).
 5. **Verify** (§ below) and surface findings. In `update`, unrepairable findings fail the deploy; elsewhere they are reported with a repair hint.
 6. **Source untouched.** This skill writes only to the target.
@@ -64,6 +66,7 @@ Honors the **operator handoff contract** in `skills/SKILL_DEPENDENCIES.md`.
 | Source-resolution rule | block contains the rule telling the agent where skills/standards live |
 | Skeleton | `.work.bidder/` has gates.md, HANDOFF.md, NEXT.md, tracker.md; project root has `profiles/README.md` and `profiles/platforms/README.md` (legacy `.work.bidder/profiles/` → `[FAIL]` with `@bidder-profile migrate`) |
 | Leftover tokens | no `REPLACE_*` tokens anywhere in the block |
+| Agent pointer | root `AGENTS.md` exists and links to `.cursorrules` (missing → `[FAIL]`, repaired by `update`; present without the link → `[WARN]`) |
 | Foreign-framework collision | target `.cursorrules` keeps its other frameworks' content intact |
 
 Report as `[PASS]/[FAIL] <check> — <evidence>` lines.
@@ -84,6 +87,7 @@ Report as `[PASS]/[FAIL] <check> — <evidence>` lines.
 ## Anti-patterns
 
 - Copying skills/standards into the target (that is fat-client, not shipped).
+- Putting rules in `AGENTS.md`, or overwriting an `AGENTS.md` the target already has.
 - Replacing a `.cursorrules` that belongs to another framework.
 - Appending a second block when one exists.
 - Writing to the source framework "to keep things in sync".

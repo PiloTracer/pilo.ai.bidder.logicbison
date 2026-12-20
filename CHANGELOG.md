@@ -6,6 +6,7 @@
 - **Dossiers:** every dossier gains `## Official resources` (official help-centre and pricing pages; facts read from search summaries tagged `checked 2026-12-20 (search)`). New facts: Fiverr levels and Success score rules; Freelancer.com Verified badge and Preferred Freelancer criteria (`estimated`); PeoplePerHour 15 monthly proposal credits (`estimated`); Workana 6 free connects a week; Twine Pro allowance and price; Malt visibility rules (≥200-character description, €100 minimum day rate, 3-month inactivity drop-out).
 - **Claude Code:** `CLAUDE.md` and `.claude/skills/<id>/SKILL.md` links load the ten skills natively.
 - **Fixes from the first scenario run (M4-T4):** `@bidder-presence setup` must change the checkbox and re-read the line before reporting, and shows only the next item (F1); offer standard: a published listing price is `within` (F2); `offer-bid-upwork` fixture checks the worst-case 15% fee only (F3). `.cursorrules` change-safety and layout drift fixed; verifier check 10 covers every script.
+- **`bidder-deploy-basic`:** creates a root `AGENTS.md` (from `templates/AGENTS.md.template`) in the target when it has none; the file only points to `.cursorrules`. An existing `AGENTS.md` is never changed; verify checks it links to `.cursorrules`.
 - **`bidder-session`:** every close/commit/push combination is valid (`push` alone commits then pushes); a whole-tree word (`full`, `whole`, `complete`, `tree`) commits every changed file regardless of scope or blast radius; secrets are never staged.
 
 ## v0.4.0 — 2026-12-20
