@@ -25,10 +25,16 @@ Honors the **operator handoff contract** (`skills/SKILL_DEPENDENCIES.md`).
 | "I'm done for today" | `@bidder-session close` |
 | "scaffold / set up / initialize" | `@bidder-bootstrap init` |
 | "install into project X" | `@bidder-deploy-basic - X` |
-| "new profile" / "my CV changed" / "add my new project to my profile" | `@bidder-profile create` / `update` |
+| "create my personal profile" / "build a profile from my CV" | `@bidder-profile create personal - <source>` |
+| "create my business / company / studio / agency profile" | `@bidder-profile create business - <source>` |
+| "my CV changed" / "add my new project to my profile" | `@bidder-profile update <profile-id> - <source>` |
+| "show my profiles" / "which profiles do I have" | `@bidder-profile list` (core + platform) |
+| "my profiles are in .work.bidder" / "move my profiles" | `@bidder-profile migrate` |
 | "is my profile ready" / "certify" | `@bidder-profile audit` |
 | "which platforms should I join" / "where should I sell" | `@bidder-presence plan` |
-| "set up / write my <platform> profile" / "make my Fiverr gigs" / "Malt profile" | `@bidder-presence write <platform>` |
+| "build the optimal business profile for <platform>" / "a personal profile for <platform>" / "set up my <platform> profile" / "make my Fiverr gigs" | `@bidder-presence write <platform> <business\|personal\|profile-id>` — kind from the words used; none named and several certified profiles → ask |
+| "update my platform profiles" / "my profile changed, refresh Upwork" | `@bidder-presence sync [<platform> <profile-id>]` |
+| "how do I work <platform>" / "guide me on <platform>" | the platform profile's `operating-guide.md` if it exists; else `@bidder-presence write <platform> <kind>` (it writes the guide) |
 | "check my <platform> profile" (+ pasted text/screenshot) | `@bidder-presence review <platform>` |
 | "I published my <platform> profile" | `@bidder-presence live <platform> - <url>` |
 | "I got an invite / a brief / a message / a quote request" | `@bidder-intake ingest` (motion `inbound`) |
@@ -50,7 +56,7 @@ Honors the **operator handoff contract** (`skills/SKILL_DEPENDENCIES.md`).
 
 ## Gate check before handoff
 
-For gated routes (`presence plan/write/review`, `match`, `offer write`, `review weekly/monthly`):
+For gated routes (`presence plan/write/sync/review`, `match`, `offer write`, `review weekly/monthly`):
 
 1. Read `.work.bidder/gates.md` and `opportunities/tracker.md`.
 2. If the gate/stage won't hold, don't hand off into a BLOCKED report — say so up front and give the unblocking command:

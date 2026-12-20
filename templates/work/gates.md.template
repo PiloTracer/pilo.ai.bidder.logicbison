@@ -38,7 +38,7 @@ One `## <gate-id>` section per gate, each with the five fields below.
 **Status:** NOT MET
 **Certified:** —
 **By:** @bidder-profile audit
-**Evidence:** `.work.bidder/profiles/<id>/PROFILE.md` passing all 7 checks in `standards/20261220-PROFILE-STANDARD.md`
+**Evidence:** `profiles/<id>/PROFILE.md` (project root) passing all 7 checks in `standards/20261220-PROFILE-STANDARD.md`
 **Next gate:** none — `profiles-ready` is the only global gate; opportunities then advance through the per-opportunity stage machine in `opportunities/tracker.md`
 
 ## Next action

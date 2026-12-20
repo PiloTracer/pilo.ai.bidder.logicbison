@@ -2,7 +2,7 @@
 
 Reference knowledge that shapes the **shape** of an offer and of the operator's public presence. Offer content is profile-driven; its **shape** is platform-driven. Baseline norms live here; dated entries in a consumer project's `reference/PLATFORM_NOTES.md` override them.
 
-> **Verification policy.** Norms below are the framework's knowledge base as of **2026-12-20**. Most were **not** re-verified against live documentation. Exceptions, checked by web search on 2026-12-20 and marked `checked 2026-12-20` in their dossiers: the freelancer-side fee structure of all 10 platforms, Fiverr Briefs, and Malt's quote flow. Several fee facts rest on third-party sources that disagree; the dossier says so where it matters. Every volatile fact (fees, bid currencies, tiers, API availability) carries an `estimated` tag — verify at the platform's documentation URL before relying on it. `@bidder-review monthly` promotes observed norms into dated `reference/PLATFORM_NOTES.md` entries.
+> **Verification policy.** Norms below are the framework's knowledge base as of **2026-12-20**. Most were **not** re-verified against live documentation. Exceptions, checked by web search on 2026-12-20 and marked `checked 2026-12-20` in their dossiers: the freelancer-side fee structure of all 10 platforms, Fiverr Briefs, Malt's quote flow, and — for every platform — the **Account types** (personal vs business/agency) and **Ranking & conversion signals** lines in § Platform profile & listings. Where a platform publishes nothing, those lines say `unknown — verify` instead of guessing. Several fee facts rest on third-party sources that disagree; the dossier says so where it matters. Every volatile fact (fees, bid currencies, tiers, API availability) carries an `estimated` tag — verify at the platform's documentation URL before relying on it. `@bidder-review monthly` promotes observed norms into dated `reference/PLATFORM_NOTES.md` entries.
 
 ## Sales motions (read this first)
 
@@ -77,7 +77,7 @@ Operator-driven: browse a listings URL, answer an invite/brief/quote request, or
 `platforms/<slug>.md` — one per platform, same sections:
 
 1. Model & mechanics (+ motions)
-2. Platform profile & listings — what to set up before the first offer (feeds `@bidder-presence`)
+2. Platform profile & listings — what to set up before the first offer, the **Account types** a personal or business profile maps to, and the **Ranking & conversion signals** the platform documents (feeds `@bidder-presence` and the platform profiles in `profiles/platforms/`)
 3. Search & discovery
 4. Bidding & proposal grammar
 5. Pricing presentation
@@ -87,7 +87,7 @@ Operator-driven: browse a listings URL, answer an invite/brief/quote request, or
 9. Red flags
 10. Bidder OS adaptation rules
 
-`@bidder-presence` loads the dossier to write profile copy and listings; `@bidder-offer` loads it at write time; `@bidder-match` reads it for competition and client-quality signals.
+`@bidder-presence` loads the dossier to build platform profiles (copy, listings, setup checklist, operating guide); `@bidder-offer` loads it at write time; `@bidder-match` reads it for competition and client-quality signals.
 
 ## Next action
 

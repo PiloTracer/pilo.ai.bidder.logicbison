@@ -83,6 +83,7 @@ venv/
 # ---------------------------------------------------------------
 # Bidder OS memory — belongs in consumer projects, never in this
 # framework repo (it holds client data; see README § Path convention).
-# Consumer projects should NOT copy this rule.
+# Consumer projects should NOT copy these rules.
 # ---------------------------------------------------------------
 .work.bidder/
+/profiles/

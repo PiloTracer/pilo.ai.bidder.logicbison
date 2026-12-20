@@ -8,7 +8,13 @@
 
 ## Memory & source of truth
 
-- Project memory lives in `.work.bidder/`. Write it through `bidder-*` skills only.
+- **Profiles live in `profiles/` at this project's root** — core profiles
+  `profiles/<id>/PROFILE.md` (`Kind: personal | business`) and platform profiles
+  `profiles/platforms/<platform>/<id>/` (index: `profiles/platforms/README.md`).
+  Every claim on any platform or in any offer traces to a core profile.
+- Pipeline memory lives in `.work.bidder/`. Write both trees through `bidder-*` skills only.
+- Legacy layout (`.work.bidder/profiles/` or `.work.bidder/platforms/` holding real
+  profiles): stop and run `@bidder-profile migrate` before any profile work.
 - Never hand-promote a gate or stage: `profiles-ready` in `gates.md` is written
   solely by `@bidder-profile audit`; opportunity stages in
   `opportunities/tracker.md` are written by their promoting skill or the operator.
@@ -20,8 +26,8 @@ Bidder OS source pointer (set by `@bidder-deploy-basic`):
 
 BIDDER_SOURCE=REPLACE_BIDDER_SOURCE
 
-1. `.cursorrules` (this file) and `.work.bidder/**` — always read from the
-   **local** project, in every mode.
+1. `.cursorrules` (this file), `profiles/**` and `.work.bidder/**` — always read
+   from the **local** project, in every mode.
 2. **Thin-client** (`BIDDER_SOURCE` set and readable as a directory): read every
    other framework path — `skills/<id>/skill.md`, `skills/SKILL_DEPENDENCIES.md`,
    `standards/**`, `concepts/**`, `scripts/**`, `templates/**` — from
@@ -39,7 +45,7 @@ BIDDER_SOURCE=REPLACE_BIDDER_SOURCE
 | `@bidder-bootstrap` | Scaffold `.work.bidder/` skeleton | none |
 | `@bidder-deploy-basic` | Thin-client deploy / update / status | none |
 | `@bidder-profile` | Create/update/list/audit profiles | none (audit *promotes* `profiles-ready`) |
-| `@bidder-presence` | Plan platforms; draft platform profile copy + listings; record live | `profiles-ready` (plan/write/review) |
+| `@bidder-presence` | Plan platforms; build/sync platform profiles (copy, listings, setup, operating guide); record live | `profiles-ready` (plan/write/sync/review) |
 | `@bidder-intake` | Ingest an opportunity (text/image/PDF/URL) into a brief | none |
 | `@bidder-match` | Score fit vs profile; creative bridges; decide bid/pass | `profiles-ready` (score/decide) |
 | `@bidder-offer` | Generate the full offer package | `profiles-ready` + stage ≥ `qualified` (write) |
@@ -72,11 +78,14 @@ BIDDER_SOURCE=REPLACE_BIDDER_SOURCE
 |------|---------|
 | Open the day | `@bidder-session start` |
 | Where am I? | `@bidder-session status` |
-| Build/refresh a profile | `@bidder-profile create - <path|repo|paste>` / `@bidder-profile update <id>` |
+| Build a core profile | `@bidder-profile create <personal|business> - <path|repo|paste>` |
+| Add evidence / refresh | `@bidder-profile update <id> - <source>` |
 | Certify profiles | `@bidder-profile audit` |
+| All profiles, core + platform | `@bidder-profile list` |
 | Choose platforms | `@bidder-presence plan` |
-| Platform profile + listings | `@bidder-presence write <platform>` |
-| Record published profile | `@bidder-presence live <platform> - <url>` |
+| Build a platform profile | `@bidder-presence write <platform> <personal|business|id>` |
+| Refresh after a core change | `@bidder-presence sync <platform> <id>` |
+| Record published profile | `@bidder-presence live <platform> <id> - <url>` |
 | Capture an opportunity | `@bidder-intake ingest - <job post / image / pdf / url>` |
 | Score fit | `@bidder-match score <opp-id>` |
 | Bid or pass | `@bidder-match decide <opp-id> - <bid|bridge-bid|pass>` |

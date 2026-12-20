@@ -17,6 +17,9 @@ What must be live before the first offer (`@bidder-presence write guru` drafts i
 - **Membership tier** (free vs paid) sets bid count per month, profile ranking and invite reach (`estimated` — check the current table).
 - Feedback % and "Guru rank" drive search position (`estimated`).
 
+- **Account types** (`checked 2026-12-20`, guru.com/help — profile overview): choose an **individual** or a **company** profile; a company profile can feature team members, and WorkRooms support team roles. `personal` → individual profile; `business` → company profile with the owner as the featured accountable member.
+- **Ranking & conversion signals** (`checked 2026-12-20`, guru.com/help; guru.com/pricing): the **Feedback Score** (12-month average weighted by invoice value) shows beside your name in search, quotes and profile, and employers weigh it. Paid memberships include a **search boost**; **Premium quotes** raise a quote's visibility among others. The full search ranking formula is not published (`unknown`).
+
 ## Search & discovery
 
 - Job search filtered by category, skills, budget, location, and **verified payment / employer history**; enable job-match notifications.

@@ -38,7 +38,7 @@ Honors the **operator handoff contract** (`skills/SKILL_DEPENDENCIES.md`) and th
 1. **Pass audit:** every `passed` row from the last month — re-score it against what actually happened in similar markets (client data available). Wrong passes get flagged; right passes get confirmed.
 2. **Bridge audit:** every bridge-bid — outcome per bridge pattern; which patterns earn promotion into `concepts/opportunity-fit/README.md` (via a `reports/` note the operator can adopt).
 3. **Tactic audit:** reply/win rates grouped by the tactic IDs in each offer's `claims-map.md` § Tactics used (playbook §8). Report which tactics co-occur with replies and wins, with sample sizes; recommend adopt / keep testing / drop. Never claim causation from a handful of offers.
-4. **Presence check:** inbound volume per platform (invites, briefs, quote requests, orders captured) vs the presence ledger — platforms with live presence but no inbound get a `@bidder-presence review` suggestion.
+4. **Presence check:** inbound volume per platform (invites, briefs, quote requests, orders captured) vs the platform profile index (`profiles/platforms/README.md`) — platforms with live presence but no inbound get a `@bidder-presence review` suggestion.
 5. **Posture check:** pricing posture vs observed win/loss at price points; capacity vs submission volume.
 6. Write `reports/YYYYMMDD-monthly-review.md`.
 
@@ -47,7 +47,7 @@ Honors the **operator handoff contract** (`skills/SKILL_DEPENDENCIES.md`) and th
 Reconcile, then report. This is the mode the standards name as the reconciler (`standards/20261220-BIDDER-CONVENTIONS.md` § Lifecycle), so it is **not** read-only:
 
 1. Demote any tracker stage whose evidence is missing (`qualified` without `fit.md` → `captured`; `drafted` without `offer/` → `qualified`) and any `profiles-ready` PASS whose cited profile no longer exists. Each demotion is one line in the report with the evidence path checked.
-2. Report: gate ledger (PASS/NOT MET per gate), tracker stage counts, stale drafts (>14 days in `drafted` without submission note), profiles with `stale` audit state, presence rows that are `drafted` but not `live`.
+2. Report: gate ledger (PASS/NOT MET per gate), tracker stage counts, stale drafts (>14 days in `drafted` without submission note), profiles with `stale` audit state, platform profiles whose Sync is `stale` (recomputed against the core profile's Certified date and written back to `profiles/platforms/README.md`), presence rows that are `drafted` but not `live`.
 3. No report file is written; demotions are the only writes.
 
 ---

@@ -11,6 +11,15 @@ Good profile boundaries:
 
 A profile is only as strong as its weakest section: an unevidenced capability is a liability in a bid, an empty pricing posture means offers get priced by guesswork, and a missing voice section means every offer sounds like everyone else.
 
+## Personal and business profiles, then platform profiles
+
+Two layers, one direction of truth:
+
+1. **Core profiles** (`profiles/<id>/PROFILE.md`, project root) — `Kind: personal` (you as an individual) or `Kind: business` (the studio or company you run). They hold the evidence; nothing public says more than they do.
+2. **Platform profiles** (`profiles/platforms/<platform>/<id>/`) — what one core profile looks like on one platform: its fields and limits, its account type (freelancer vs agency/company where the platform offers one), its ranking signals, its listings, and how to work it day to day.
+
+Claims flow down, never up: a platform profile can leave things out or reorder them for its market, but it can't add a claim. When a core profile is re-certified, the platform profiles built from it go `stale` until `@bidder-presence sync` rebuilds them.
+
 ## Capability taxonomy
 
 Proficiency ladder (binding in `20261220-PROFILE-STANDARD.md`):

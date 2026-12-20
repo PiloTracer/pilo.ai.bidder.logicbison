@@ -1,0 +1,51 @@
+# Profiles — core profile index
+Status: no profiles yet
+Needs: your source material (CV, portfolio, project docs, past rates)
+
+> The operator's identity, kept next to the work. **Core profiles** (personal and/or
+> business) hold every capability, proof point, constraint, price band and voice rule;
+> **platform profiles** under `platforms/` are built from them for each freelance
+> platform. Every offer cites a core profile. Schema:
+> `standards/20261220-PROFILE-STANDARD.md` (core) and
+> `standards/20261220-PLATFORM-PROFILE-STANDARD.md` (platform), in the Bidder OS source.
+
+| Profile id | Kind | Positioning (one line) | Domains | Audit state | Last audit | Proof points |
+|------------|------|------------------------|---------|-------------|------------|--------------|
+| <id> | personal / business | <one line> | <domains> | Certified / Draft / Stale | <YYYY-MM-DD or `—`> | <count> |
+
+**Kind (exact):** `personal` (you, as one individual) or `business` (a studio/company you run).
+Build one of each from the same material when you sell both ways; they cross-reference, never duplicate.
+
+## Layout
+
+```text
+profiles/
+├── README.md                          (this index)
+├── <profile-id>/                      core profile — one per personal or business identity
+│   ├── PROFILE.md
+│   └── evidence/
+│       └── source/                    raw material as received
+└── platforms/
+    ├── README.md                      platform profile index (state, sync, public URL)
+    └── <platform>/<profile-id>/       e.g. upwork/<business-id>/, fiverr/<personal-id>/
+```
+
+**Binding:** only `@bidder-profile audit` flips an audit state to `Certified` and
+promotes `profiles-ready` in `.work.bidder/gates.md`. A `Stale` profile stays biddable until
+the next audit re-verifies; demotion happens only on audit failure. A new Certified date
+marks the platform profiles built from the old one `stale` (`@bidder-presence sync`).
+
+## Commands
+
+| You want | Run |
+|----------|-----|
+| A personal profile | `@bidder-profile create personal - <path to CV / portfolio / repos>` |
+| A business profile | `@bidder-profile create business - <path to company material>` |
+| Add new work or evidence | `@bidder-profile update <profile-id> - <source>` |
+| Certify (unlocks bidding) | `@bidder-profile audit` |
+| See every profile, core and platform | `@bidder-profile list` |
+| Build a platform profile | `@bidder-presence write <platform> <personal \| business \| profile-id>` |
+
+## Next action
+
+Run `@bidder-profile create personal - <path to your CV / portfolio / project docs>` (or `business`) to add the first profile.

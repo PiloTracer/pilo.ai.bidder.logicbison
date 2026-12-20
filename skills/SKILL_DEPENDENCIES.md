@@ -10,15 +10,15 @@ bidder-bootstrap init          (scaffold only — no gates)
        ▼
 bidder-profile create/update   ← reads operator material (docs, repos, PDFs, notes)
        │
-       │  Produces: profiles/<id>/PROFILE.md + evidence/
+       │  Produces: profiles/<id>/PROFILE.md + evidence/   (project root; Kind: personal | business)
        ▼
 bidder-profile audit           ONLY writer of the global gate
        │
        │  Gate: profiles-ready  (≥1 profile passes the profile-standard audit)
        ▼
-bidder-presence plan/write     requires profiles-ready
+bidder-presence plan/write/sync requires profiles-ready
        │
-       │  Produces: plans/plan_presence.md · platforms/<platform>/<profile-id>/ · presence ledger (drafted → live by operator)
+       │  Produces: plans/plan_presence.md · profiles/platforms/<platform>/<profile-id>/ · platform profile index (drafted → live by operator; sync current/stale)
        ▼
 bidder-intake ingest           ungated — capture can happen before profiles exist
        │
@@ -79,7 +79,7 @@ Every gated skill self-verifies the ledger in its own I0 pre-check, and `bidder-
 | `bidder-match` | `profiles-ready` (score/decide) | `status` |
 | `bidder-offer` | `profiles-ready` + stage ≥ `qualified` (write); an existing `offer/` package (review/revise); stage `submitted` for followup/interview (`drafted` allowed for interview on `inbound`) | `status` |
 | `bidder-review` | ≥1 tracker row beyond `captured` (weekly/monthly) | `status` |
-| `bidder-presence` | `profiles-ready` (plan/write/review) | `live`, `status` |
+| `bidder-presence` | `profiles-ready` (plan/write/sync/review) | `live`, `status` |
 | `bidder-intake` | — | all |
 | `bidder-profile` | — (audit is the promoter, not a consumer) | all |
 | `bidder-session`, `bidder-bootstrap`, `bidder-deploy-basic` | — | all |

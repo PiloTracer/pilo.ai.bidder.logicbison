@@ -24,6 +24,9 @@ So on Fiverr **the listing is the offer**. Without good gigs, nothing reaches th
   - Gallery: images, an optional short video, PDFs (`estimated` limits).
 - **Seller levels** (New → Level 1 → Level 2 → Top Rated; Fiverr Pro by application) gate visibility and brief invitations (`estimated`).
 
+- **Account types** (`checked 2026-12-20`, help.fiverr.com — Fiverr agencies; Fiverr Pro): `personal` → standard seller (freelancer) profile. `business` → **Fiverr agency**: admitted by application (criteria not published); the freelancer page becomes an agency page shown differently in search, keeping the existing profile; reverting may require onboarding again. **Fiverr Pro** is vetted status for freelancers and a team account for buyers — not an agency account. Never run a second seller account for the business (multiple accounts are a terms risk — confirm at help.fiverr.com).
+- **Ranking & conversion signals** (`checked 2026-12-20`, help.fiverr.com — search & recommendation; achieving levels): textual relevance of the gig (title, tags, description) is the primary driver of position; placement also reflects gig performance on quality and business metrics vs competing gigs. Seller levels rest on rating, response rate, orders, unique clients, earnings and Success Score. Response within ~1 h and ≥90% response rate are third-party rules of thumb (`estimated`). Conversion: gig image + title + starting price form the card; three clear tiers and a tight not-included list cut pre-order questions.
+
 ## Search & discovery
 
 No job search for sellers. Discovery means: buyers find the gig through Fiverr search and categories; the seller watches the **Inbox** (messages), the **Briefs** tab (invitations), and gig analytics (impressions, clicks, conversion). Fix weak gigs from analytics, not from guesses.

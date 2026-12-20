@@ -5,12 +5,12 @@
 ### Skills
 - Format: `{prefix}-{role}` in **kebab-case** (lowercase ASCII, hyphens).
 - Bidder OS prefix: `bidder-` (e.g. `bidder-profile`, `bidder-intake`, `bidder-offer`).
-- Platform presence: `platforms/<platform>/<profile-id>/` under `.work.bidder/` (`profile-copy.md`, `listings.md`, `setup-checklist.md`, `claims-map.md`), ledger `platforms/README.md`.
+- Platform profiles: `profiles/platforms/<platform>/<profile-id>/` at the project root (`PLATFORM_PROFILE.md`, `profile-copy.md`, `listings.md`, `setup-checklist.md`, `operating-guide.md`, `claims-map.md`), index `profiles/platforms/README.md`.
 - System skills: `bidder-session`, `bidder-bootstrap`, `bidder-deploy-basic`, `bidder-director` (meta-orchestrator).
 - Every skill lives at `skills/<id>/skill.md` with YAML frontmatter (`name`, `description`).
 
 ### Documents
-- Profiles: `profiles/<profile-id>/PROFILE.md` under `.work.bidder/`, with `evidence/` beside it. Profile ids are kebab-case (`senior-backend`, `data-ml-ops`).
+- Core profiles: `profiles/<profile-id>/PROFILE.md` at the **project root** (not under `.work.bidder/`), with `evidence/` beside it, `Kind: personal | business`. Profile ids are kebab-case (`jane-doe`, `acme-studio`, `senior-backend`).
 - Opportunity briefs: `opportunities/<opp-id>/brief.md`. Opp ids: `<platform>-<YYYYMMDD>-<slug>` (e.g. `upwork-20261220-erp-sync`). Platform tokens are canonical slugs: `upwork | freelancer | fiverr | malt | peopleperhour | workana | guru | contra | truelancer | twine | generic` (registry: `concepts/platform-adaptation/README.md`).
 - Plans: `plans/plan_<topic>.md`, plus `NEXT.md` / `UNKNOWNS.md`.
 - Research: `research/research_<topic>.md`.
@@ -19,10 +19,14 @@
 
 **Plan vs report (binding).** A **plan** is forward-looking and gets superseded: `plans/plan_<topic>.md` with a Status header. A **report** records work already measured and is never rewritten: `reports/YYYYMMDD-<topic>.md`; a follow-up writes a new dated file.
 
+### Profiles (`profiles/`, project root)
+- `README.md` — core profile index (personal / business)
+- `<profile-id>/` — one core profile + evidence
+- `platforms/README.md` — platform profile index (presence ledger)
+- `platforms/<platform>/<profile-id>/` — one platform profile per platform × core profile
+
 ### Project memory (`.work.bidder/`)
 - `gates.md` — readiness ledger (authoritative gate state)
-- `profiles/` — operator profiles + evidence
-- `platforms/` — public presence per platform (profile copy, listings) + presence ledger
 - `opportunities/` — one dir per opportunity (`brief.md`, `source/`, `fit.md`, `offer/`)
 - `opportunities/tracker.md` — the stage ledger across all opportunities
 - `context/HANDOFF.md` — session handoff

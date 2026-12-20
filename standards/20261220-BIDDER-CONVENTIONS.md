@@ -20,8 +20,9 @@ A gate/stage counts as reached only when its `**Status:**` (or tracker stage cel
 | State | Promoted by (only writer) | Evidence required |
 |-------|---------------------------|-------------------|
 | `profiles-ready` | `@bidder-profile audit` | ≥1 profile passing all 7 audit checks in `20261220-PROFILE-STANDARD.md` |
-| presence `drafted` (per platform × profile; `platforms/README.md`) | `@bidder-presence write` | `platforms/<platform>/<profile-id>/` package passes the presence audit |
-| presence `live` | `@bidder-presence live` (operator-stated) | public URL recorded |
+| platform profile `drafted` (per platform × core profile; `profiles/platforms/README.md`) | `@bidder-presence write\|sync` | `profiles/platforms/<platform>/<profile-id>/` passes the audit in `20261220-PLATFORM-PROFILE-STANDARD.md` |
+| platform profile `live` | `@bidder-presence live` (operator-stated) | public URL recorded |
+| platform profile sync `current`/`stale` | recomputed by `@bidder-review status` / `@bidder-presence status`; `@bidder-presence sync` restores `current` | `Source audit` equals the core profile's Certified date |
 | `captured` | `@bidder-intake ingest` | `brief.md` + `source/` exist |
 | `qualified` | `@bidder-match decide - bid\|bridge-bid` | `fit.md` exists; bridge-bid needs ≥1 honest bridge |
 | `drafted` | `@bidder-offer write\|revise` | `offer/` package passes the coherence audit |
@@ -34,10 +35,10 @@ A gate/stage counts as reached only when its `**Status:**` (or tracker stage cel
 
 | Type | Pattern | Location |
 |------|---------|----------|
-| Profiles | `PROFILE.md` (+ `evidence/`) | `.work.bidder/profiles/<profile-id>/` |
+| Core profiles (personal / business) | `PROFILE.md` (+ `evidence/`); index `README.md` | `<project>/profiles/<profile-id>/` — project root, not `.work.bidder/` |
 | Opportunity briefs | `brief.md`, `fit.md`, `offer/` | `.work.bidder/opportunities/<opp-id>/` |
 | Stage ledger | `tracker.md` | `.work.bidder/opportunities/` |
-| Presence ledger + packages | `README.md`, `<platform>/<profile-id>/` | `.work.bidder/platforms/` |
+| Platform profiles + their index | `README.md`; `<platform>/<profile-id>/` (`PLATFORM_PROFILE.md`, `profile-copy.md`, `listings.md`, `setup-checklist.md`, `operating-guide.md`, `claims-map.md`) | `<project>/profiles/platforms/` |
 | Gate ledger | `gates.md` | `.work.bidder/` |
 | Handoff | `HANDOFF.md` | `.work.bidder/context/` |
 | Plans | `plan_<topic>.md`, `NEXT.md`, `UNKNOWNS.md` | `.work.bidder/plans/` |
@@ -62,6 +63,7 @@ A gate/stage counts as reached only when its `**Status:**` (or tracker stage cel
 ## Gate discipline
 
 - Gated skills read `gates.md` + `tracker.md` in their own I0 pre-check; they do not rely on `bidder-director`.
-- Presence is advisory for match/offer: they **warn**, never block, when the opportunity's platform has no `live` presence row.
+- Presence is advisory for match/offer: they **warn**, never block, when the opportunity's platform has no `live` platform profile row.
+- **Two trees in a project:** `profiles/` (core + platform profiles — the operator's public identity) and `.work.bidder/` (pipeline memory). Both live in the operator's project; neither lives in the Bidder OS source. A project still on the legacy layout (`.work.bidder/profiles/`, `.work.bidder/platforms/`) is migrated with `@bidder-profile migrate` before any profile work.
 - Gate-exempt: `bidder-intake` (all modes), `bidder-session`, `bidder-bootstrap`, `bidder-deploy-basic`, `bidder-profile` (it produces the gate), and every `status` mode.
 - Blocked output shape is fixed (see `skills/SKILL_DEPENDENCIES.md`): `BLOCKED (prerequisite): …` with required state, current state, and the command to proceed.

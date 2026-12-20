@@ -6,7 +6,7 @@
 
 1. **Profiles are evidence.** A profile claim without a linked evidence path is a liability, not an asset. `@bidder-profile audit` enforces this.
 2. **Skills do the orchestration. Standards bind the decisions.** You almost never need to read everything at once — pick what your task needs.
-3. **`.work.bidder/` vs the source repo:** memory (profiles, opportunities, HANDOFF) lives in `.work.bidder/`; skills, standards, concepts, scripts live in the Bidder OS source.
+3. **Your project vs the source repo:** your profiles live in your project's `profiles/` (core personal/business profiles, and `profiles/platforms/` for each platform); pipeline memory (opportunities, HANDOFF, gates) lives in `.work.bidder/`; skills, standards, concepts and scripts stay in the Bidder OS source.
 
 ---
 
@@ -20,12 +20,14 @@
        ├── "Bootstrap / empty .work.bidder"      ──► `@bidder-bootstrap init`
        │                                            (or `REPO_ROOT=/path/to/project bash <bidder-os>/templates/bootstrap.sh`)
        ├── "I just opened the project / lost"     ──► §2 Resume / orient
-       ├── "I want to add or refresh a profile"   ──► `@bidder-profile create - <source>`
+       ├── "I want to add or refresh a profile"   ──► `@bidder-profile create <personal|business> - <source>`
        │                                            or `@bidder-profile update <profile-id>`
        ├── "Is my profile ready to bid from?"     ──► `@bidder-profile audit`
        ├── "Which platforms should I join?"       ──► `@bidder-presence plan`
-       ├── "Write my Upwork/Fiverr/Malt profile"  ──► `@bidder-presence write <platform>`
-       ├── "I published it"                       ──► `@bidder-presence live <platform> - <url>`
+       ├── "Build my business profile for Upwork" ──► `@bidder-presence write upwork business`
+       ├── "Build my personal profile for Fiverr" ──► `@bidder-presence write fiverr personal`
+       ├── "My core profile changed"              ──► `@bidder-presence sync`
+       ├── "I published it"                       ──► `@bidder-presence live <platform> <profile-id> - <url>`
        ├── "Which profile should I bid from?"     ──► `@bidder-profile list` + `@bidder-match`
        ├── "I have an opportunity / invite / brief" ──► `@bidder-intake ingest - <job post>`
        │                                            (paste text, attach image/PDF/screenshot)
@@ -49,12 +51,12 @@ Do these in order. Each step's command is the one to type; each skill stops and 
 
 | # | Step | Command | Done when |
 |---|------|---------|-----------|
-| 0 | Create project memory | `@bidder-bootstrap init` | `.work.bidder/` exists |
-| 1 | Build a profile from your real material (CV, repos, case studies, past invoices for rates) | `@bidder-profile create - <path>` | `profiles/<id>/PROFILE.md` drafted |
+| 0 | Create project memory | `@bidder-bootstrap init` | `profiles/` and `.work.bidder/` exist |
+| 1 | Build your core profile(s) from real material (CV, repos, case studies, past invoices for rates) — personal, business, or both | `@bidder-profile create personal - <path>` / `@bidder-profile create business - <path>` | `profiles/<id>/PROFILE.md` drafted |
 | 2 | Fill the gaps it reports (evidence, rate floor, pricing bands, voice) and certify | `@bidder-profile audit` | `profiles-ready` PASS in `gates.md` |
 | 3 | Choose 2–3 platforms to start on | `@bidder-presence plan` | `plans/plan_presence.md` with your choice |
-| 4 | Draft each platform profile (and gigs / Hourlies / catalog projects where the platform sells packages) | `@bidder-presence write <platform>` | package under `platforms/<platform>/` |
-| 5 | **You** paste it into the platform, finish its setup checklist, publish, and record it | `@bidder-presence live <platform> - <url>` | presence ledger row `live` |
+| 4 | Build each platform profile — e.g. your business profile for Upwork, your personal profile for Fiverr (copy, gigs / Hourlies / catalog projects, setup checklist, operating guide) | `@bidder-presence write <platform> <personal\|business>` | `profiles/platforms/<platform>/<id>/` |
+| 5 | **You** work its `setup-checklist.md`, paste `profile-copy.md` into the platform, publish, and record it; from then on follow its `operating-guide.md` | `@bidder-presence live <platform> <id> - <url>` | `profiles/platforms/README.md` row `live` |
 | 6 | Find work: saved searches (bid platforms), inbox / briefs / quote requests (inbound), gig analytics (listing) — see each dossier's § Search & discovery | `@bidder-intake ingest - <post, invite, brief, message>` | opp `captured` |
 | 7 | Score and decide | `@bidder-match score <opp-id>` then `@bidder-match decide <opp-id> - <bid\|bridge-bid\|pass>` | opp `qualified` or `passed` |
 | 8 | Write the offer in the platform's shape (proposal, custom offer, Malt quote…) | `@bidder-offer write <opp-id>` | opp `drafted` |
@@ -80,28 +82,37 @@ Platforms in the registry: Upwork, Freelancer, Fiverr, Malt, PeoplePerHour, Work
 
 ---
 
-## 3. Build and keep profiles current
+## 3. Core profiles — personal and business (`profiles/`)
+
+Your core profiles are the source of everything: every platform profile and every offer is built from them, and every public claim traces back to their evidence. Keep one **personal** profile (you as an individual) and/or one **business** profile (the studio or company you run).
 
 | You need… | Run |
 |-----------|-----|
-| Build a profile from docs, a local repo, PDFs, notes | `@bidder-profile create - <path|repo|paste>` |
+| Build your personal profile from a CV, repos, PDFs, notes | `@bidder-profile create personal - <path|repo|paste>` |
+| Build your business profile from company material | `@bidder-profile create business - <path|repo|paste>` |
 | Fold new evidence into an existing profile | `@bidder-profile update <profile-id> - <source>` |
-| See every profile, its stage, last audit | `@bidder-profile list` |
+| See every profile — core and platform — with audit and sync state | `@bidder-profile list` |
 | Certify a profile (promotes `profiles-ready`) | `@bidder-profile audit <profile-id>` |
 | Check pricing posture is current | `@bidder-profile update <profile-id> - pricing` |
+| Profiles still under `.work.bidder/profiles/` (older project) | `@bidder-profile migrate` |
 
 **Binding:** only `@bidder-profile audit` promotes or demotes `profiles-ready`. Do not hand-edit a PASS without an audit run.
 
 ---
 
-## 3b. Platform presence
+## 3b. Platform profiles (`profiles/platforms/`)
+
+One platform profile per platform × core profile — e.g. `profiles/platforms/upwork/<business-id>/`, `profiles/platforms/fiverr/<personal-id>/`. Each folder holds `PLATFORM_PROFILE.md` (what it is, state, account type), `profile-copy.md` (paste-ready fields within the platform's limits), `listings.md` (gigs, Hourlies, catalog projects, services — where the platform sells packages), `setup-checklist.md`, `operating-guide.md` (how to find work, bid, deliver and grow on that platform, command by command) and `claims-map.md`.
 
 | You need… | Run |
 |-----------|-----|
-| Which platforms fit each profile | `@bidder-presence plan` |
-| Profile copy + listings for one platform | `@bidder-presence write <platform> [profile-id]` |
-| Audit a draft or your live profile | `@bidder-presence review <platform> - <paste or screenshot>` |
-| Record that it's published | `@bidder-presence live <platform> - <url>` |
+| Which platforms fit each profile, and in which order | `@bidder-presence plan` |
+| The optimal business profile for a platform | `@bidder-presence write <platform> business` |
+| A personal profile for a platform | `@bidder-presence write <platform> personal` |
+| Refresh platform profiles after a core profile changed | `@bidder-presence sync [<platform> <profile-id>]` |
+| Audit a draft or your live profile | `@bidder-presence review <platform> <profile-id> - <paste or screenshot>` |
+| Record that it's published | `@bidder-presence live <platform> <profile-id> - <url>` |
+| How to work a platform day to day | open `profiles/platforms/<platform>/<profile-id>/operating-guide.md` |
 
 ---
 

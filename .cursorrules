@@ -65,8 +65,9 @@ Read these at the start of every conversation:
 | **`.work.bidder/context/HANDOFF.md`** | Session handoff (bidder-session read/write) |
 | **`.work.bidder/plans/NEXT.md`** | Tactical next action |
 | **`.work.bidder/plans/UNKNOWNS.md`** | Open unknowns and blocked decisions |
+| **`profiles/README.md`** · **`profiles/platforms/README.md`** | Core profile index (personal / business) · platform profile index — read before any profile, presence, match or offer work |
 
-Note: in consumer projects those `.work.bidder/` files exist after bootstrap. In this framework repository, consult the equivalents under `templates/work/`.
+Note: in consumer projects those files exist after bootstrap (`profiles/` at the project root, the rest under `.work.bidder/`). In this framework repository, consult the equivalents under `templates/profiles/` and `templates/work/`; this repo never holds real profiles.
 
 ---
 
@@ -80,8 +81,9 @@ Note: in consumer projects those `.work.bidder/` files exist after bootstrap. In
 | `{NEXT}` | `.work.bidder/plans/NEXT.md` |
 | `{UNKNOWNS}` | `.work.bidder/plans/UNKNOWNS.md` |
 | `{TRACKER}` | `.work.bidder/opportunities/tracker.md` |
-| `{PRESENCE}` | `.work.bidder/platforms/README.md` |
-| `{PROFILES_ROOT}` | `.work.bidder/profiles/` |
+| `{PRESENCE}` | `profiles/platforms/README.md` (project root — platform profile index) |
+| `{PROFILES_ROOT}` | `profiles/` (project root — core profiles, `Kind: personal \| business`) |
+| `{PLATFORM_PROFILES}` | `profiles/platforms/<platform>/<profile-id>/` |
 | `{PLATFORM_NOTES}` | `.work.bidder/reference/PLATFORM_NOTES.md` |
 | `{PLATFORM_REGISTRY}` | `concepts/platform-adaptation/README.md` |
 | `{PLATFORM_DOSSIERS}` | `concepts/platform-adaptation/platforms/<slug>.md` |
@@ -116,14 +118,14 @@ BIDDER_SOURCE=REPLACE_BIDDER_SOURCE
 | Mode | Bootstrapped via | Where framework assets live | `BIDDER_SOURCE` |
 |------|------------------|----------------------------|-----------------|
 | **Fat-client** (vendored) | `templates/bootstrap.sh` / `@bidder-bootstrap` | this repo | unset (token left as `REPLACE_BIDDER_SOURCE`) |
-| **Thin-client** (remote) | `@bidder-deploy-basic` | the **source** Bidder OS; this project holds only `.cursorrules` + `.work.bidder/` | set to an absolute path |
+| **Thin-client** (remote) | `@bidder-deploy-basic` | the **source** Bidder OS; this project holds only `.cursorrules` + `profiles/` + `.work.bidder/` | set to an absolute path |
 
 **Resolution rules (agents MUST apply before reading any framework reference):**
 
-1. `.cursorrules` (this file) and `.work.bidder/**` — always read from the **local** project, in both modes.
+1. `.cursorrules` (this file), `profiles/**` and `.work.bidder/**` — always read from the **local** project, in both modes.
 2. **Thin-client** (`BIDDER_SOURCE` set and readable as a directory): read every other framework path — `skills/<id>/skill.md`, `skills/SKILL_DEPENDENCIES.md`, `standards/**`, `concepts/**`, `scripts/**`, `templates/**` — from `$BIDDER_SOURCE/<path>`. Never assume a local framework copy exists.
 3. **Fat-client** (`BIDDER_SOURCE` unset or still `REPLACE_BIDDER_SOURCE`): read those paths locally in this repo.
-4. `.work.bidder/**` and any project code resolve locally in both modes.
+4. `profiles/**`, `.work.bidder/**` and any project code resolve locally in both modes.
 5. **Thin-client + unreachable source:** if `BIDDER_SOURCE` is set but the directory does not exist or `skills/README.md` is unreadable, **stop** and report `bidder-os source unreachable: $BIDDER_SOURCE`. Do not fall back to a guessed path.
 
 **Managed block in a consumer's `.cursorrules`.** Bidder OS owns one region of consumer rule files, delimited by `<!-- BIDDER_OS_BEGIN -->` and `<!-- BIDDER_OS_END -->`, written and refreshed by `@bidder-deploy-basic` from `templates/cursorrules.bidder.template`. Rules:
@@ -144,8 +146,8 @@ Reusable agent skills live under `skills/` (or `$BIDDER_SOURCE/skills/` in thin-
 | `@bidder-session` | Session open/close, context, status, scoped git ops | none |
 | `@bidder-bootstrap` | Scaffold `.work.bidder/` skeleton | none |
 | `@bidder-deploy-basic` | Thin-client deploy / update / status | none |
-| `@bidder-profile` | Create/update/list/audit profiles | none (audit *promotes* `profiles-ready`) |
-| `@bidder-presence` | Plan platforms; draft platform profile copy + listings; record live | `profiles-ready` (plan/write/review) |
+| `@bidder-profile` | Create/update/list/audit/migrate core profiles (personal / business) in `profiles/` | none (audit *promotes* `profiles-ready`) |
+| `@bidder-presence` | Plan platforms; build/sync platform profiles in `profiles/platforms/` (copy, listings, setup, operating guide); record live | `profiles-ready` (plan/write/sync/review) |
 | `@bidder-intake` | Ingest an opportunity (text/image/PDF/URL) into a brief | none |
 | `@bidder-match` | Score fit vs profile; creative bridges; decide bid/pass | `profiles-ready` (score/decide) |
 | `@bidder-offer` | Generate the full offer package | `profiles-ready` + stage ≥ `qualified` (write) |
@@ -164,7 +166,7 @@ Canonical registry: `{PLATFORM_REGISTRY}` — 10 freelance platforms (`upwork | 
 - `@bidder-offer` loads the target platform's dossier at write time; `@bidder-match` reads it for competition and client-quality signals.
 - Dated entries in `{PLATFORM_NOTES}` (consumer projects) override dossier baselines.
 - Winning playbook: `concepts/winning-playbook/README.md` — tactics T1–T25 (selection, offer, follow-up, interview, after-win flywheel). Offers record the tactic IDs they use; `@bidder-review` measures them. They are heuristics until the operator's data confirms them.
-- Public platform presence (profile copy, gigs, Hourlies, catalog projects) is drafted by `@bidder-presence` from a certified profile; the operator publishes it.
+- Platform profiles (profile copy, gigs, Hourlies, catalog projects, setup checklist, operating guide) are built by `@bidder-presence` from one certified core profile — personal or business — into `profiles/platforms/<platform>/<profile-id>/` (`standards/20261220-PLATFORM-PROFILE-STANDARD.md`); the operator publishes them.
 - Operator decision 2026-12-20: Fiverr and Malt added. Still excluded: Toptal, Turing, Andela, Remote OK, Wellfound — talent matching or recruitment. Do not add platforms without an operator decision.
 - No live verification has been done in this environment: volatile facts carry `estimated` tags — verify at the platform's documentation URL before relying on them.
 
@@ -250,10 +252,10 @@ Scope discipline: only produce deliverables directly related to the current requ
 ├── skills/                       (10 bidder-* skills + SKILL_DEPENDENCIES.md)
 ├── standards/                    (binding standards)
 ├── concepts/                     (profile-model, platform-adaptation, opportunity-fit, winning-playbook)
-├── templates/                    (bootstrap.sh, work/ skeleton, cursorrules template)
+├── templates/                    (bootstrap.sh, work/ + profiles/ skeletons, cursorrules template)
 ├── examples/                     (fabricated reference artifacts — not memory)
 ├── scripts/framework-verify.sh
-└── .work.bidder/                 (consumer-project memory; templates/work/ stands in here)
+└── (consumer projects only)      profiles/ (core + platform profiles) · .work.bidder/ (memory) — templates/ stands in here
 ```
 
 ---

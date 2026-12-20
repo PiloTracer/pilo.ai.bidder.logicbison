@@ -1,8 +1,9 @@
 # Profile: senior-backend — Senior backend engineer for data-heavy integrations and API platforms
 Status: Certified (2026-12-20)
 Needs: none
+Kind: personal
 
-> Reference example — fabricated but plausible. The `evidence/...` paths below are illustrative and do not resolve. Do not copy this profile into `.work.bidder/`.
+> Reference example — fabricated but plausible. The `evidence/...` paths below are illustrative and do not resolve. In a real project this file is `profiles/senior-backend/PROFILE.md` at the project root. Do not copy it into a project.
 
 ## 1. Identity & positioning
 

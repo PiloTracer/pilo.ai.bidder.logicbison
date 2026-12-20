@@ -38,28 +38,30 @@ REPO_ROOT="$REPO_ROOT" bash "$SRC/templates/bootstrap.sh"
 ```
 
 2. The script is **copy-if-missing**: every existing file is skipped and reported, never clobbered.
-3. Verify the skeleton: `README.md`, `gates.md`, `context/HANDOFF.md`, `plans/NEXT.md`, `plans/UNKNOWNS.md`, `profiles/README.md`, `opportunities/tracker.md`, `platforms/README.md`, `reference/PLATFORM_NOTES.md`, `research/research_index.md`, `reports/README.md`, `drafts/`.
+3. Verify the skeleton — project root: `profiles/README.md`, `profiles/platforms/README.md`; `.work.bidder/`: `README.md`, `gates.md`, `context/HANDOFF.md`, `plans/NEXT.md`, `plans/UNKNOWNS.md`, `opportunities/tracker.md`, `reference/PLATFORM_NOTES.md`, `research/research_index.md`, `reports/README.md`, `drafts/`.
 4. Report created vs skipped per path.
 5. Close per contract:
-   - Form B when a profile is needed next: `**Next step:** @bidder-profile create - <path to your CV/portfolio/docs>`
+   - Form B when a profile is needed next: `**Next step:** @bidder-profile create personal - <path to your CV/portfolio/docs>` (or `business`)
    - Form A when the skeleton was already complete.
 
 ### status
 
-Read-only: list skeleton paths with `exists` / `missing`; report whether `profiles-ready` is PASS in `gates.md`. No writes.
+Read-only: list skeleton paths (both trees) with `exists` / `missing`; flag a legacy `.work.bidder/profiles/` layout (→ `@bidder-profile migrate`); report whether `profiles-ready` is PASS in `gates.md`. No writes.
 
 ---
 
 ## Skeleton created
 
 ```text
-.work.bidder/
+profiles/                       (project root — the operator's identity)
+├── README.md                   (core profile index: personal / business)
+└── platforms/README.md         (platform profile index / presence ledger)
+
+.work.bidder/                   (pipeline memory)
 ├── README.md
 ├── gates.md
 ├── context/HANDOFF.md
 ├── plans/NEXT.md · plans/UNKNOWNS.md
-├── profiles/README.md          (profile index + schema pointer)
-├── platforms/README.md        (presence ledger)
 ├── opportunities/tracker.md    (stage ledger)
 ├── reference/PLATFORM_NOTES.md
 ├── research/research_index.md

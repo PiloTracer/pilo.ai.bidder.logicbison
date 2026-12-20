@@ -2,7 +2,7 @@
 Status: In review (2026-12-20)
 Needs: operator confirms field limits tagged `estimated`, then pastes into Upwork
 
-> Reference example — fabricated but plausible; built from `examples/profiles/profile-EXAMPLE.md`. Evidence paths are illustrative and do not resolve. Shows the shape of `platforms/<platform>/<profile-id>/profile-copy.md` written by `@bidder-presence write`. Do not copy into `.work.bidder/`.
+> Reference example — fabricated but plausible; built from `examples/profiles/profile-EXAMPLE.md`. Evidence paths are illustrative and do not resolve. Shows the shape of `profiles/platforms/upwork/senior-backend/profile-copy.md` written by `@bidder-presence write upwork personal`. Do not copy into a project.
 
 ## Title (specialized profile)
 

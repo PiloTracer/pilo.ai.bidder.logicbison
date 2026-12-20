@@ -19,10 +19,10 @@ Then in chat:
 ```text
 @bidder-bootstrap init                 # scaffold .work.bidder/ (skip if you ran bootstrap.sh above)
 @bidder-session start                  # bookend the day
-@bidder-profile create - <docs|repo>   # build a profile from your material
+@bidder-profile create personal - <cv>   # core profile (or: business - <company docs>)
 @bidder-profile audit                  # certify -> profiles-ready
 @bidder-presence plan                  # which platforms to start on
-@bidder-presence write upwork          # platform profile copy + listings
+@bidder-presence write upwork business # platform profile: copy, listings, setup, operating guide
 @bidder-intake ingest - <job post>     # capture an opportunity (any format)
 @bidder-match score <opp-id>           # fit vs profile + creative bridges
 @bidder-offer write <opp-id>           # full offer package
@@ -37,7 +37,8 @@ Then in chat:
 
 - **Skills** — `@bidder-session`, `@bidder-bootstrap`, `@bidder-deploy-basic`, `@bidder-profile`, `@bidder-presence`, `@bidder-intake`, `@bidder-match`, `@bidder-offer`, `@bidder-review`, `@bidder-director`.
 - **Standards** — binding contracts (bidder conventions, profile standard, offer standard) keep agent output honest.
-- **`.work.bidder/`** — the project's memory: profiles, opportunity briefs, tracker, `gates.md`, `HANDOFF.md`, `NEXT.md`. Survives session boundaries.
+- **`profiles/`** — your core profiles (personal and/or business) and, under `profiles/platforms/`, the platform profile built from them for each platform you use: paste-ready copy, listings, setup checklist, and an operating guide for that platform.
+- **`.work.bidder/`** — the project's pipeline memory: opportunity briefs, tracker, `gates.md`, `HANDOFF.md`, `NEXT.md`. Survives session boundaries.
 - **Gates** — one global gate (`profiles-ready`); opportunities then move through a per-opportunity stage machine: `captured → qualified → drafted → submitted → won/lost/passed`. Skip a step and the agent **stops** with a redirect.
 - **Winning playbook** — tactics from selection to repeat business (`concepts/winning-playbook/`); every offer records the tactics it used and `@bidder-review` measures reply, interview and close rates per platform, so you learn what wins for *you*.
 - **Creative bridging** — when a profile doesn't literally fit the project, offers are built from transferable capabilities, honestly framed, and never invented (see `standards/20261220-OFFER-STANDARD.md`).
@@ -48,12 +49,26 @@ Result: every bid you send is consistent with who you actually are, adapted to t
 
 ## Path convention (read this once)
 
-Two trees, never mixed: **memory** (profiles, opportunities, HANDOFF, gates) lives in a project's `.work.bidder/`; **framework** files (skills, standards, concepts, scripts, templates) live in this repository. Docs write memory paths with the `.work.bidder/` prefix or relative to it (`profiles/<id>/PROFILE.md` means `.work.bidder/profiles/<id>/PROFILE.md`).
+Three trees, never mixed: **profiles** (core personal/business profiles and the platform profiles built from them) live in a project's `profiles/`; **memory** (opportunities, HANDOFF, gates, reports) lives in its `.work.bidder/`; **framework** files (skills, standards, concepts, scripts, templates) live in this repository. `profiles/<id>/PROFILE.md` is always relative to the project root; other memory paths are relative to `.work.bidder/` (`opportunities/tracker.md` means `.work.bidder/opportunities/tracker.md`).
 
-| Where you are | Memory | Framework files |
-|---------------|--------|-----------------|
-| **Consumer project** (typical) | `your-project/.work.bidder/` | thin client: `$BIDDER_SOURCE/…` (set by `@bidder-deploy-basic`) |
-| **This framework repo** | none — `templates/work/` shows the skeleton; `.work.bidder/` is git-ignored here so client data can't be committed with the framework | repo root (`skills/`, `standards/`, …) |
+| Where you are | Profiles | Memory | Framework files |
+|---------------|----------|--------|-----------------|
+| **Consumer project** (thin client) | `your-project/profiles/` — `<id>/PROFILE.md` (personal / business) + `platforms/<platform>/<id>/` | `your-project/.work.bidder/` | `$BIDDER_SOURCE/…` (set by `@bidder-deploy-basic`) |
+| **This framework repo** | none — `templates/profiles/` shows the skeleton; `/profiles/` is git-ignored here | none — `templates/work/` shows the skeleton; `.work.bidder/` is git-ignored here | repo root (`skills/`, `standards/`, …) |
+
+```text
+your-project/
+├── .cursorrules                       managed Bidder OS block (+ BIDDER_SOURCE pointer)
+├── profiles/
+│   ├── README.md                      core profile index
+│   ├── jane-doe/PROFILE.md            Kind: personal  (+ evidence/)
+│   ├── acme-studio/PROFILE.md         Kind: business  (+ evidence/)
+│   └── platforms/
+│       ├── README.md                  platform profile index: state, sync, public URL
+│       ├── upwork/acme-studio/        "the optimal business profile for Upwork"
+│       └── fiverr/jane-doe/           "a personal profile for Fiverr"
+└── .work.bidder/                      gates, HANDOFF, plans, opportunities, reports
+```
 
 Bootstrap always runs from the **project root**: `REPO_ROOT=/path/to/project bash <source>/templates/bootstrap.sh`.
 
@@ -98,8 +113,8 @@ opportunity (text/img/pdf/screenshot) ──► @bidder-intake ingest
 | `@bidder-session` | Session open/close, context, status, scoped git ops | none |
 | `@bidder-bootstrap` | Scaffold `.work.bidder/` in a project | none |
 | `@bidder-deploy-basic` | Thin-client deploy of the framework into a target | none |
-| `@bidder-profile` | Create/update/list/audit operator profiles from docs & repos | promotes `profiles-ready` |
-| `@bidder-presence` | Choose platforms; draft platform profile copy + listings from a certified profile | `profiles-ready` |
+| `@bidder-profile` | Create/update/list/audit/migrate core profiles (personal / business) from docs & repos | promotes `profiles-ready` |
+| `@bidder-presence` | Choose platforms; build and sync platform profiles (copy, listings, setup, operating guide) from a certified core profile | `profiles-ready` |
 | `@bidder-intake` | Ingest an opportunity (text, images, PDFs, exports) into a brief | none |
 | `@bidder-match` | Score fit vs profile(s); propose creative bridges | `profiles-ready` |
 | `@bidder-offer` | Offer package per platform and motion; follow-up; call prep + scope confirmation | `profiles-ready` + stage ≥ `qualified` |

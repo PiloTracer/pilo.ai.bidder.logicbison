@@ -1,0 +1,28 @@
+# Platform profiles — index (presence ledger)
+Status: no platform profiles yet
+Needs: none
+
+> One row per platform × core profile. Each row is a folder `<platform>/<profile-id>/`
+> holding paste-ready profile copy, listings, a setup checklist, an operating guide for
+> that platform, and a claims map — all derived from `../<profile-id>/PROFILE.md`.
+> Schema: `standards/20261220-PLATFORM-PROFILE-STANDARD.md` (Bidder OS source).
+> Registry of platforms: `concepts/platform-adaptation/README.md`.
+
+| Platform | Profile id | Kind | State | Sync | Folder | Public URL | Source audit | Updated |
+|----------|------------|------|-------|------|--------|------------|--------------|---------|
+| <slug> | <profile-id> | personal / business | drafted / live | current / stale | `<slug>/<profile-id>/` | <url or `—`> | <core Certified date> | <YYYY-MM-DD> |
+
+**State (exact):** `drafted` (written by `@bidder-presence write` / `sync`), `live` (written by
+`@bidder-presence live`, operator-stated, with the public URL).
+**Sync (exact):** `current` when `Source audit` matches the core profile's Certified date, else
+`stale` — run `@bidder-presence sync <platform> <profile-id>`.
+
+A platform absent from this table has no presence; `@bidder-match` and `@bidder-offer` warn (never
+block) when an opportunity's platform has no `live` row. A profile that existed before Bidder OS is
+recorded with `@bidder-presence live <platform> <profile-id> - <url>`.
+
+**Slugs:** `upwork | freelancer | fiverr | malt | peopleperhour | workana | guru | contra | truelancer | twine`.
+
+## Next action
+
+Run `@bidder-presence plan` once `profiles-ready` is PASS in `.work.bidder/gates.md`.

@@ -15,6 +15,9 @@ What must be live before the first offer (`@bidder-presence write twine` drafts 
 - **Profile**: role(s), bio, rate, location, skills, and a strong **portfolio** (images/video/audio/links) — Twine is sample-led.
 - Twine Pro subscription adds visibility and leads (`estimated`).
 
+- **Account types** (`checked 2026-12-20`, help.twine.net): an open, free freelancer profile with up to **five roles**; a paid **Pro** subscription is an add-on to that account. No agency/company account documented (`unknown`): `personal` → the fit; `business` → present the studio through the owner's profile and verify at help.twine.net.
+- **Ranking & conversion signals** (`checked 2026-12-20`, twine.net blog/help): clients judge name, photo, location and cover image first (cover ≥585×160 px, 1170×320 preferred); testimonials can be requested from past clients and are sent automatically after Twine jobs; every pitch is manually reviewed by Twine's team. **Pro** members are featured above regular freelancers in client searches (vendor claim: ~30% higher hire chance — `estimated`). Free accounts report tight application limits (`estimated`, user reviews).
+
 ## Search & discovery
 
 - Job listing filtered by role, category, budget, and remote; set job alerts per role. Applications are capped/ordered per brief (`estimated`) — apply early.

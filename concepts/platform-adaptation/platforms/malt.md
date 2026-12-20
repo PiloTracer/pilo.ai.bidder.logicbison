@@ -17,6 +17,9 @@ On Malt **the profile is the funnel**: search ranking and profile completeness d
 - Badges such as "Super Malter" reward response rate, reviews and activity (`estimated`).
 - Language: write the profile in the language of the target market (FR for France, etc.); a second-language profile is a bridge, not a native claim.
 
+- **Account types** (`checked 2026-12-20` — no agency product found in Malt's public help or pages): Malt profiles are individual freelancer profiles. `personal` → the natural fit. `business` → `unknown`: present the business through the owner's freelancer profile (company name in the experience/description) and verify at help.malt.com whether an agency/company profile exists before planning one.
+- **Ranking & conversion signals** (`checked 2026-12-20`, help.malt.com — visibility; ranking; Super Malter): to appear in search a profile needs a photo, a title, four skills, a business category, one experience entry and status **available**; answering every proposal and keeping a rating ≥3.75/5 are required for visibility. Ranking uses filters (availability, rate, location), keyword relevance, reviews/ratings and response rate to proposals; declining for limited availability or ignoring messages lowers position. **Super Malter** levels (points over 15 months; badge filterable by clients) raise visibility; 100% profile completion earns points. Description ≥200 words (malt.de freelancer page).
+
 ## Search & discovery
 
 No job search to browse. Discovery = being found: watch **messages / project requests**, keep availability current, and track profile views/search appearances in the dashboard. Bringing an existing client onto Malt via a quote is also a valid entry path.

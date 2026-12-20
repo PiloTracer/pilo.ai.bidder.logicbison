@@ -1,6 +1,10 @@
 # Profile Standard
 
-Binding schema for `profiles/<profile-id>/PROFILE.md`. `@bidder-profile` writes to it; `@bidder-profile audit` certifies against it; `@bidder-match` and `@bidder-offer` read from it.
+Binding schema for **core profiles**: `profiles/<profile-id>/PROFILE.md` in the operator's project. `@bidder-profile` writes to it; `@bidder-profile audit` certifies against it; `@bidder-presence`, `@bidder-match` and `@bidder-offer` read from it.
+
+## Location (binding)
+
+Core profiles live at the **project root** of the operator's project (the thin client) — `<project>/profiles/<profile-id>/PROFILE.md` with `evidence/` beside it — not inside `.work.bidder/`, and never in the Bidder OS source. `profiles/README.md` is the core index. Platform profiles derived from them live under `profiles/platforms/` (`20261220-PLATFORM-PROFILE-STANDARD.md`). `bootstrap.sh` creates `profiles/README.md` and `profiles/platforms/README.md`; `@bidder-profile create` creates each `profiles/<profile-id>/`.
 
 ## Document shape
 
@@ -10,9 +14,12 @@ Every PROFILE.md opens with the Status/Needs header (≤4 lines) and closes with
 # Profile: <id> — <one-line positioning>
 Status: Draft | Certified | Stale            (date of last audit)
 Needs:  <what the operator must supply>, or none
+Kind:   personal | business
 ```
 
-Paired profiles: one operator may certify an individual profile and a business/studio profile from the same corpus. They must not duplicate — the individual carries skill-level capabilities and proof; the business carries delivery shapes and engagement/compliance rules — and they cross-reference each other by path.
+**Kind (binding).** `personal` — one individual, first person, skill-level capabilities and proof. `business` — a studio/company the operator runs: delivery shapes, engagement models, compliance rules, and the public-name rule (who is named on public surfaces). Kind decides which account the profile maps to on each platform (`20261220-PLATFORM-PROFILE-STANDARD.md` rule 3). A profile without a `Kind:` line fails audit check 7.
+
+Paired profiles: one operator may certify a personal and a business profile from the same corpus. They must not duplicate — the personal profile carries skill-level capabilities and proof; the business profile carries delivery shapes and engagement/compliance rules — and they cross-reference each other by path in §1 (`Pair: profiles/<other-id>/PROFILE.md`).
 
 ## Required sections
 
@@ -68,7 +75,7 @@ Unknown handling (binding): a constraint the corpus does not state stays `unknow
 
 ### 7. Platform assets
 
-Per platform: profile URL, portfolio links, response-time norm, connects/bid budget if applicable.
+Per platform: profile URL, portfolio links, response-time norm, connects/bid budget if applicable. Which items are **publishable** on public surfaces (and which are held back) is decided here — platform profiles only use publishable items. Public platform copy itself is not written here: it lives in `profiles/platforms/<platform>/<profile-id>/` (`@bidder-presence write`).
 
 ## Audit checklist (what `@bidder-profile audit` verifies)
 
@@ -78,11 +85,12 @@ Per platform: profile URL, portfolio links, response-time norm, connects/bid bud
 4. Voice section filled (tone, banned phrases, languages).
 5. Constraints filled (at minimum rate floor + concurrency).
 6. No `unknown` masquerading as a capability.
-7. Status/Needs header + `## Next action` present.
+7. Status/Needs/Kind header + `## Next action` present.
 
 All pass → profile `Certified`, `profiles-ready` promoted (if this is the first or a better certified profile). Any fail → `Draft`, failures listed in `## Next action`.
 
 ## Freshness
 
 - Materially changed evidence (new project, new domain) → profile marked `Stale`; `profiles-ready` stays PASS until the next audit re-verifies (demotion only on audit failure).
+- A new Certified date on a core profile makes every platform profile built from an older date `stale` in `profiles/platforms/README.md`; `@bidder-presence sync` refreshes them.
 - `@bidder-review weekly` suggestions route here as `@bidder-profile update` proposals — advisory, operator-approved.

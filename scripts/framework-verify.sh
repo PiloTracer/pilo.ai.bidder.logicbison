@@ -23,6 +23,9 @@ if [[ "${1:-}" == "--self-test" ]]; then
   sed -i 's/^## Search & discovery/## Search/' "$tmp/fw/concepts/platform-adaptation/platforms/malt.md"
   sed -i 's/fiverr | malt | /malt | /' "$tmp/fw/CONVENTIONS.md"
   rm "$tmp/fw/concepts/platform-adaptation/platforms/fiverr.md"
+  sed -i 's#profiles/platforms/README.md#.work.bidder/platforms/README.md#' "$tmp/fw/skills/bidder-match/skill.md"
+  sed -i 's/^- \*\*Account types\*\*/- Account types/' "$tmp/fw/concepts/platform-adaptation/platforms/guru.md"
+  sed -i 's/operating-guide\.md/guide.md/g' "$tmp/fw/skills/bidder-presence/skill.md"
   if bash "$tmp/fw/scripts/framework-verify.sh" >"$tmp/broken.out" 2>&1; then
     echo "self-test: planted defects were NOT caught"; echo "RESULT: FAIL"; exit 1
   fi
@@ -30,7 +33,10 @@ if [[ "${1:-}" == "--self-test" ]]; then
   for want in 'bidder-intake missing operator handoff contract' \
               'malt.md missing section: ## Search & discovery' \
               'CONVENTIONS.md slug list differs' \
-              'missing dossier: concepts/platform-adaptation/platforms/fiverr.md'; do
+              'missing dossier: concepts/platform-adaptation/platforms/fiverr.md' \
+              'legacy profile path in skills/bidder-match/skill.md' \
+              'guru.md missing line: **Account types**' \
+              'bidder-presence missing platform profile file: operating-guide.md'; do
     if grep -qF "$want" "$tmp/broken.out"; then echo "  caught: $want"; else echo "  MISSED: $want"; missed=1; fi
   done
   if [[ "$missed" -ne 0 ]]; then echo "RESULT: FAIL"; exit 1; fi
@@ -103,12 +109,12 @@ for needle in '## Operator handoff contract' '## Document clarity contract' 'pro
   fi
 done
 
-# 7. The three binding standards exist
-for f in standards/20261220-BIDDER-CONVENTIONS.md standards/20261220-OFFER-STANDARD.md standards/20261220-PROFILE-STANDARD.md; do
+# 7. The four binding standards exist
+for f in standards/20261220-BIDDER-CONVENTIONS.md standards/20261220-OFFER-STANDARD.md standards/20261220-PROFILE-STANDARD.md standards/20261220-PLATFORM-PROFILE-STANDARD.md; do
   if [[ -f "$f" ]]; then ok "$f exists"; else die "missing standard: $f"; fi
 done
 
-# 8. Concepts: registry + three concept docs
+# 8. Concepts: registry + four concept docs
 for f in concepts/README.md concepts/profile-model/README.md concepts/platform-adaptation/README.md concepts/opportunity-fit/README.md concepts/winning-playbook/README.md; do
   if [[ -f "$f" ]]; then ok "$f exists"; else die "missing concept doc: $f"; fi
 done
@@ -134,6 +140,10 @@ for slug in "${platforms[@]}"; do
   for sec in '## Platform profile & listings' '## Search & discovery' '## Bidder OS adaptation rules'; do
     if grep -qF "$sec" "$f"; then ok "$slug dossier has: $sec"; else die "$f missing section: $sec"; fi
   done
+  # Platform profiles depend on these two lines in § Platform profile & listings
+  for line in '**Account types**' '**Ranking & conversion signals**'; do
+    if grep -qF -- "- $line" "$f"; then ok "$slug dossier has: $line"; else die "$f missing line: $line"; fi
+  done
 done
 
 # 9c. The canonical slug list is identical everywhere it is spelled out
@@ -156,6 +166,12 @@ done
 while IFS= read -r rel; do
   if [[ -f "templates/work/$rel" ]]; then ok "bootstrap source $rel exists"; else die "bootstrap copies missing template: $rel"; fi
 done < <(sed -n 's/^copy_if_missing "${TPL}\/\([^"]*\)".*/\1/p' templates/bootstrap.sh)
+n_ptpl=0
+while IFS= read -r rel; do
+  n_ptpl=$((n_ptpl + 1))
+  if [[ -f "templates/profiles/$rel" ]]; then ok "bootstrap profiles source $rel exists"; else die "bootstrap copies missing profiles template: $rel"; fi
+done < <(sed -n 's/^ *copy_if_missing "${PTPL}\/\([^"]*\)".*/\1/p' templates/bootstrap.sh)
+if [[ "$n_ptpl" -eq 2 ]]; then ok "bootstrap scaffolds profiles/ and profiles/platforms/"; else die "bootstrap.sh copies $n_ptpl profiles templates (expected 2: README.md, platforms/README.md)"; fi
 
 # 12. Cursorrules template carries the managed-block markers + source token
 for marker in 'BIDDER_OS_BEGIN' 'BIDDER_OS_END' 'REPLACE_BIDDER_SOURCE'; do
@@ -174,15 +190,43 @@ else
 fi
 
 # 14. Examples exist
-for f in examples/INDEX.md examples/profiles/profile-EXAMPLE.md examples/platforms/presence-EXAMPLE-upwork.md examples/opportunities/opp-EXAMPLE-brief.md examples/opportunities/opp-EXAMPLE-fit.md examples/opportunities/opp-EXAMPLE-offer.md; do
+for f in examples/INDEX.md examples/profiles/profile-EXAMPLE.md examples/platforms/presence-EXAMPLE-upwork.md examples/platforms/operating-guide-EXAMPLE-upwork.md examples/opportunities/opp-EXAMPLE-brief.md examples/opportunities/opp-EXAMPLE-fit.md examples/opportunities/opp-EXAMPLE-offer.md; do
   if [[ -f "$f" ]]; then ok "$f exists"; else die "missing example: $f"; fi
 done
 
 # 15. Ledger work templates carry exactly one '## Next action'
-for f in templates/work/gates.md.template templates/work/context/HANDOFF.md.template templates/work/plans/NEXT.md.template templates/work/plans/UNKNOWNS.md.template templates/work/opportunities/tracker.md.template templates/work/reference/PLATFORM_NOTES.md.template templates/work/research/research_index.md.template templates/work/reports/README.md.template templates/work/profiles/README.md.template templates/work/platforms/README.md.template; do
+for f in templates/work/gates.md.template templates/work/context/HANDOFF.md.template templates/work/plans/NEXT.md.template templates/work/plans/UNKNOWNS.md.template templates/work/opportunities/tracker.md.template templates/work/reference/PLATFORM_NOTES.md.template templates/work/research/research_index.md.template templates/work/reports/README.md.template templates/profiles/README.md.template templates/profiles/platforms/README.md.template; do
   if [[ ! -f "$f" ]]; then die "missing work template: $f"; continue; fi
   n="$(grep -c '^## Next action' "$f" || true)"
   if [[ "$n" == "1" ]]; then ok "$f has exactly one Next action"; else die "$f has $n '## Next action' headings (expected 1)"; fi
+done
+
+# 16. Profiles live at the project root: no live reference to the legacy
+#     .work.bidder/profiles or .work.bidder/platforms layout (lines that talk
+#     about the legacy layout or migration are allowed).
+for f in .cursorrules README.md START_HERE.md CONVENTIONS.md templates/cursorrules.bidder.template templates/bootstrap.sh \
+         $(find skills standards templates/work templates/profiles -type f | sort); do
+  hits="$(grep -nE '\.work\.bidder/(profiles|platforms)' "$f" | grep -viE 'legacy|migrat' || true)"
+  if [[ -n "$hits" ]]; then die "legacy profile path in $f: ${hits%%$'\n'*}"; fi
+done
+ok "no legacy .work.bidder/profiles or .work.bidder/platforms references"
+
+# 17. Platform profile contract: the presence skill and the standard name every file
+for file in PLATFORM_PROFILE.md profile-copy.md listings.md setup-checklist.md operating-guide.md claims-map.md; do
+  for f in skills/bidder-presence/skill.md standards/20261220-PLATFORM-PROFILE-STANDARD.md; do
+    id="$(basename "$(dirname "$f")")"; [[ "$f" == standards/* ]] && id="platform profile standard"
+    if grep -qF "$file" "$f"; then ok "$id names $file"; else die "$id missing platform profile file: $file"; fi
+  done
+done
+for mode in '### plan' '### write' '### sync' '### review' '### live' '### status'; do
+  if grep -qF "$mode" skills/bidder-presence/skill.md; then ok "bidder-presence has mode: ${mode#\#\#\# }"; else die "bidder-presence missing mode: ${mode#\#\#\# }"; fi
+done
+
+# 18. Core profiles carry a Kind (personal | business)
+if grep -qF 'Kind:   personal | business' standards/20261220-PROFILE-STANDARD.md; then ok "profile standard defines Kind"; else die "profile standard missing Kind header"; fi
+if grep -qF '| Kind |' templates/profiles/README.md.template; then ok "core profile index has a Kind column"; else die "templates/profiles/README.md.template missing Kind column"; fi
+for mode in '### create' '### migrate' '### audit'; do
+  if grep -qF "$mode" skills/bidder-profile/skill.md; then ok "bidder-profile has mode: ${mode#\#\#\# }"; else die "bidder-profile missing mode: ${mode#\#\#\# }"; fi
 done
 
 if [[ "$errors" -gt 0 ]]; then

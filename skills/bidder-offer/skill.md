@@ -40,9 +40,9 @@ BLOCKED (prerequisite): <profiles-ready | opportunity qualified> not confirmed
   To proceed: <command>
 ```
 
-Load: brief.md, fit.md (chosen profile + bid mode + bridges), PROFILE.md (capabilities, proof points, pricing posture, voice), `reference/PLATFORM_NOTES.md` if present.
+Load: brief.md, fit.md (chosen profile + bid mode + bridges), the chosen core profile `profiles/<id>/PROFILE.md` (capabilities, proof points, pricing posture, voice), its platform profile `profiles/platforms/<platform>/<id>/` when one exists (the offer must stay consistent with the public headline, rate and portfolio the client will open), `.work.bidder/reference/PLATFORM_NOTES.md` if present.
 
-**Presence warning (never blocks):** if `.work.bidder/platforms/README.md` has no `live` row for this platform and profile, repeat the warning from `@bidder-match` in the report — the package can be written, but the operator can't submit it until the platform profile is live.
+**Presence warning (never blocks):** if `profiles/platforms/README.md` has no `live` row for this platform and profile, repeat the warning from `@bidder-match` in the report — the package can be written, but the operator can't submit it until the platform profile is live.
 
 ---
 

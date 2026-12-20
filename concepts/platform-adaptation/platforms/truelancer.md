@@ -15,6 +15,9 @@ What must be live before the first offer (`@bidder-presence write truelancer` dr
 - **Profile**: title, about, skills, hourly rate, portfolio, verifications. Keep the rate at the posture band even when the market's posted budgets run low — the profile sets the floor buyers see.
 - **Membership plans** change monthly proposal counts and visibility (`estimated`).
 
+- **Account types** (`unknown` — Truelancer's membership agreement mentions programs for freelancers **and companies**, but no public description of a company/agency seller profile was found): `personal` → freelancer profile. `business` → verify at support.truelancer.com before planning a company presence.
+- **Ranking & conversion signals** (`checked 2026-12-20`, truelancer.com/legal/membership-policy): memberships set a monthly proposal allowance and renew automatically (paid fees are not refunded). About 20 free proposals/month on the free tier (`estimated`, third-party). How membership affects search ranking is not published (`unknown`) — spend proposals only on scored, above-floor opportunities.
+
 ## Search & discovery
 
 - Project search filtered by skills, budget, and recency. Filter hard on budget: most posts fail the floor here (see adaptation rules).

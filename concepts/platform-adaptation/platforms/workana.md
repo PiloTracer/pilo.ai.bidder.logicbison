@@ -17,6 +17,9 @@ What must be live before the first offer (`@bidder-presence write workana` draft
 - Profile completeness affects visibility in search and which projects you can bid on (`estimated`).
 - A profile in a language outside the operator's native list is a bridge — say so in the voice section, never fake fluency.
 
+- **Account types** (`estimated` — agency profiles appear as a separate category in Workana search filters per third-party tooling; no official guide found): `personal` → freelancer profile. `business` → agency profile likely available — verify at help.workana.com before choosing. Profiles are approved by Workana curators before clients see them (paid Priority Moderation speeds this, `checked 2026-12-20`).
+- **Ranking & conversion signals** (`checked 2026-12-20`, help.workana.com — badges; levels): a **level system** (badges; TOP 100 for the top of Workana's ranking) — the level also caps how many projects you can run at once and grows with completed projects and achievements. Paid plans add categories, skills and certifications to the profile, which widens the searches you appear in (older Workana blog — `estimated`). How internal search orders freelancers is not published (`unknown`). Write in the client's language (ES/PT).
+
 ## Search & discovery
 
 - Project listing filtered by category, skills, language, budget, and date; set alerts for your skills.

@@ -32,7 +32,7 @@ if [ -f "$ROOT/skills/bidder-session/skill.md" ]; then ROLE=source; else ROLE=ta
 | Role | Commit scope |
 |------|--------------|
 | source (framework repo) | repo-wide `git add -A` |
-| target (consumer project) | `git add -A -- .work.bidder` only |
+| target (consumer project) | `git add -A -- .work.bidder profiles` only |
 
 - Commit format: `BID-<n>: description` when a ref is known, else `type: description`. No `Co-authored-by:` trailers, no agent attribution.
 - If the directory is not a git repository, skip git steps and say so — never `git init` without being asked.
@@ -48,7 +48,8 @@ if [ -f "$ROOT/skills/bidder-session/skill.md" ]; then ROLE=source; else ROLE=ta
 | `.work.bidder/plans/NEXT.md` | Ordered next tasks |
 | `.work.bidder/plans/UNKNOWNS.md` | Open questions |
 | `.work.bidder/gates.md` | Gate ledger (profiles-ready state) |
-| `.work.bidder/profiles/README.md` | Profile index (id, stage, last audit) |
+| `profiles/README.md` | Core profile index — project root (id, kind, audit state, last audit) |
+| `profiles/platforms/README.md` | Platform profile index — project root (platform × profile, state, sync) |
 | `.work.bidder/opportunities/tracker.md` | Opportunity stage ledger + brief summary |
 
 Missing skeleton → redirect: `To proceed: @bidder-bootstrap init`.
@@ -61,8 +62,8 @@ Missing skeleton → redirect: `To proceed: @bidder-bootstrap init`.
 
 ### start
 
-1. Read HANDOFF, NEXT, UNKNOWNS, gates.md, profiles index, presence ledger (`platforms/README.md`, if present), tracker.
-2. Report: gate state (one line), profiles (ids + audit state), platform presence (live / drafted per platform), open opportunities (stage counts), top 3 NEXT items.
+1. Read HANDOFF, NEXT, UNKNOWNS, gates.md, `profiles/README.md`, `profiles/platforms/README.md`, tracker. Legacy layout (`.work.bidder/profiles/` with real profiles, no `profiles/`) → report it first with `@bidder-profile migrate`.
+2. Report: gate state (one line), core profiles (ids + kind + audit state), platform profiles (live / drafted / stale per platform × profile), open opportunities (stage counts), top 3 NEXT items.
 3. Mark HANDOFF `Open <date> — <goal>` (goal from invocation args, else carry over).
 4. Close per contract (Form A unless something needs attention).
 
@@ -97,7 +98,7 @@ Stage + (optionally) commit the scope. **No** HANDOFF/NEXT writes — session st
 | 3 | tracker.md read; in-flight opportunities listed |
 | 4 | HANDOFF marked Open (start) or Closed (close) |
 | 5 | NEXT/UNKNOWNS refreshed on close |
-| 6 | If commit requested: role resolved; scope staged (target: `-- .work.bidder`); commit verified with SHA |
+| 6 | If commit requested: role resolved; scope staged (target: `-- .work.bidder profiles`); commit verified with SHA |
 | 7 | Commit message shown in report |
 | 8 | Secrets scan: no credentials/client-identifying data written into HANDOFF |
 
@@ -107,7 +108,7 @@ Stage + (optionally) commit the scope. **No** HANDOFF/NEXT writes — session st
 
 - Claiming "context loaded" without reading HANDOFF and tracker.
 - Committing on plain `close`.
-- Staging outside `.work.bidder/` in a target project.
+- Staging outside `.work.bidder/` and `profiles/` in a target project.
 - Writing secrets or client names into HANDOFF.
 - `git init` / `git add -A` repo-wide in a target without being asked.
 - Ignoring an unrecognized parameter silently — report it with a warning.

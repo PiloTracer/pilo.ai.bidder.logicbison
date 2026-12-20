@@ -1,5 +1,9 @@
 # .work.bidder/ — Project memory
 
+Pipeline memory: gates, sessions, opportunities, reports. **Profiles are not here** — core
+profiles (personal / business) and platform profiles live at the project root in `../profiles/`
+(`profiles/README.md` is their index; `profiles/platforms/README.md` indexes platform profiles).
+
 | Path | Purpose |
 |------|---------|
 | `gates.md` | Readiness ledger — the one global gate (`profiles-ready`) and its schema |
@@ -7,10 +11,6 @@
 | `plans/NEXT.md` | Tactical next actions |
 | `plans/UNKNOWNS.md` | Open questions and blocked decisions |
 | `plans/plan_<topic>.md` | Forward-looking plans (superseded, never rewritten) |
-| `profiles/README.md` | Profile index: id, positioning, domains, audit state |
-| `profiles/<id>/PROFILE.md` | One operator profile (+ `evidence/` beside it) |
-| `platforms/README.md` | Presence ledger: per platform × profile, `drafted` / `live` + public URL |
-| `platforms/<platform>/<profile-id>/` | Platform profile copy, listings, setup checklist, claims map (`@bidder-presence`) |
 | `opportunities/tracker.md` | Opportunity stage ledger: `captured → qualified → drafted → submitted → won/lost/passed` |
 | `opportunities/<opp-id>/` | One dir per opportunity: `brief.md`, `source/`, `fit.md`, `offer/` |
 | `reference/PLATFORM_NOTES.md` | Dated, learned-in-practice platform submission norms (override the offer standard) |

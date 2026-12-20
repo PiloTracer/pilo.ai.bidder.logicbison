@@ -27,6 +27,7 @@ else
   BIDDER_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 fi
 TPL="${BIDDER_ROOT}/templates/work"
+PTPL="${BIDDER_ROOT}/templates/profiles"
 
 if [[ -n "${REPO_ROOT:-}" ]]; then
   REPO_ROOT="$(cd "$REPO_ROOT" && pwd)"
@@ -39,6 +40,7 @@ else
 fi
 
 WORK="${REPO_ROOT}/.work.bidder"
+PROFILES="${REPO_ROOT}/profiles"
 
 copy_if_missing() {
   local src="$1" dest="$2"
@@ -63,16 +65,30 @@ copy_if_missing "${TPL}/gates.md.template" "${WORK}/gates.md"
 copy_if_missing "${TPL}/context/HANDOFF.md.template" "${WORK}/context/HANDOFF.md"
 copy_if_missing "${TPL}/plans/NEXT.md.template" "${WORK}/plans/NEXT.md"
 copy_if_missing "${TPL}/plans/UNKNOWNS.md.template" "${WORK}/plans/UNKNOWNS.md"
-copy_if_missing "${TPL}/profiles/README.md.template" "${WORK}/profiles/README.md"
 copy_if_missing "${TPL}/opportunities/tracker.md.template" "${WORK}/opportunities/tracker.md"
-copy_if_missing "${TPL}/platforms/README.md.template" "${WORK}/platforms/README.md"
 copy_if_missing "${TPL}/reference/PLATFORM_NOTES.md.template" "${WORK}/reference/PLATFORM_NOTES.md"
 copy_if_missing "${TPL}/research/research_index.md.template" "${WORK}/research/research_index.md"
 copy_if_missing "${TPL}/reports/README.md.template" "${WORK}/reports/README.md"
 
-for dir in context plans profiles platforms opportunities reference research drafts reports; do
+for dir in context plans opportunities reference research drafts reports; do
   mkdir -p "${WORK}/${dir}"
 done
+
+echo ""
+echo "--- profiles/ (core + platform profiles, project root) ---"
+# Legacy layout: profiles used to live in .work.bidder/profiles/. Never scaffold a
+# second, empty profiles tree beside real ones — @bidder-profile migrate moves them.
+legacy=""
+if compgen -G "${WORK}/profiles/*/PROFILE.md" >/dev/null || [[ -d "${WORK}/platforms" && -n "$(ls -A "${WORK}/platforms" 2>/dev/null | grep -v '^README.md$')" ]]; then
+  legacy=1
+fi
+if [[ -n "${legacy}" && ! -e "${PROFILES}" ]]; then
+  echo "skip (legacy layout in .work.bidder/profiles or .work.bidder/platforms): ${PROFILES}"
+  echo "  -> run @bidder-profile migrate to move profiles to the project root"
+else
+  copy_if_missing "${PTPL}/README.md.template" "${PROFILES}/README.md"
+  copy_if_missing "${PTPL}/platforms/README.md.template" "${PROFILES}/platforms/README.md"
+fi
 
 echo ""
 echo "--- .cursorrules ---"
@@ -89,4 +105,5 @@ else
 fi
 
 echo ""
-echo "Next: @bidder-profile create - <path to your CV / portfolio / project docs>"
+echo "Next: @bidder-profile create personal - <path to your CV / portfolio / project docs>"
+echo "      (or: @bidder-profile create business - <path to company material>)"

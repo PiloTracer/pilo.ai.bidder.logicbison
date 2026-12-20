@@ -18,6 +18,9 @@ What must be live before the first offer (`@bidder-presence write freelancer` dr
 - Bid quota per month depends on membership (free tier limited, `estimated`); paid memberships also add skills slots.
 - No reviews yet → bid on small, fast projects first; the public review count drives later awards.
 
+- **Account types** (`checked 2026-12-20`, freelancer.com/about/terms): free accounts belong to an **individual**; a business or company name may be shown on the account, but the agreement stays with the individual. A company may hold a **corporate account** under a paid corporate subscription (features not documented publicly — `unknown`, verify before choosing). `personal` → individual account; `business` → company name on the owner's account unless the corporate plan is confirmed.
+- **Ranking & conversion signals** (`checked 2026-12-20`, Freelancer.com bid ranking guide): bids are ranked per project for each employer and shown by bid rank by default; employers see ~8 bids per page. Profiles are scored for quality (paid members are scored first), and ratings in **every** category matter — one negative can severely hurt rank. Repeat-hire rate feeds reputation. Bid amount and response time as factors are third-party claims (`estimated`). Conversion: get into the first page of bids — complete profile, skill exams relevant to the niche, fast bids on fresh posts.
+
 ## Search & discovery
 
 - Project search filtered by your **skills** (the feed only shows projects matching selected skills — choose them deliberately), project type (fixed/hourly), budget, client country, and **"verified payment"**.

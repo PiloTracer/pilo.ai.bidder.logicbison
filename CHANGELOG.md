@@ -1,6 +1,19 @@
 # Changelog
 
-## Unreleased — 2026-12-20
+## v0.3.0 — 2026-12-20
+
+Profiles become a first-class tree in the operator's project: core profiles (personal and/or business) and, per platform, platform profiles built from them. Operator decision 2026-12-20; protected files approved 2026-12-20.
+
+- **Layout:** `profiles/` at the thin client's project root — `profiles/<id>/PROFILE.md` + `evidence/` (core) and `profiles/platforms/<platform>/<id>/` (platform). `.work.bidder/` keeps pipeline memory only. `bootstrap.sh` scaffolds `profiles/README.md` and `profiles/platforms/README.md` (templates moved to `templates/profiles/`); it refuses to scaffold beside a legacy `.work.bidder/profiles/` layout and points to `@bidder-profile migrate`.
+- **Core profiles:** `Kind: personal | business` header (audit check 7), `Pair:` cross-reference, publishable vs held-back items in § Platform assets. `@bidder-profile create <personal|business>`; `list` shows core and platform profiles with sync state; new `migrate` mode.
+- **Platform profiles:** new standard `standards/20261220-PLATFORM-PROFILE-STANDARD.md` — one platform × one certified core profile; files `PLATFORM_PROFILE.md`, `profile-copy.md`, `listings.md`, `setup-checklist.md`, `operating-guide.md` (seven sections: go-live → finding work → weekly rhythm → per opportunity → after sending → after the win → measure), `claims-map.md`; index with `State` (`drafted`/`live`) and `Sync` (`current`/`stale`); 10-check audit.
+- **`@bidder-presence`:** `write <platform> <personal|business|id>`, new `sync` mode, kind-fit line in `plan`, optimization against the dossier's ranking signals; writes `profiles/platforms/`.
+- **Platform expertise:** every dossier gains **Account types** (how a personal vs a business profile maps to the platform's account types) and **Ranking & conversion signals**, researched 2026-12-20 from each platform's own help pages where they exist; third-party claims tagged `estimated`, undocumented points `unknown — verify`.
+- **Other skills and docs:** session, match, offer, review, bootstrap, deploy-basic and director read the new paths; session commits `.work.bidder` and `profiles` in a consumer project; offer stays consistent with the platform profile the client will open. README, START_HERE, CONVENTIONS, `.cursorrules` and the managed block updated.
+- **`framework-verify.sh`:** checks the new standard, the `templates/profiles/` sources, the platform-profile file contract and `bidder-presence` modes, `Kind`, dossier account/ranking lines, and that no live doc points at the legacy layout; `--self-test` plants three more defects (7 total).
+- **Examples:** example profile carries `Kind: personal`; new `examples/platforms/operating-guide-EXAMPLE-upwork.md`.
+
+## Unreleased (folded into v0.3.0) — 2026-12-20
 
 Profile-standard and `@bidder-profile` clarifications from first real deployment (thin client `pilo.ai.bidder.project`: two paired profiles built from a live operator corpus).
 

@@ -17,6 +17,9 @@ What must be live before the first offer (`@bidder-presence write contra` drafts
 - Social proof: client recommendations/testimonials on Contra — real ones only.
 - Contra Pro subscription changes some features (`estimated`).
 
+- **Account types** (`estimated` — Contra's own pages show studios and agencies running profiles and hiring independents; no separate account type documented): `personal` → independent profile (the core of Contra). `business` → a studio profile is common practice; verify at help.contra.com how team/studio profiles work before planning one.
+- **Ranking & conversion signals** (`checked 2026-12-20`, contra.com — get discovered; help.contra.com — Top Independent): top-rated profiles are featured on **Discover**; **Work Preferences** help you appear for matching searches; completing the profile checklist improves matching; a claimed custom URL makes the profile easy to share — off-platform sharing is a primary discovery channel. **Top Independent** is invitation-only (profile strength, experience, client recommendations). A discovery score exists but its formula is not published (`unknown`).
+
 ## Search & discovery
 
 - Browse **opportunities** (jobs posted by companies) filtered by skills, rate, and remote/location; apply with a short message.

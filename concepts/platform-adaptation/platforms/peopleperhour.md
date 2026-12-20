@@ -17,6 +17,9 @@ What must be live before the first offer (`@bidder-presence write peopleperhour`
 - **Proposal credits**: a monthly free allowance of proposals; extra credits cost money (`estimated`).
 - Response rate and repeat clients drive "Top Cert"-style badges (`estimated`).
 
+- **Account types** (`checked 2026-12-20` — no agency account type found in PeoplePerHour's public pages): profiles are individual freelancer profiles (`personal`). `business` → `unknown`: verify at support.peopleperhour.com whether a company/agency profile exists; until then present the business through the owner's profile.
+- **Ranking & conversion signals** (`checked 2026-12-20`, peopleperhour.com guides): a **CERT** level shown on the profile is PeoplePerHour's ranking of freelancers (raise it through completed, well-rated work — exact criteria `unknown`). PeoplePerHour's own advice: fill the profile completely and focus on the headline and **first three lines** (shown above "read more"). A paid featured-profile upgrade exists (`estimated`, third-party). Proposals are ranked for buyers (mechanics not published).
+
 ## Search & discovery
 
 - Project search filtered by category, budget, fixed/hourly, and recency; set email alerts.

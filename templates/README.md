@@ -22,15 +22,15 @@ REPO_ROOT=/path/to/project bash <bidder-os>/templates/bootstrap.sh
 | `work/context/HANDOFF.md.template` | `.work.bidder/context/HANDOFF.md` | Session bookmark |
 | `work/plans/NEXT.md.template` | `.work.bidder/plans/NEXT.md` | Tactical next actions |
 | `work/plans/UNKNOWNS.md.template` | `.work.bidder/plans/UNKNOWNS.md` | Open questions |
-| `work/profiles/README.md.template` | `.work.bidder/profiles/README.md` | Profile index + layout |
-| `work/platforms/README.md.template` | `.work.bidder/platforms/README.md` | Platform presence ledger |
+| `profiles/README.md.template` | `profiles/README.md` (project root) | Core profile index (personal / business), layout, commands |
+| `profiles/platforms/README.md.template` | `profiles/platforms/README.md` (project root) | Platform profile index (presence ledger): state, sync, public URL |
 | `work/opportunities/tracker.md.template` | `.work.bidder/opportunities/tracker.md` | Opportunity stage ledger |
 | `work/reference/PLATFORM_NOTES.md.template` | `.work.bidder/reference/PLATFORM_NOTES.md` | Learned-in-practice platform overrides |
 | `work/research/research_index.md.template` | `.work.bidder/research/research_index.md` | Research evidence index |
 | `work/reports/README.md.template` | `.work.bidder/reports/README.md` | Reports-of-record conventions |
 | `cursorrules.bidder.template` | `.cursorrules` (only when absent) | Managed block with `BIDDER_SOURCE` rendered |
 
-Directories `context plans profiles platforms opportunities reference research drafts reports` are created under `.work.bidder/` regardless of templates.
+Directories `context plans opportunities reference research drafts reports` are created under `.work.bidder/` regardless of templates. Profiles are scaffolded at the **project root** (`profiles/`, `profiles/platforms/`), not inside `.work.bidder/`; if the project still has the legacy `.work.bidder/profiles/` layout with real profiles, bootstrap skips `profiles/` and tells the operator to run `@bidder-profile migrate`.
 
 ## The `REPLACE_BIDDER_SOURCE` token
 
@@ -38,7 +38,7 @@ Directories `context plans profiles platforms opportunities reference research d
 
 ## Sync rule (binding)
 
-The `copy_if_missing` list in `bootstrap.sh` **is** the skeleton contract: it must match the skeleton list in `skills/bidder-bootstrap/skill.md` and the checks in `scripts/framework-verify.sh`. Adding, removing, or renaming a work template requires updating all three in the same change.
+The `copy_if_missing` list in `bootstrap.sh` (both `templates/work/` and `templates/profiles/` sources) **is** the skeleton contract: it must match the skeleton list in `skills/bidder-bootstrap/skill.md` and the checks in `scripts/framework-verify.sh`. Adding, removing, or renaming a work template requires updating all three in the same change.
 
 ## Next action
 

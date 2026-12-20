@@ -17,7 +17,7 @@ description: >-
 
 # bidder-deploy-basic
 
-**Purpose:** Wire Bidder OS into a consumer project as a **thin client**: the project owns `.cursorrules` (one managed block) + `.work.bidder/` (memory); skills, standards, concepts, and scripts stay in the **source** and are loaded on demand via the `BIDDER_SOURCE` pointer.
+**Purpose:** Wire Bidder OS into a consumer project as a **thin client**: the project owns `.cursorrules` (one managed block) + `profiles/` (core and platform profiles) + `.work.bidder/` (memory); skills, standards, concepts, and scripts stay in the **source** and are loaded on demand via the `BIDDER_SOURCE` pointer.
 
 Honors the **operator handoff contract** in `skills/SKILL_DEPENDENCIES.md`.
 
@@ -62,7 +62,7 @@ Honors the **operator handoff contract** in `skills/SKILL_DEPENDENCIES.md`.
 | Block markers | `BIDDER_OS_BEGIN`/`END` paired, appear exactly once |
 | Source pointer | `BIDDER_SOURCE=` set and the path resolves to a Bidder OS root (`skills/bidder-session/skill.md` exists there) |
 | Source-resolution rule | block contains the rule telling the agent where skills/standards live |
-| Skeleton | `.work.bidder/` has gates.md, HANDOFF.md, NEXT.md, tracker.md, profiles/README.md |
+| Skeleton | `.work.bidder/` has gates.md, HANDOFF.md, NEXT.md, tracker.md; project root has `profiles/README.md` and `profiles/platforms/README.md` (legacy `.work.bidder/profiles/` → `[FAIL]` with `@bidder-profile migrate`) |
 | Leftover tokens | no `REPLACE_*` tokens anywhere in the block |
 | Foreign-framework collision | target `.cursorrules` keeps its other frameworks' content intact |
 

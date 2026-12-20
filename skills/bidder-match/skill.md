@@ -36,13 +36,13 @@ BLOCKED (prerequisite): profiles-ready not confirmed
 
 Also require `opportunities/<opp-id>/brief.md`; missing → redirect to `@bidder-intake ingest`.
 
-**Presence warning (never blocks):** read `.work.bidder/platforms/README.md`. If the opportunity's platform has no `live` row for any candidate profile, put one line at the top of fit.md and in the report: `Warning: no live <platform> presence recorded — you can't submit there yet. Run @bidder-presence write <platform>, or @bidder-presence live <platform> - <url> if the profile already exists.` Skip for `generic`.
+**Presence warning (never blocks):** read `profiles/platforms/README.md`. If the opportunity's platform has no `live` row for any candidate profile, put one line at the top of fit.md and in the report: `Warning: no live <platform> presence recorded — you can't submit there yet. Run @bidder-presence write <platform> <profile-id>, or @bidder-presence live <platform> <profile-id> - <url> if the profile already exists.` Skip for `generic`.
 
 ---
 
 ## score
 
-1. Load brief + every certified PROFILE.md. Shortlist candidate profiles (domain overlap, constraints, pricing posture).
+1. Load brief + every certified core profile (`profiles/<id>/PROFILE.md`). Shortlist candidate profiles (domain overlap, constraints, pricing posture).
 2. Score each candidate on the rubric (0–100), showing the arithmetic:
 
 | Factor | Weight | Notes |
