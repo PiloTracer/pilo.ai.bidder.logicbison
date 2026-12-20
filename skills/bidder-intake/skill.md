@@ -60,7 +60,7 @@ Read-only: tracker table — opp-id · platform · stage · budget signal · nex
 
 ## status
 
-Read-only counts: captured / qualified / drafted / submitted / closed, plus oldest untouched `captured` row (the leak risk).
+Read-only counts per stage: captured / qualified / drafted / submitted / won / lost / passed, plus oldest untouched `captured` row (the leak risk).
 
 ---
 

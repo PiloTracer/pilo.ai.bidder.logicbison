@@ -77,7 +77,7 @@ Every gated skill self-verifies the ledger in its own I0 pre-check, and `bidder-
 | Skill | Gate its I0 enforces | Ungated modes |
 |-------|---------------------|---------------|
 | `bidder-match` | `profiles-ready` (score/decide) | `status` |
-| `bidder-offer` | `profiles-ready` + stage ≥ `qualified` (write/review); stage `submitted` for followup/interview (`drafted` allowed for interview on `inbound`) | `status` |
+| `bidder-offer` | `profiles-ready` + stage ≥ `qualified` (write); an existing `offer/` package (review/revise); stage `submitted` for followup/interview (`drafted` allowed for interview on `inbound`) | `status` |
 | `bidder-review` | ≥1 tracker row beyond `captured` (weekly/monthly) | `status` |
 | `bidder-presence` | `profiles-ready` (plan/write/review) | `live`, `status` |
 | `bidder-intake` | — | all |

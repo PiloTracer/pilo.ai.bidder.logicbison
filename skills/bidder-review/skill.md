@@ -20,7 +20,7 @@ Honors the **operator handoff contract** (`skills/SKILL_DEPENDENCIES.md`) and th
 
 ## I0 — Pre-check
 
-`opportunities/tracker.md` must have ≥1 row with stage beyond `captured` (drafted/submitted/won/lost/passed with an outcome note). Missing → status still runs; weekly/monthly redirect with the reason.
+`opportunities/tracker.md` must have ≥1 row with stage beyond `captured` (qualified/drafted/submitted/won/lost/passed; outcome stages with an outcome note). Missing → status still runs; weekly/monthly redirect with the reason.
 
 ---
 

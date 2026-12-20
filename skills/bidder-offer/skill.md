@@ -118,7 +118,7 @@ Re-run the § coherence audit on the existing package; report `[PASS]/[FAIL]` pe
 
 ## revise — Update after feedback
 
-Input: client/operator feedback text. Apply changes to the package; re-run the coherence audit (feedback can break coherence — e.g. a client asks for something out of scope or below floor; surface it, don't silently comply). Stage stays `drafted`.
+Input: client/operator feedback text. Apply changes to the package; re-run the coherence audit (feedback can break coherence — e.g. a client asks for something out of scope or below floor; surface it, don't silently comply). The stage does not move: a `drafted` row stays `drafted`, and a `submitted` row (the client came back after submission) stays `submitted`.
 
 ## followup — one follow-up after submission
 

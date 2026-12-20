@@ -8,7 +8,7 @@ Needs: none
 
 - Handle: A. Rivera (fictional).
 - Positioning: "I build and repair the systems where business data moves between platforms — order sync, ERP connectors, API platforms — so operations teams can trust one source of truth."
-- Seniority: senior. Years of relevant experience: 12 (`measured` from the proof points below).
+- Seniority: senior. Years of relevant experience: 12 (`estimated` — operator-stated; the proof points below cover 2022–2024 only, so they can't measure it).
 
 ## 2. Capabilities
 

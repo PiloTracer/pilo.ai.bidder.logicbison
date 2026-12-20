@@ -32,7 +32,8 @@ Honors the **operator handoff contract** in `skills/SKILL_DEPENDENCIES.md`.
 | `@bidder-deploy-basic - /path/to/target` | outbound (from source) | deploy: full block + skeleton |
 | `@bidder-deploy-basic` (from target) | in-place | idempotent re-run; existing block left as is |
 | `@bidder-deploy-basic update` (from target) | in-place | refresh the managed block + re-sync source pointer + self-heal skeleton |
-| `@bidder-deploy-basic status` | report | read-only verification (§ Verify) |
+| `@bidder-deploy-basic - /path/to/target update` | outbound (from source) | same as `update`, applied to the named target |
+| `@bidder-deploy-basic status` (from target) / `@bidder-deploy-basic - /path/to/target status` (from source) | report | read-only verification (§ Verify) |
 | `@bidder-deploy-basic --no-merge` | in-place | never touches an existing `.cursorrules` |
 
 **Default:** bare invocation runs `deploy` (merge semantics): create `.cursorrules` when absent, append the managed block when the file belongs to another framework, no-op when already wired. **Target path is REQUIRED when invoked from the source repo.**
@@ -74,6 +75,7 @@ Report as `[PASS]/[FAIL] <check> — <evidence>` lines.
 | Situation | Behavior |
 |-----------|----------|
 | Target already wired | no-op; report block state; suggest `update` |
+| `update` on a target with no `.cursorrules` and no skeleton | nothing to refresh: report it, then run the `deploy` protocol (render the block, run bootstrap) and say in the report that `update` fell back to `deploy` |
 | Pointer stale (source moved) | `update` re-syncs; `deploy` refuses to clobber and tells the operator to run `update` |
 | Target is this source repo | BLOCKED — deploy into a consumer, not into the framework |
 | `.cursorrules` unreadable/unwritable | report exact error; never work around with sudo |

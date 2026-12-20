@@ -38,7 +38,7 @@ REPO_ROOT="$REPO_ROOT" bash "$SRC/templates/bootstrap.sh"
 ```
 
 2. The script is **copy-if-missing**: every existing file is skipped and reported, never clobbered.
-3. Verify the skeleton: `gates.md`, `context/HANDOFF.md`, `plans/NEXT.md`, `plans/UNKNOWNS.md`, `profiles/README.md`, `opportunities/tracker.md`, `platforms/README.md`, `reference/PLATFORM_NOTES.md`, `research/`, `drafts/`, `reports/`.
+3. Verify the skeleton: `README.md`, `gates.md`, `context/HANDOFF.md`, `plans/NEXT.md`, `plans/UNKNOWNS.md`, `profiles/README.md`, `opportunities/tracker.md`, `platforms/README.md`, `reference/PLATFORM_NOTES.md`, `research/research_index.md`, `reports/README.md`, `drafts/`.
 4. Report created vs skipped per path.
 5. Close per contract:
    - Form B when a profile is needed next: `**Next step:** @bidder-profile create - <path to your CV/portfolio/docs>`
@@ -62,7 +62,9 @@ Read-only: list skeleton paths with `exists` / `missing`; report whether `profil
 ├── platforms/README.md        (presence ledger)
 ├── opportunities/tracker.md    (stage ledger)
 ├── reference/PLATFORM_NOTES.md
-├── research/ · drafts/ · reports/
+├── research/research_index.md
+├── reports/README.md
+├── drafts/
 ```
 
 ## Anti-patterns

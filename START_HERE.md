@@ -18,7 +18,7 @@
 └──────────────────────────────────────────┘
        │
        ├── "Bootstrap / empty .work.bidder"      ──► `@bidder-bootstrap init`
-       │                                            (or `bash templates/bootstrap.sh`)
+       │                                            (or `REPO_ROOT=/path/to/project bash <bidder-os>/templates/bootstrap.sh`)
        ├── "I just opened the project / lost"     ──► §2 Resume / orient
        ├── "I want to add or refresh a profile"   ──► `@bidder-profile create - <source>`
        │                                            or `@bidder-profile update <profile-id>`

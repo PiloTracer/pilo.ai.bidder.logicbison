@@ -249,7 +249,7 @@ Scope discipline: only produce deliverables directly related to the current requ
 ├── README.md · START_HERE.md · CONVENTIONS.md · CHANGELOG.md
 ├── skills/                       (10 bidder-* skills + SKILL_DEPENDENCIES.md)
 ├── standards/                    (binding standards)
-├── concepts/                     (profile-model, platform-adaptation, opportunity-fit)
+├── concepts/                     (profile-model, platform-adaptation, opportunity-fit, winning-playbook)
 ├── templates/                    (bootstrap.sh, work/ skeleton, cursorrules template)
 ├── examples/                     (fabricated reference artifacts — not memory)
 ├── scripts/framework-verify.sh

@@ -4,7 +4,7 @@ Needs: operator approval, then manual submission on Upwork
 
 > Reference example — fabricated but plausible; built from `examples/profiles/profile-EXAMPLE.md`, `opp-EXAMPLE-brief.md` and `opp-EXAMPLE-fit.md`. In a real project these sections are separate files under `opportunities/<opp-id>/offer/` (`cover-letter.md`, `screening-answers.md`, `deliverables.md`, `pricing.md`, `questions.md`, `claims-map.md`). Evidence paths are illustrative. Do not copy into `.work.bidder/`.
 
-## cover-letter.md (Upwork, 198 words)
+## cover-letter.md (Upwork, 192 words)
 
 > 5% of orders mismatching every day, and no one sure whether NAV or the web app is right — I've fixed exactly this: a Dynamics NAV ↔ web-app connector that now moves 12k orders a day with zero data loss.
 >
@@ -70,7 +70,7 @@ Recommended milestone split: M1 $1,200 · M2 $3,900 · M3 $1,700 = $6,800. All p
 
 ### Coherence audit
 
-1 ✓ claims mapped · 2 ✓ prices in band, net ≥ floor at 10% and 15% · 3 ✓ out-of-scope list · 4 ✓ 198 words (Upwork 150–400) · 5 ✓ both screening questions quoted and answered · 6 ✓ opener mirrors the client's 5% and "which system is right" · 7 ✓ AI-artifact scan: no generic opener, no banned phrases; one hedge removed · 8 ✓ no PII · 9 ✓ specificity: NAV, 5%, three deliverables named · 10 ✓ opener = problem + matching proof.
+1 ✓ claims mapped · 2 ✓ prices in band, net ≥ floor at 10% and 15% · 3 ✓ out-of-scope list · 4 ✓ 192 words (Upwork 150–400) · 5 ✓ both screening questions quoted and answered · 6 ✓ opener mirrors the client's 5% and "which system is right" · 7 ✓ AI-artifact scan: no generic opener, no banned phrases; one hedge removed · 8 ✓ no PII · 9 ✓ specificity: NAV, 5%, three deliverables named · 10 ✓ opener = problem + matching proof.
 
 ### Tactics used
 

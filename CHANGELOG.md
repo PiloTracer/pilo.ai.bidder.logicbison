@@ -8,6 +8,18 @@ Profile-standard and `@bidder-profile` clarifications from first real deployment
 - **Paired individual/business profiles:** guidance in `@bidder-profile` I0 and the profile standard — individual carries skill-level capabilities/proof; business carries delivery shapes/compliance; cross-reference by path; no duplication.
 - **Marketplace display rates:** pricing-posture rules — a marketplace display rate is a listing signal/floor for the advertised scope, not necessarily a billing rate; record the lane's treatment; derivable walk-away floors may be recorded with the derivation cited.
 
+Consistency fixes from a framework review:
+
+- **`@bidder-profile audit`:** a certified profile's header is set to `Certified (<date>)`, the token the profile standard and the profile index use (was `PASS`, which no reader recognized as a profile state).
+- **`@bidder-deploy-basic`:** `- /path/to/target update` and `- /path/to/target status` from the source are now defined; `update` on an empty target falls back to `deploy` and says so.
+- **`@bidder-offer revise`:** no longer moves a `submitted` row back to `drafted`.
+- **`@bidder-intake status`** counts the real stages (`won`/`lost`/`passed`, not `closed`); **`@bidder-review`** pre-check lists `qualified` as beyond `captured`.
+- **`@bidder-bootstrap`:** skeleton list now matches `bootstrap.sh` (`README.md`, `research/research_index.md`, `reports/README.md`), as the templates sync rule requires.
+- **Docs:** README path convention rewritten (memory never lives in the framework repo); quickstart runs bootstrap before session start; review gate wording matches the skill; START_HERE's bootstrap command sets `REPO_ROOT`; `skills/README.md` lists director's `list` mode; `.cursorrules` layout lists `winning-playbook`.
+- **Examples:** offer cover letter is 192 words (`wc -w`), not 198; profile years of experience tagged `estimated` (the proof points can't measure 12 years).
+- **`.gitignore`:** added; ignores secrets/temp folders, env files, keys, and `.work.bidder/` in this framework repo.
+- **Protected files (approved 2026-12-20):** offer standard § Platform adaptation — the sales-motion paragraph moved above the platform table (it split the table, leaving the rows without a header); `skills/SKILL_DEPENDENCIES.md` — `bidder-offer` row now says review/revise need an existing `offer/` package, matching the skill.
+
 ## v0.2.0 — 2026-12-20
 
 End-to-end guidance from profile to offer on 10 platforms.

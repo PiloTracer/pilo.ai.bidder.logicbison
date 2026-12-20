@@ -17,8 +17,8 @@ REPO_ROOT=/path/to/project bash templates/bootstrap.sh   # 30-second setup
 Then in chat:
 
 ```text
+@bidder-bootstrap init                 # scaffold .work.bidder/ (skip if you ran bootstrap.sh above)
 @bidder-session start                  # bookend the day
-@bidder-bootstrap init                 # scaffold .work.bidder/
 @bidder-profile create - <docs|repo>   # build a profile from your material
 @bidder-profile audit                  # certify -> profiles-ready
 @bidder-presence plan                  # which platforms to start on
@@ -48,12 +48,12 @@ Result: every bid you send is consistent with who you actually are, adapted to t
 
 ## Path convention (read this once)
 
-Docs often show paths like `.work.bidder/START_HERE.md`. That applies when Bidder OS lives **inside** a consumer project. When the **git root is this framework repository**, the same files sit at the repo root **without** the prefix.
+Two trees, never mixed: **memory** (profiles, opportunities, HANDOFF, gates) lives in a project's `.work.bidder/`; **framework** files (skills, standards, concepts, scripts, templates) live in this repository. Docs write memory paths with the `.work.bidder/` prefix or relative to it (`profiles/<id>/PROFILE.md` means `.work.bidder/profiles/<id>/PROFILE.md`).
 
-| Layout | Where Bidder OS lives | Example |
-|--------|------------------------|---------|
-| **Nested** (typical) | `your-project/.work.bidder/` + source repo elsewhere | `.work.bidder/profiles/` |
-| **Self-hosted** (this repo) | git root *is* the tree | `profiles/` example, `skills/` |
+| Where you are | Memory | Framework files |
+|---------------|--------|-----------------|
+| **Consumer project** (typical) | `your-project/.work.bidder/` | thin client: `$BIDDER_SOURCE/…` (set by `@bidder-deploy-basic`) |
+| **This framework repo** | none — `templates/work/` shows the skeleton; `.work.bidder/` is git-ignored here so client data can't be committed with the framework | repo root (`skills/`, `standards/`, …) |
 
 Bootstrap always runs from the **project root**: `REPO_ROOT=/path/to/project bash <source>/templates/bootstrap.sh`.
 
@@ -103,7 +103,7 @@ opportunity (text/img/pdf/screenshot) ──► @bidder-intake ingest
 | `@bidder-intake` | Ingest an opportunity (text, images, PDFs, exports) into a brief | none |
 | `@bidder-match` | Score fit vs profile(s); propose creative bridges | `profiles-ready` |
 | `@bidder-offer` | Offer package per platform and motion; follow-up; call prep + scope confirmation | `profiles-ready` + stage ≥ `qualified` |
-| `@bidder-review` | Weekly/monthly retro; win-rate; feeds profile updates | ≥1 tracked outcome or draft |
+| `@bidder-review` | Weekly/monthly retro; win-rate; feeds profile updates | ≥1 tracked row beyond `captured` (weekly/monthly) |
 | `@bidder-director` | Route a free-form request to the right skill | routes; checks gates |
 
 ---

@@ -33,10 +33,10 @@ Everything in the package is read by a client before they commit money. Binding:
 
 Format, length, and tone follow the target platform. `reference/PLATFORM_NOTES.md` (learned-in-practice notes) overrides this table when it carries a dated entry.
 
-| Platform | Cover letter norm | Structure notes |
-|----------|-------------------|-----------------|
 Shape also depends on the opportunity's **sales motion** (`bid` | `inbound` | `listing` — `concepts/platform-adaptation/README.md` § Sales motions): `bid` → proposal per the row below; `inbound` → short reply + the platform's quote structure; `listing` → package-change answer priced as an extra.
 
+| Platform | Cover letter norm | Structure notes |
+|----------|-------------------|-----------------|
 | Upwork | 150–400 words; the first two lines decide whether the rest is read | Answer screening fields verbatim; fixed vs hourly per job; connects cost noted in fit.md, not in the offer |
 | Freelancer | 200–500 words; bid amount + timeline are first-class fields | Public bid board: outcome framing beats feature lists; milestone table mandatory |
 | Fiverr | 60–150 words + structured custom-offer fields; no cover-letter culture | Listing motion: the gig is the pitch; custom offers / Briefs carry price · delivery days · revisions · extras; requirements + not-included = scope shield |

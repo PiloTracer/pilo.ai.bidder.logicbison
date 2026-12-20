@@ -77,7 +77,7 @@ Run the profile-standard checklist against each profile (or the named one):
 | 6 | No `unknown` masquerading as capability |
 | 7 | Status/Needs header present; `## Next action` present |
 
-- All pass → write `**Status:** PASS <date>` for the profile, update the index, and **promote** `profiles-ready` to PASS in `gates.md` with evidence = the profile path.
+- All pass → set the profile's header to `Status: Certified (<date>)` (the token `standards/20261220-PROFILE-STANDARD.md` § Document shape defines), set its index row's audit state to `Certified`, and **promote** `profiles-ready` to PASS in `gates.md` with evidence = the profile path.
 - Any fail → profile stays `Draft`; if no profile is certified, **demote** `profiles-ready` to `NOT MET` and list the failures as the profile's `## Next action`.
 - **Unknown constraints are a fail, not a workaround:** when a check-5 field (rate floor, concurrency) is genuinely absent from the corpus and the operator's canon forbids inventing numbers, check 5 fails, the profile stays `Draft`, and each gap is filed in UNKNOWNS.md with a resolution path and surfaced in the profile's `Needs:` header. Certification waits for the operator ruling; the ledger stays honest.
 

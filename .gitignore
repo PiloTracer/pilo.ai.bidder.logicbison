@@ -79,3 +79,10 @@ __pycache__/
 .venv/
 venv/
 .cache/
+
+# ---------------------------------------------------------------
+# Bidder OS memory — belongs in consumer projects, never in this
+# framework repo (it holds client data; see README § Path convention).
+# Consumer projects should NOT copy this rule.
+# ---------------------------------------------------------------
+.work.bidder/
