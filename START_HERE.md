@@ -142,7 +142,7 @@ One platform profile per platform × core profile — e.g. `profiles/platforms/u
 @bidder-session close
 ```
 
-Writes HANDOFF (Closed), refreshes NEXT/UNKNOWNS, drafts a commit message. Commits only when you ask: `@bidder-session close commit` or `close commit push`.
+Writes HANDOFF (Closed), refreshes NEXT/UNKNOWNS, drafts a commit message. Commits only when you ask: `@bidder-session close commit` or `close commit push`. Without closing: `@bidder-session commit`, `push` or `commit push`. Add `full` (or `whole`, `complete`, `tree`) to commit every changed file, whatever the scope.
 
 ---
 

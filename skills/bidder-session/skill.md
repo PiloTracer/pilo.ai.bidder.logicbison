@@ -4,12 +4,14 @@ description: >-
   Session open, close, context, status, and scoped git operations for
   Bidder OS. Verbs: start (load context, mark HANDOFF Open), status
   (read-only snapshot), context (read-only full load), close (write
-  HANDOFF/NEXT/UNKNOWNS; commit only when asked), commit / commit push
-  (standalone checkpoint; session stays open), add (stage only). Commit
-  scope depends on repo role: in the Bidder OS source repo commit applies
-  repo-wide; in a consumer project it applies to `.work.bidder/` only.
-  Never commits unless the invocation includes commit or push. Aliased
-  as session-control.
+  HANDOFF/NEXT/UNKNOWNS; commit only when asked), commit / push / commit
+  push (standalone checkpoint; session stays open), close commit / close
+  commit push, add (stage only). Commit scope depends on repo role: in the
+  Bidder OS source repo commit applies repo-wide; in a consumer project it
+  applies to `.work.bidder/` and `profiles/`. A whole-tree word (full,
+  whole, complete, tree) commits every changed file regardless of scope or
+  blast radius. Never commits unless the invocation includes commit or
+  push. Aliased as session-control.
 ---
 
 # bidder-session
@@ -22,6 +24,21 @@ Honors the **operator handoff contract** in `skills/SKILL_DEPENDENCIES.md`: ever
 
 - **Default close:** never `git commit` or `git push`. Only with `commit` / `push` modifiers.
 - **Always** show the commit message — drafted, used, or `none — working tree clean`.
+- **Verbs and modifiers** — every invocation below is valid; parse the words in any order:
+
+| Invocation | Close (HANDOFF/NEXT/UNKNOWNS) | Commit | Push |
+|------------|-------------------------------|--------|------|
+| `@bidder-session close` | yes | no — draft message only | no |
+| `@bidder-session commit` | no — session stays open | yes | no |
+| `@bidder-session push` | no — session stays open | yes, if the scope is dirty | yes |
+| `@bidder-session commit push` | no | yes | yes |
+| `@bidder-session close commit` | yes | yes | no |
+| `@bidder-session close push` / `close commit push` | yes | yes | yes |
+| `@bidder-session add` | no | stage only | no |
+
+  `push` always implies `commit`: commit whatever in-scope changes exist, then push the branch. With nothing to commit, push the commits already ahead of the remote; nothing ahead → report `nothing to push`. Close writes HANDOFF/NEXT before the commit, so they go into the same commit.
+- **Whole-tree trigger:** if the invocation contains any of the words `full`, `whole`, `complete`, `completo`, `tree`, `todo` (any case; e.g. `close commit push full`, `commit whole tree`), stage **every** changed and untracked path (`git add -A`) in either repo role. Scope limits, touch-scope lists and blast-radius results do not apply: a `risk: high` or out-of-scope result never blocks or shrinks the commit or the push. Only the secrets exclusion below still applies. A whole-tree word without `commit`/`push` (e.g. `close full`) changes only the suggested `git add` in the draft.
+- **Secrets (every commit path, whole tree included):** never stage paths matching `credentials/`, `.env`, `.env.*` (except `.env.example`), `*.pem`, `*.p12`, `*.key`, `*.pfx`, `*.p8`, `*id_rsa*`, `*.token`, `*.secret`. If one is dirty, unstage it, commit the rest, and list it in the report.
 - **Commit scope (binding):** resolve repo role before any git step:
 
 ```bash
@@ -33,6 +50,7 @@ if [ -f "$ROOT/skills/bidder-session/skill.md" ]; then ROLE=source; else ROLE=ta
 |------|--------------|
 | source (framework repo) | repo-wide `git add -A` |
 | target (consumer project) | `git add -A -- .work.bidder profiles` only |
+| either, with a whole-tree word | repo-wide `git add -A` (minus secrets) |
 
 - Commit format: `BID-<n>: description` when a ref is known, else `type: description`. No `Co-authored-by:` trailers, no agent attribution.
 - If the directory is not a git repository, skip git steps and say so — never `git init` without being asked.
@@ -83,9 +101,9 @@ Read-only full load of all I0 files + each certified PROFILE.md's capability tab
 4. Draft commit message; commit/push only if requested (per scope rule).
 5. Completion checklist (§ below). Close per contract.
 
-### commit / commit push / add (standalone)
+### commit / push / commit push / add (standalone)
 
-Stage + (optionally) commit the scope. **No** HANDOFF/NEXT writes — session stays open. Show the draft/used message. `add` stages without committing.
+Stage + commit the scope (whole tree on a whole-tree word), then push when `push` is present. **No** HANDOFF/NEXT writes — session stays open. Show the draft/used message, the SHA and the push result (`<old>..<new> <branch>`). `add` stages without committing. A push rejected by the remote (non-fast-forward, auth) is reported as **fail** with the git output; never force-push unless the operator asks in the same message.
 
 ---
 
@@ -98,7 +116,8 @@ Stage + (optionally) commit the scope. **No** HANDOFF/NEXT writes — session st
 | 3 | tracker.md read; in-flight opportunities listed |
 | 4 | HANDOFF marked Open (start) or Closed (close) |
 | 5 | NEXT/UNKNOWNS refreshed on close |
-| 6 | If commit requested: role resolved; scope staged (target: `-- .work.bidder profiles`); commit verified with SHA |
+| 6 | If commit requested: role resolved; scope staged (target: `-- .work.bidder profiles`; whole-tree word: `git add -A` minus secrets); commit verified with SHA |
+| 6b | If push requested (`push` alone included): pushed, `<old>..<new>` shown, branch in sync with its remote |
 | 7 | Commit message shown in report |
 | 8 | Secrets scan: no credentials/client-identifying data written into HANDOFF |
 
@@ -108,7 +127,9 @@ Stage + (optionally) commit the scope. **No** HANDOFF/NEXT writes — session st
 
 - Claiming "context loaded" without reading HANDOFF and tracker.
 - Committing on plain `close`.
-- Staging outside `.work.bidder/` and `profiles/` in a target project.
+- Treating `@bidder-session push` as invalid, or pushing without committing the dirty scope first.
+- Dropping files from a whole-tree commit because of scope or blast radius.
+- Staging outside `.work.bidder/` and `profiles/` in a target project without a whole-tree word.
 - Writing secrets or client names into HANDOFF.
-- `git init` / `git add -A` repo-wide in a target without being asked.
+- `git init` / `git add -A` repo-wide in a target without being asked (a whole-tree word is asking).
 - Ignoring an unrecognized parameter silently — report it with a warning.
