@@ -20,7 +20,7 @@ On Malt **the profile is the funnel**: search ranking and profile completeness d
 - Language: write the profile in the language of the target market (FR for France, etc.); a second-language profile is a bridge, not a native claim.
 
 - **Account types** (`checked 2026-12-20`, re-checked 2026-12-20 — help.malt.com documents two account kinds: **freelance** accounts (receive opportunities, quotes, invoices) and **client/company** accounts (buyers; administrators and collaborators). No agency/company *seller* account found): Malt profiles are individual freelancer profiles. `personal` → the natural fit. `business` → `unknown`: present the business through the owner's freelancer profile (company name in the experience/description) and verify at help.malt.com whether an agency/company profile exists before planning one.
-- **Ranking & conversion signals** (`checked 2026-12-20`, help.malt.com — visibility; ranking; Super Malter): to appear in search a profile needs a photo, a title, four skills, a business category, one experience entry and status **available**; answering every proposal and keeping a rating ≥3.75/5 are required for visibility. Ranking uses filters (availability, rate, location), keyword relevance, reviews/ratings and response rate to proposals; declining for limited availability or ignoring messages lowers position. **Super Malter** levels (points over 15 months; badge filterable by clients) raise visibility; 100% profile completion earns points. Description ≥200 words (malt.de freelancer page).
+- **Ranking & conversion signals** (`checked 2026-12-20`, help.malt.com — visibility; ranking; Super Malter): to appear in search a profile needs a photo, a title, four skills, a business category, one experience entry and status **available**; answering every proposal and keeping a rating ≥3.75/5 are required for visibility. Ranking uses filters (availability, rate, location), keyword relevance, reviews/ratings and response rate to proposals; declining for limited availability or ignoring messages lowers position. **Super Malter** levels (points over 15 months; badge filterable by clients) raise visibility; 100% profile completion earns points. Description: at least **200 characters** to be visible (help.malt.com, `checked 2026-12-20 (search)`); malt.de recommends ≥200 words — write ≥200 words. Further visibility rules (`checked 2026-12-20 (search)`, help.malt.com): daily rate **≥ €100**; at least 5 areas of expertise to receive project opportunities; a profile not logged into for **3 months** drops out of search; one relevant skill per experience entry.
 
 ## Search & discovery
 
@@ -63,6 +63,16 @@ No public API documented (`estimated`).
 - **Intake:** motion `inbound`; record the request language, company, duration in days, start date, remote/on-site.
 - **Match:** competition intensity reads as "how many freelancers were likely contacted" (unknown → partial credit); client quality leans on company identity and request specificity.
 - **Offer:** inbound shape — `cover-letter.md` holds the first reply; `pricing.md` holds the quote (days × TJM or fixed), net-of-commission floor check shown.
+
+## Official resources
+
+> Facts tagged `checked 2026-12-20 (search)` were read from search-engine summaries of the official page, not the full page. Re-read the page before relying on an exact number; where sources conflict the fact stays `estimated` or `unknown`.
+
+- Commission for freelancers: https://help.malt.com/hc/en-150/articles/29539691425938-How-does-the-Malt-commission-work-for-freelancers
+- Service offers and fees: https://help.malt.com/hc/en-150/articles/29567589850002-Malt-service-offers-and-fees
+- Visibility criteria: https://help.malt.com/hc/en-150/articles/29532973052178-Visibility-of-my-profile
+- Complete and update your profile: https://help.malt.com/hc/en-150/articles/29517405925778-How-do-I-complete-and-update-my-freelancer-profile
+- Availability: https://help.malt.com/hc/en-150/articles/29532261225746-How-do-I-manage-my-availability-on-Malt
 
 ## Next action
 

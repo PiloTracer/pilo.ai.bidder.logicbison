@@ -36,6 +36,7 @@ Everything in the package is read by a client before they commit money. Binding:
 - **Band source**, newest first: the opportunity's own visible competition (e.g. Freelancer's average bid, competing Fiverr Brief offers the operator pasted), then the newest `profiles/platforms/<platform>/<profile-id>/research/` file (`standards/20261220-PLATFORM-PROFILE-STANDARD.md` § Market research). Name the source and its date; research older than 60 days or a `thin` sample is indicative only.
 - **Position:** `below` / `within` / `above` the band's median, with the reason in one line (evidence strength, scope, speed, risk taken on). `above` needs a stated reason the client can see in the cover letter (proof, guarantee, scope); `below` is allowed only above the floor and only as a deliberate cold-start choice the core profile allows.
 - **Never:** below the floor net of fee; anchored to the client's budget ceiling; a price justified only by "competitors charge less".
+- **Published price:** when the offer prices a change to a published listing at that listing's own published tier or extra (e.g. a buyer asks to add what a gig extra already covers), the published price is the band: `Price position: within — published <tier/extra> price`. Name the listing as the source.
 - No band available → `Price position: no market band — priced from posture only` (allowed; `@bidder-presence research` is the suggested next improvement).
 
 ## Offer score (binding)

@@ -63,7 +63,7 @@ Per `standards/20261220-OFFER-STANDARD.md` § Platform adaptation: length, struc
 | `inbound` | Reply to the invite/message/request: short, the client's words back, 1–3 scoping questions, proposed next step | The quote in the platform's structure: Fiverr custom offer (price, delivery days, revisions, extras); Malt quote (days × daily rate, or fixed); Upwork invite (as `bid`) |
 | `listing` | Answer to a buyer asking to change a published package: what's covered, what would be added | The extra/upgrade priced from the band — never a discount on the listed package |
 
-Every motion keeps the full internal package (`deliverables.md` scope shield, `questions.md`, `claims-map.md`), even when the client-facing text is three lines. At write time, load the platform dossier `concepts/platform-adaptation/platforms/<slug>.md` (registry: `concepts/platform-adaptation/README.md`) for mechanics, red flags, and adaptation rules; `reference/PLATFORM_NOTES.md` dated entries override both.
+Every motion keeps the full internal package (`deliverables.md` scope shield, `questions.md`, `claims-map.md`), even when the client-facing text is three lines. At write time, load the platform dossier `concepts/platform-adaptation/platforms/<slug>.md` (registry: `concepts/platform-adaptation/README.md`) for mechanics, red flags, and adaptation rules, and the platform's example for shape (`examples/platforms/kit-EXAMPLE-<slug>.md`, or the full Upwork/Fiverr examples; not binding); `reference/PLATFORM_NOTES.md` dated entries override both.
 
 ### 2. Build the package
 

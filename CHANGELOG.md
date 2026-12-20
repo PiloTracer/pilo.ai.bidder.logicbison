@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+- **Every platform has a worked example:** one-page `examples/platforms/kit-EXAMPLE-<platform>.md` for Freelancer.com, PeoplePerHour, Malt, Workana, Guru, Contra, Truelancer and Twine (account type, key fields, fee arithmetic, listing where sold, first bid/reply in the platform's shape, first setup steps, traps). `@bidder-presence` and `@bidder-offer` point to them as shape references.
+- **Dossiers:** every dossier gains `## Official resources` (official help-centre and pricing pages; facts read from search summaries tagged `checked 2026-12-20 (search)`). New facts: Fiverr levels and Success score rules; Freelancer.com Verified badge and Preferred Freelancer criteria (`estimated`); PeoplePerHour 15 monthly proposal credits (`estimated`); Workana 6 free connects a week; Twine Pro allowance and price; Malt visibility rules (≥200-character description, €100 minimum day rate, 3-month inactivity drop-out).
+- **Claude Code:** `CLAUDE.md` and `.claude/skills/<id>/SKILL.md` links load the ten skills natively.
+- **Fixes from the first scenario run (M4-T4):** `@bidder-presence setup` must change the checkbox and re-read the line before reporting, and shows only the next item (F1); offer standard: a published listing price is `within` (F2); `offer-bid-upwork` fixture checks the worst-case 15% fee only (F3). `.cursorrules` change-safety and layout drift fixed; verifier check 10 covers every script.
+
 ## v0.4.0 — 2026-12-20
 
 The two things Bidder OS must do very well (owner, 2026-12-20): **(1)** guide the operator through the optimal setup of each platform, and **(2)** guide the operator to the best offers. Delivered from the approved master plan `.work/plans/full/20261220-full-plan.md` (M1–M4); protected files approved with the plan 2026-12-20.

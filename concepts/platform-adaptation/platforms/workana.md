@@ -47,7 +47,7 @@ Payment verified · project award history · language consistency (sloppy mixed-
 ## Costs & fees (volatile — `estimated`)
 
 - Commission **per client, by what that client has paid you**: ~20% at the start, 10% once the client has paid you >$300, 5% above $3,000 (`checked 2026-12-20` — https://help.workana.com/hc/en-us/articles/360040846094; the starting band is reported differently by source).
-- Bids use **connects**; optional paid plans add weekly connects (not cumulative) and don't cut commission (`checked 2026-12-20`).
+- Bids use **connects**; optional paid plans add weekly connects (not cumulative) and don't cut commission (`checked 2026-12-20`). The free plan includes **6 connects a week** (Workana blog); the Explorer plan is presented at about US$1 a day (`checked 2026-12-20 (search)`, help.workana.com).
 - A 4.5% fee exists; sources disagree whether client or freelancer pays it (`estimated` — verify).
 
 ## API
@@ -65,6 +65,12 @@ No public API documented (`estimated`). v0.1 discovery is operator-driven via ht
 - **Intake:** record the **job language** as a critical field — keep the verbatim quote plus a translation note beside it.
 - **Match:** weigh budget/timeline fit against the lower-budget culture; below-floor = veto before scoring.
 - **Offer:** generate in the job's language using the profile's voice section. If the job language is **outside the profile's native language list**, flag it as a bridge/gap in `fit.md` — never fake native fluency.
+
+## Official resources
+
+> Facts tagged `checked 2026-12-20 (search)` were read from search-engine summaries of the official page, not the full page. Re-read the page before relying on an exact number; where sources conflict the fact stays `estimated` or `unknown`.
+
+- What Workana costs (commission, plans): https://help.workana.com/hc/en-us/articles/360040846094 (ES: https://help.workana.com/hc/es/articles/360040846094)
 
 ## Next action
 

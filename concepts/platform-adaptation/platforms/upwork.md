@@ -73,6 +73,16 @@ GraphQL API + OAuth 2.0; developer-program approval required (`estimated`) — s
 - **Presence:** one Upwork specialized profile per Bidder OS profile; title/overview/portfolio built from that profile's evidence.
 - **Offer:** connects cost and the contract's service fee are noted in `fit.md`, never in offer text; first two lines binding; screening answers verbatim-quoted then answered; fixed vs hourly structure per the job.
 
+## Official resources
+
+> Facts tagged `checked 2026-12-20 (search)` were read from search-engine summaries of the official page, not the full page. Re-read the page before relying on an exact number; where sources conflict the fact stays `estimated` or `unknown`.
+
+- Freelancer service fee (0–15% per contract, fixed once the contract starts): https://support.upwork.com/hc/en-us/articles/211062538
+- How the Job Success Score is calculated: https://support.upwork.com/hc/en-us/articles/38437458199059-How-is-my-Job-Success-Score-calculated
+- Job Success insights (your own breakdown): https://support.upwork.com/hc/en-us/articles/32389629156755-Job-Success-insights
+- Build a 100% complete profile: https://support.upwork.com/hc/en-us/articles/34924882793107-Build-a-100-complete-profile
+- Proposal guidance: https://www.upwork.com/resources/how-to-create-a-proposal-that-wins-jobs · visibility: https://www.upwork.com/resources/why-are-my-proposals-not-being-viewed
+
 ## Next action
 
 None — reference dossier. Dated overrides live in a consumer project's `reference/PLATFORM_NOTES.md`; `@bidder-review monthly` proposes new entries from win/loss evidence.

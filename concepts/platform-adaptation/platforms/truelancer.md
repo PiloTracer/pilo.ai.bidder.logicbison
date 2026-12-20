@@ -58,6 +58,12 @@ No public API documented (`estimated`). v0.1 discovery is operator-driven via ht
 - **Match:** client-quality veto is strict — below-floor or unverified payment → veto before scoring (score 0 + a one-line reason). This platform's pass rate is the highest by design.
 - **Offer:** only generate offers for posts that pass the veto; lead with value framing, never a discounted price.
 
+## Official resources
+
+> Facts tagged `checked 2026-12-20 (search)` were read from search-engine summaries of the official page, not the full page. Re-read the page before relying on an exact number; where sources conflict the fact stays `estimated` or `unknown`.
+
+- Membership agreement (proposal allowance, renewals, refunds): https://www.truelancer.com/legal/membership-policy
+
 ## Next action
 
 None — reference dossier. Dated overrides live in a consumer project's `reference/PLATFORM_NOTES.md`; `@bidder-review monthly` proposes new entries from win/loss evidence.

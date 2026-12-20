@@ -47,7 +47,7 @@ Payment verified · client's project/buy history · rating · budget realism. Cl
 
 - Freelancer service fee, **per client, on lifetime billing with that client**: 20% → 7.5% → 3.5% as billing grows (`checked 2026-12-20`; the breakpoints differ by source — £250/£500 and £5,000/£10,000 — verify at https://support.peopleperhour.com/). The first small job with a new client carries the 20% rate: price it accordingly.
 - Minimum fee per invoice exists (£1–£2.50 reported, `estimated`). Buyer fee charged separately.
-- Proposal credits: monthly free allowance, extra credits paid (`estimated` — not confirmed).
+- Proposal credits: **15 free per month**, reset monthly; extra credits sold in packs; a high-value job can cost more than one credit (3 reported). Featuring an Offer costs a fee (£9.95 reported) (`estimated` — third-party reviews; the terms page is the authority).
 
 ## API
 
@@ -64,6 +64,14 @@ No public API documented (`estimated`). v0.1 discovery is operator-driven via ht
 - **Intake:** note which rail the opportunity is on (Project vs Hourlie) — it changes the whole offer shape.
 - **Match:** client-quality signals are thinner → lean harder on payment-verified + purchase history; competition reads bid crowding on the Projects rail only.
 - **Offer:** Projects → short bid + milestone table. Hourlies → package-fit answer: if the listed package doesn't cover the ask, say what would be added at what price (scope change, not discount).
+
+## Official resources
+
+> Facts tagged `checked 2026-12-20 (search)` were read from search-engine summaries of the official page, not the full page. Re-read the page before relying on an exact number; where sources conflict the fact stays `estimated` or `unknown`.
+
+- Terms (fees, proposal credits): https://www.peopleperhour.com/static/terms
+- Freelancer manual: https://www.peopleperhour.com/static/manual
+- How it works: https://www.peopleperhour.com/how-it-works
 
 ## Next action
 

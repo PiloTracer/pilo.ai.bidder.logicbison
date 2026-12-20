@@ -24,7 +24,8 @@ So on Fiverr **the listing is the offer**. Without good gigs, nothing reaches th
   - Description (`estimated` limit ~1,200 characters) + FAQ.
   - Requirements: what the buyer must provide before work starts — this is the scope shield on Fiverr.
   - Gallery: images, an optional short video, PDFs (`estimated` limits).
-- **Seller levels** (New → Level 1 → Level 2 → Top Rated; Fiverr Pro by application) gate visibility and brief invitations (`estimated`).
+- **Seller levels** (New → Level 1 → Level 2 → Top Rated; Fiverr Pro by application) gate visibility and brief invitations. Levels rest on Success score, rating, response rate, orders, unique clients and earnings, and every criterion must be met; Top Rated adds a manual review (`checked 2026-12-20 (search)`, Achieving levels). Reported thresholds — Level 1: 5 orders, 3 clients, $400, Success score 5+, 80% response; Level 2: 20 orders, 10 clients, $2,000, 7+, 90%; Top Rated: 40 orders, 20 clients, $10,000, 9+, 90%, 4.7 rating (`estimated` — sources disagree).
+- **Success score** is judged per gig against sellers **in the same price range**; inactivity alone does not lower it and unresponsive buyers do not count against you; a critically low score labels the account "low performance" and cuts visibility (`checked 2026-12-20 (search)`, Success score).
 
 - **Account types** (`checked 2026-12-20`, help.fiverr.com — Fiverr agencies; Fiverr Pro): `personal` → standard seller (freelancer) profile. `business` → **Fiverr agency**: admitted by application (criteria not published); the freelancer page becomes an agency page shown differently in search, keeping the existing profile; reverting may require onboarding again. **Fiverr Pro** is vetted status for freelancers and a team account for buyers — not an agency account. Never run a second seller account for the business (multiple accounts are a terms risk — confirm at help.fiverr.com).
 - **Ranking & conversion signals** (`checked 2026-12-20`, help.fiverr.com — search & recommendation; achieving levels): textual relevance of the gig (title, tags, description) is the primary driver of position; placement also reflects gig performance on quality and business metrics vs competing gigs. Seller levels rest on rating, response rate, orders, unique clients, earnings and Success Score. Response within ~1 h and ≥90% response rate are third-party rules of thumb (`estimated`). Conversion: gig image + title + starting price form the card; three clear tiers and a tight not-included list cut pre-order questions.
@@ -74,6 +75,15 @@ No public seller API documented (`estimated`). Work is operator-driven from the 
 - **Intake:** record the channel — `order` (as listed, no offer needed), `message` (custom offer), or `brief` (invited brief). Motion: `listing` for orders, `inbound` for messages and briefs.
 - **Match:** competition intensity reads as the brief's offer cap (~5) and level gating, not as a bid list. Gig orders as listed skip match unless the buyer asks for scope changes.
 - **Offer:** inbound shape — custom-offer text + structured fields (`pricing.md` holds price, delivery days, revisions, extras). `claims-map.md` and the scope shield stay in the package even though the client-facing text is short.
+
+## Official resources
+
+> Facts tagged `checked 2026-12-20 (search)` were read from search-engine summaries of the official page, not the full page. Re-read the page before relying on an exact number; where sources conflict the fact stays `estimated` or `unknown`.
+
+- Achieving levels: https://help.fiverr.com/hc/en-us/articles/360010560118-Achieving-levels
+- Success score: https://help.fiverr.com/hc/en-us/articles/21965360854673-Success-score
+- Top Rated freelancers: https://help.fiverr.com/hc/en-us/articles/15140188560913-Top-Rated-Sellers
+- Briefs: https://help.fiverr.com/hc/en-us/articles/4415608857745
 
 ## Next action
 

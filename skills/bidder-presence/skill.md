@@ -26,6 +26,8 @@ description: >-
 
 Honors the **operator handoff contract** (`skills/SKILL_DEPENDENCIES.md`) and the **document clarity contract** (every generated document opens with a Status/Needs header and ends with one `## Next action`).
 
+Shape reference (not binding): `examples/platforms/` — full examples for Upwork and Fiverr, and a one-page `kit-EXAMPLE-<platform>.md` for every other registry platform.
+
 Sources (binding): `standards/20261220-PLATFORM-PROFILE-STANDARD.md` (layout, derivation rules, files, audit), `standards/20261220-PROFILE-STANDARD.md` (what may be claimed), the platform dossier `concepts/platform-adaptation/platforms/<slug>.md` (fields, limits, account types, ranking signals, search, fees, red flags), `concepts/platform-adaptation/README.md` (motions, cold start, invariants), `concepts/winning-playbook/README.md` (T1–T25). Dated `.work.bidder/reference/PLATFORM_NOTES.md` entries override the dossier.
 
 ---
@@ -111,8 +113,9 @@ An existing folder is never silently overwritten: `write` on an existing platfor
 `@bidder-presence setup <platform> [<profile-id>] [- done S<n> | skip S<n> <reason>]`
 
 1. Read `setup-checklist.md` (the standard's § Guided setup format). Older checklists without `S<n>` ids are renumbered in place, ticks kept.
-2. With `- done S<n>` or `- skip S<n> <reason>`: record it (`[x] … done <date>` / `[~] … skipped <date>: <reason>`). Operator-stated only — never tick from inference.
-3. Show progress (`required done/total · recommended done/total`), then **the next open item only**: the exact action, where on the platform (screen or docs URL from the dossier), what to paste (quote the field from `profile-copy.md` or `listings.md` with its character count), and why it matters (dossier line or score fix).
+2. With `- done S<n>` or `- skip S<n> <reason>`: record it by changing the item's box, not only its text — `- [ ] S<n> …` becomes `- [x] S<n> … — done <date>`; a skip becomes `- [~] S<n> … — skipped <date>: <reason>`. Update the `Progress:` line to match. Operator-stated only — never tick from inference.
+   - **Re-read before reporting:** after the write, re-read the item line and the `Progress:` line from the file. Report the item as done only if the box now reads `[x]` (or `[~]`); if not, fix the write and re-read. The report quotes the line as it stands in the file.
+3. Show progress (`required done/total · recommended done/total`), then **the next open item only** — do not list later open items (the operator asks for them with the next `setup` call): the exact action, where on the platform (screen or docs URL from the dossier), what to paste (quote the field from `profile-copy.md` or `listings.md` with its character count), and why it matters (dossier line or score fix).
 4. When every required item is done: say so, show the current setup score, and give `@bidder-presence live <platform> <profile-id> - <url>` as the next step.
 5. Writes only `setup-checklist.md` and the open-items count in `PLATFORM_PROFILE.md`.
 

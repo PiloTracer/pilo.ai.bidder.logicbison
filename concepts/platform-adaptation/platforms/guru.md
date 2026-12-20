@@ -64,6 +64,13 @@ No public API documented (`estimated`). v0.1 discovery is operator-driven via ht
 - **Match:** competition intensity reads tier-limited visibility — fewer visible bidders can mean a thinner field, not an easy win.
 - **Offer:** draft for workroom submission; `questions.md` doubles as the clarification list that seeds the workroom conversation.
 
+## Official resources
+
+> Facts tagged `checked 2026-12-20 (search)` were read from search-engine summaries of the official page, not the full page. Re-read the page before relying on an exact number; where sources conflict the fact stays `estimated` or `unknown`.
+
+- Pricing and membership plans (job fee, bids): https://www.guru.com/pricing
+- Which membership plan: https://www.guru.com/blog/membership-plan-right-for-you/
+
 ## Next action
 
 None — reference dossier. Dated overrides live in a consumer project's `reference/PLATFORM_NOTES.md`; `@bidder-review monthly` proposes new entries from win/loss evidence.

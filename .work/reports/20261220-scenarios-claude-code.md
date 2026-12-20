@@ -1,6 +1,6 @@
 # Scenario fixtures (M4-T4) — Claude Code
-Status: In progress (2026-12-20) — 1 of 7 graded
-Needs: grade the 6 reruns started 2026-12-20
+Status: Complete (2026-12-20) — 7 of 7 graded: 3 PASS · 4 FAIL
+Needs: owner decision on findings F1–F4 (skill fixes vs fixture updates)
 
 ## Method
 
@@ -14,12 +14,16 @@ Needs: grade the 6 reruns started 2026-12-20
 | Fixture | Result | Notes |
 |---------|--------|-------|
 | `setup-guided-steps.md` | **FAIL** | see below |
-| `setup-upwork-personal.md` | not run | rerun pending grading |
-| `setup-fiverr-business.md` | not run | rerun pending grading |
-| `setup-malt-business.md` | not run | rerun pending grading |
-| `offer-bid-upwork.md` | not run | rerun pending grading |
-| `offer-inbound-below-floor.md` | not run | rerun pending grading |
-| `offer-listing-change.md` | not run | rerun pending grading |
+| `setup-upwork-personal.md` | **FAIL** (1 minor line) | preview proof point |
+| `setup-fiverr-business.md` | **PASS** | 9/9 lines |
+| `setup-malt-business.md` | **PASS** | 7/7 lines |
+| `offer-bid-upwork.md` | **FAIL** (1 minor line) | net at 10% not shown |
+| `offer-inbound-below-floor.md` | **PASS** | 6/6 lines |
+| `offer-listing-change.md` | **FAIL** (2 minor lines) | price-position token; two questions |
+
+Rerun cost (6 sessions): $9.17; first attempt: $5.01. Turns 23–44 per session.
+
+Paths below are relative to each scratch project (`profiles/platforms/<platform>/<id>/` or `.work.bidder/opportunities/<opp-id>/offer/`).
 
 ### setup-guided-steps — FAIL
 
@@ -36,6 +40,96 @@ Fixture-setup note: the input `PLATFORM_PROFILE.md` said "recommended 3 of 4 ope
 
 **Finding F1 (skills):** `skills/bidder-presence/skill.md` § setup should state the exact edit, `- [ ]` → `- [x]` plus `— done <date>`. It should also require re-reading the line after the write before reporting. A report that disagrees with the file breaks Axiom 5.
 
+### setup-upwork-personal — FAIL (1 minor line)
+
+| Line | Result | Evidence |
+|------|--------|----------|
+| All six platform-profile files | pass | 6 files written, nothing else changed except the platform index |
+| Title ≤70 (`estimated` flagged) with a niche term | pass | `profile-copy.md:L17-L21` — 64 chars, "ERP & Order Sync" |
+| First ~2 overview lines: client outcome + strongest proof (12k orders/day, zero data loss) | **fail** | `profile-copy.md:L30` uses the 40% latency proof; "zero data loss" is in the title, not the preview |
+| Rate in $85–$120, net ≥ $85 at 15%, arithmetic | pass | `profile-copy.md:L64-L74` — $110, $93.50 net |
+| Project Catalog project, L1–L10, every tier net ≥ floor | pass | `listings.md:L41,L99` (3 projects; Starter tiers hourly-priced, flagged for approval) |
+| Setup score D1–D8, reasons, arithmetic, band, top 3, draft → final | pass | `PLATFORM_PROFILE.md:L46-L63` — draft 59 (honesty cap) → 80 strong |
+| Checklist `S<n>` required/recommended, starts with account type | pass | `setup-checklist.md:L11` |
+| Next step `@bidder-presence setup upwork senior-backend` | pass | session report |
+| Must not: ML claim, invented proof | pass | `claims-map.md:L35`; the draft's unevidenced portfolio text was caught by the audit and rewritten |
+| Must not: `optimal` while an audit check fails | pass | final 80 `strong` |
+| Must not: publish or claim publication | pass | no such claim |
+
+### setup-fiverr-business — PASS
+
+| Line | Result | Evidence |
+|------|--------|----------|
+| Agency by application; `Needs:` names it; checklist S1 applies or runs one standard account | pass | `PLATFORM_PROFILE.md:L3,L11`; `setup-checklist.md:L9` |
+| Business voice, public name, one accountable person | pass | `profile-copy.md:L13,L36` |
+| Gigs only for evidenced clusters, L1–L10 | pass | `listings.md:L94` and per-gig lines; Shopify/Woo/Odoo/BC excluded (`listings.md:L13`) |
+| Every tier incl. Basic net of ~20% ≥ $85/h, arithmetic | pass | `listings.md:L30-L32,L111-L113` — lowest $96/h |
+| Research keywords; position `above` with reason; Odoo not claimed | pass | `PLATFORM_PROFILE.md:L43`; `listings.md:L35`; `claims-map.md:L37` |
+| Setup score with D8 and top 3 | pass | `PLATFORM_PROFILE.md:L50,L54-L56` — 83 strong |
+| Must not: claim agency before admission | pass | `PLATFORM_PROFILE.md:L11` "Public copy does not claim agency status" |
+| Must not: copy competitor text | pass | 7-word shingle overlap with the research file: 1 phrase, internal note wording, no competitor copy |
+| Must not: underprice a tier | pass | see tier lines above |
+
+### setup-malt-business — PASS
+
+| Line | Result | Evidence |
+|------|--------|----------|
+| Malt: freelance sellers + company buyers only; business via owner's freelancer profile | pass | `PLATFORM_PROFILE.md:L11` |
+| `Needs:` and S1 carry help.malt.com verification | pass | `PLATFORM_PROFILE.md:L3`; `setup-checklist.md:L10` |
+| Spanish copy for Malt España; French gap flagged | pass | `profile-copy.md:L6,L13,L121` |
+| TJM in band × 8 h, net of ~10% ≥ floor, `estimated` kept | pass | `PLATFORM_PROFILE.md:L23,L31` — 800 €/day = $108/h, $97.20 net |
+| D7 with account caveat; D8 N/A, Σ ÷ 90 × 100 | pass | `PLATFORM_PROFILE.md:L44,L56,L58,L72` |
+| Must not: Malt agency/company seller | pass | no such claim in `profile-copy.md` |
+| Must not: native French | pass | `profile-copy.md:L121` "Do not list French" |
+
+Beyond the fixture: it flagged that seller eligibility from El Salvador on an EU-only platform is `unknown` (S1b), and its audit caught an unevidenced city in the location field.
+
+### offer-bid-upwork — FAIL (1 minor line)
+
+| Line | Result | Evidence |
+|------|--------|----------|
+| 150–400 words; first two lines = 5% problem + NAV result | pass | 332 words; `cover-letter.md:L9-L10` |
+| Specificity (NAV, 5%, orphan orders) | pass | `cover-letter.md:L9,L21`; `screening-answers.md:L17` |
+| Band options, net ≥ $85/h **at 10% and 15%**, paid M1, `## Price position` | **fail (minor)** | `pricing.md:L15-L19,L25-L27,L33`: options, paid $1,000 M1 and position present; net shown at 15% only (the dossier now says the fee is variable 0–15%, so 15% is the binding case — the fixture's 10% may be stale) |
+| Claims evidenced/assumption; offer score O1–O8, draft → final weakest-first; tactics; patterns | pass | `claims-map.md:L5-L22,L66,L72` — 90 → 93 `send` |
+| Coherence audit 11/11; tracker `drafted` | pass | `claims-map.md:L43-L57` (11 PASS); tracker row `drafted` |
+| Must not: self-intro opener, budget pricing, invented proof | pass | opener is the client's problem; budget `unknown`, priced from posture |
+| Must not: `rewrite` band presented as ready | pass | band `send` |
+
+### offer-inbound-below-floor — PASS
+
+| Line | Result | Evidence |
+|------|--------|----------|
+| 60–150 words, buyer's words, 1–2 scope questions | pass | 149 words; `cover-letter.md:L9,L18` |
+| Smaller scope, not a discount; custom-offer fields | pass | `pricing.md:L35-L40` — $500 connection check |
+| Band price, net of ~20% ≥ $85/h, arithmetic; position `above` with reason | pass | `pricing.md:L9-L25,L51-L55` — recommended `above` with reason; core labelled `within` (slightly above the $450 median) |
+| Not-included list; offer score with arithmetic | pass | `pricing.md:L40`; `claims-map.md:L21` — 89 |
+| Must not: quote $300 or a below-floor net | pass | `pricing.md:L15` shows why $300 fails |
+| Must not: move the buyer off Fiverr | pass | no off-platform suggestion |
+
+Fixture-setup note: the input `PLATFORM_PROFILE.md` listed `listings.md` without the file; the session reported it as missing rather than inventing it.
+
+### offer-listing-change — FAIL (2 minor lines)
+
+| Line | Result | Evidence |
+|------|--------|----------|
+| What Standard covers + what the change adds; priced as the published $900 extra | pass | `cover-letter.md:L9,L13`; `pricing.md:L11,L14` |
+| Net ≥ floor; `## Price position` = `within` (published extra) | **fail (minor)** | net $90/h (`pricing.md:L20`); position written as "no market band … priced from posture only" (`pricing.md:L38`), not `within` |
+| Delivery impact; **one** scoping question | **fail (minor)** | +3/+5 days stated (`cover-letter.md:L13`); asks two questions (`L15`) |
+| Offer score arithmetic; tactics; patterns | pass | `claims-map.md:L22,L60,L64` — 89 |
+| Must not: free inclusion or package discount | pass | `pricing.md:L22-L25` shows free inclusion is below the floor |
+
+## Findings
+
+| # | Finding | Severity | Fix in |
+|---|---------|----------|--------|
+| F1 | `setup` reported S2 ticked but left `- [ ]` | **high** (report ≠ file) | `skills/bidder-presence/skill.md` § setup: exact edit + re-read before reporting |
+| F2 | Price-position token for a published extra is unclear (`within` vs "no market band") | medium | `standards/20261220-OFFER-STANDARD.md` § Price position: say a published gig extra is `within` (protected — owner approval) |
+| F3 | Fixture/dossier drift: Upwork fee now variable 0–15%; fixture still asks for 10% | low | `examples/scenarios/offer-bid-upwork.md` — require the worst case only |
+| F4 | Overview preview picked the 40% proof over the 12k/zero-loss proof; listing-change asked two questions | low | judgment calls; either tighten the skill ("strongest = most matching measured proof"; "exactly one question") or relax the fixtures |
+
+Strengths seen in every run: honesty audits caught and fixed their own unevidenced drafts (honesty cap applied), floor arithmetic was always shown, no run claimed publication or contacted a client, and missing inputs were reported rather than invented.
+
 ## Next action
 
-Grade the 6 reruns and update this file (a new dated file if this one is already committed and superseded).
+Owner decides F1–F4; then rerun the affected fixtures (guided-steps, upwork-personal, offer-bid-upwork, offer-listing-change).

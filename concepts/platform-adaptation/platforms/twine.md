@@ -41,7 +41,7 @@ Brief specificity (a specific brief beats a vague one) · client's project histo
 ## Costs & fees (volatile — `estimated`)
 
 - Freelancer side: **no per-project commission**; the client pays a sliding service fee (10% up to $10,000 lifetime with a freelancer on a project, 5% above) (`checked 2026-12-20` — https://www.twine.net/pricing). Payout-method fees may apply.
-- **Twine Pro** subscription for freelancers adds visibility/leads; price not confirmed (`estimated`).
+- **Twine Pro** subscription: up to **50 applications a month**, direct contact with clients, applications allowed after a job reaches the free cap, and no payout transaction fees; listed at $113.93/year on the pricing page (monthly reported $13.99) (`checked 2026-12-20 (search)`, twine.net/pricing/creative; help.twine.net). Free-tier application allowance: Twine's own pages conflict (1 a day, 15 a month, 1 a month) — `unknown`; budget applications as scarce.
 
 ## API
 
@@ -57,6 +57,15 @@ No public API documented (`estimated`). v0.1 discovery is operator-driven via ht
 - **Profile:** platform assets carry portfolio/sample links that Twine grammar can use.
 - **Offer:** sample-forward cover letter; software briefs fall back to the standard build/integration framing.
 - **Match:** client-quality leans on brief specificity; competition reads application crowding.
+
+## Official resources
+
+> Facts tagged `checked 2026-12-20 (search)` were read from search-engine summaries of the official page, not the full page. Re-read the page before relying on an exact number; where sources conflict the fact stays `estimated` or `unknown`.
+
+- Pricing / Pro: https://www.twine.net/pricing/creative
+- What is Twine Pro: https://help.twine.net/en/article/what-is-twine-pro-1x6coem
+- How to apply for a job: https://help.twine.net/en/article/how-to-apply-for-a-job-on-twine-13aguem/
+- Commission update: https://www.twine.net/blog/twine-updates-platform-commissions
 
 ## Next action
 

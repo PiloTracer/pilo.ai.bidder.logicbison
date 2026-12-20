@@ -61,6 +61,14 @@ No public opportunity API documented (`estimated`). v0.1 discovery is operator-d
 - **Match:** competition intensity (15%) is near-zero **by construction** — read client shortlist behavior instead, and raise effective scores for good fits.
 - **Offer:** generate a conversational intro (not a formal cover letter) + `questions.md` as the follow-up list. The package still carries `claims-map.md` and the scope shield internally, even though the client-facing text is short.
 
+## Official resources
+
+> Facts tagged `checked 2026-12-20 (search)` were read from search-engine summaries of the official page, not the full page. Re-read the page before relying on an exact number; where sources conflict the fact stays `estimated` or `unknown`.
+
+- Commission-free payments: https://contra.com/commission-free
+- How Contra works for independents: https://contra.com/how-it-works/independents
+- Client fees (what the client pays): https://client-help.contra.com/en/articles/9708235-understanding-contra-s-fees-as-a-client
+
 ## Next action
 
 None — reference dossier. Dated overrides live in a consumer project's `reference/PLATFORM_NOTES.md`; `@bidder-review monthly` proposes new entries from win/loss evidence.

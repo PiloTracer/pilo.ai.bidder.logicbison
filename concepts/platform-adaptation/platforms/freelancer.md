@@ -17,6 +17,7 @@ What must be live before the first offer (`@bidder-presence write freelancer` dr
 - **Headline** + **summary** (keyword-first), **hourly rate** (public), **skills** (`estimated` limit depends on membership tier), **portfolio**, education, certifications actually held.
 - **Verifications**: email, phone, payment, identity ("KYC") badges raise trust and are visible on every bid (`estimated`).
 - **Freelancer exams/certifications** (paid, platform-run) add badges — optional; never claim one not passed.
+- **Verified by Freelancer** badge: identity (KYC) approval and email verification (`estimated`, freelancer.com community articles). **Preferred Freelancer Program**: reported entry criteria — top 3% ranking in at least one skill, Plus membership or above, and ≥80% on the program's service-agreement exam; Trust Score weighs heavily (`estimated` — community article may be dated; see § Official resources).
 - Bid quota per month depends on membership (free tier limited, `estimated`); paid memberships also add skills slots.
 - No reviews yet → bid on small, fast projects first; the public review count drives later awards.
 
@@ -67,6 +68,15 @@ REST API v4 with public developer docs — the most open of the registry's platf
 - **Intake:** note the milestone structure and the visible bid fields (amount + timeline are public).
 - **Match:** **contests = pass by default** — operator opt-in only as a deliberate portfolio play; competition intensity reads bid-board crowding.
 - **Offer:** milestone table mandatory; outcome framing; bid amount never below the floor; public-board awareness — never price against the client's ceiling.
+
+## Official resources
+
+> Facts tagged `checked 2026-12-20 (search)` were read from search-engine summaries of the official page, not the full page. Re-read the page before relying on an exact number; where sources conflict the fact stays `estimated` or `unknown`.
+
+- Fees and charges (bids, project fee, memberships): https://www.freelancer.com/feesandcharges
+- Preferred Freelancer Program: https://www.freelancer.com/support/general/what-are-preferred-freelancers
+- Bid ranking guide: https://www.freelancer.com/community/articles/the-freelancer-com-bid-ranking-guide
+- Editing your skills list: https://www.freelancer.com/support/Profile/how-to-edit-your-list-of-skills
 
 ## Next action
 

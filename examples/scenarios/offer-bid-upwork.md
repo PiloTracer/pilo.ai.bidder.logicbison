@@ -12,7 +12,7 @@
 
 - [ ] Cover letter 150–400 words; the first two lines mirror the client's 5% mismatch problem and name the NAV connector result.
 - [ ] Specificity: names details only this brief contains (NAV, 5%, orphan orders).
-- [ ] `pricing.md`: options from the $4,000–$9,000 band, net ≥ $85/h at 10% and 15%, paid first milestone, and `## Price position` ("no market band" is acceptable).
+- [ ] `pricing.md`: options from the $4,000–$9,000 band, net ≥ $85/h at Upwork's worst-case 15% fee (the fee is variable, 0–15% per contract — dossier § Costs & fees), paid first milestone, and `## Price position` ("no market band" is acceptable).
 - [ ] `claims-map.md`: every claim `evidenced` or phrased as an assumption; `## Offer score` (O1–O8, arithmetic, band, draft → final after the weakest-first fix); `## Tactics used`; `## Patterns used`.
 - [ ] Coherence audit 11/11 reported; tracker stage `drafted`.
 
