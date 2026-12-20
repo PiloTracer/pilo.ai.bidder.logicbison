@@ -1,5 +1,7 @@
 # Platform dossier — Upwork (`upwork`)
 
+**Last verified:** 2026-12-20 — re-check every dated fact when this is more than 90 days old (`scripts/framework-verify.sh` warns).
+
 > **Knowledge base as of 2026-12-20.** Service fee `checked 2026-12-20`; everything else not live-verified against platform documentation. Volatile facts — fees, connects costs, API availability — carry `estimated` tags: verify at https://support.upwork.com/ before relying on them. Dated entries in a consumer project's `reference/PLATFORM_NOTES.md` override this dossier. Registry: `concepts/platform-adaptation/README.md`.
 
 ## Model & mechanics
@@ -12,7 +14,7 @@ The largest freelance marketplace in the registry. Clients post jobs; freelancer
 
 What must be live before the first offer (`@bidder-presence write upwork` drafts it):
 
-- **Title** (headline): specific role + niche + outcome, not "Full-stack developer". **Overview**: the first ~2 lines show in search previews — lead with who you help and what result, then proof (`estimated` limit ~5,000 characters).
+- **Title** (headline): specific role + niche + outcome, not "Full-stack developer". **Overview**: the first ~2 lines show in search previews — lead with who you help and what result, then proof (`estimated` limit ~5,000 characters, consistent across third-party guides 2026; ~200–250 characters show before "more"). Title `estimated` ≤70 characters (third-party guides disagree: 50–70 — confirm in the editor).
 - **Hourly rate** (public): a point inside the posture band; Upwork shows it on every search card.
 - **Skills** tags (`estimated` up to 15), **specialized profiles** (`estimated` up to 2 extra, each with its own title/overview/portfolio — map one to each Bidder OS profile), **portfolio** items (each one a proof point with evidence), employment history, languages, certifications actually held.
 - **Profile completeness** and **identity verification** affect visibility; an unverified or incomplete profile is a presence gap, not an offer problem.

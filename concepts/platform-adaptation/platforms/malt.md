@@ -1,5 +1,7 @@
 # Platform dossier — Malt (`malt`)
 
+**Last verified:** 2026-12-20 — re-check every dated fact when this is more than 90 days old (`scripts/framework-verify.sh` warns).
+
 > **Knowledge base as of 2026-12-20.** Commission and quote flow `checked 2026-12-20` against https://help.malt.com/ (fees pages); Malt's help pages disagreed with each other and a third-party source reports three revisions of the freelancer fee terms in 2026 — treat every fee number as `estimated` and verify at https://help.malt.com/ and https://www.malt.com/c/pricing before relying on it. Dated entries in a consumer project's `reference/PLATFORM_NOTES.md` override this dossier. Registry: `concepts/platform-adaptation/README.md`.
 
 ## Model & mechanics
@@ -17,7 +19,7 @@ On Malt **the profile is the funnel**: search ranking and profile completeness d
 - Badges such as "Super Malter" reward response rate, reviews and activity (`estimated`).
 - Language: write the profile in the language of the target market (FR for France, etc.); a second-language profile is a bridge, not a native claim.
 
-- **Account types** (`checked 2026-12-20` — no agency product found in Malt's public help or pages): Malt profiles are individual freelancer profiles. `personal` → the natural fit. `business` → `unknown`: present the business through the owner's freelancer profile (company name in the experience/description) and verify at help.malt.com whether an agency/company profile exists before planning one.
+- **Account types** (`checked 2026-12-20`, re-checked 2026-12-20 — help.malt.com documents two account kinds: **freelance** accounts (receive opportunities, quotes, invoices) and **client/company** accounts (buyers; administrators and collaborators). No agency/company *seller* account found): Malt profiles are individual freelancer profiles. `personal` → the natural fit. `business` → `unknown`: present the business through the owner's freelancer profile (company name in the experience/description) and verify at help.malt.com whether an agency/company profile exists before planning one.
 - **Ranking & conversion signals** (`checked 2026-12-20`, help.malt.com — visibility; ranking; Super Malter): to appear in search a profile needs a photo, a title, four skills, a business category, one experience entry and status **available**; answering every proposal and keeping a rating ≥3.75/5 are required for visibility. Ranking uses filters (availability, rate, location), keyword relevance, reviews/ratings and response rate to proposals; declining for limited availability or ignoring messages lowers position. **Super Malter** levels (points over 15 months; badge filterable by clients) raise visibility; 100% profile completion earns points. Description ≥200 words (malt.de freelancer page).
 
 ## Search & discovery

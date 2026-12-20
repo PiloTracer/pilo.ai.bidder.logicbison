@@ -1,5 +1,7 @@
 # Platform dossier — Truelancer (`truelancer`)
 
+**Last verified:** 2026-12-20 — re-check every dated fact when this is more than 90 days old (`scripts/framework-verify.sh` warns).
+
 > **Knowledge base as of 2026-12-20.** Fees `checked 2026-12-20` by web search (sources noted inline); the rest not live-verified against platform documentation. Volatile facts — fees, budget norms, API availability — carry `estimated` tags: verify at https://support.truelancer.com/ before relying on them. Dated entries in a consumer project's `reference/PLATFORM_NOTES.md` override this dossier. Registry: `concepts/platform-adaptation/README.md`.
 
 ## Model & mechanics
@@ -15,7 +17,7 @@ What must be live before the first offer (`@bidder-presence write truelancer` dr
 - **Profile**: title, about, skills, hourly rate, portfolio, verifications. Keep the rate at the posture band even when the market's posted budgets run low — the profile sets the floor buyers see.
 - **Membership plans** change monthly proposal counts and visibility (`estimated`).
 
-- **Account types** (`unknown` — Truelancer's membership agreement mentions programs for freelancers **and companies**, but no public description of a company/agency seller profile was found): `personal` → freelancer profile. `business` → verify at support.truelancer.com before planning a company presence.
+- **Account types** (`unknown`, re-checked 2026-12-20 — Truelancer's membership agreement mentions programs for freelancers **and companies**, but no public description of a company/agency seller profile was found; services are sold through the profile and the Buy & Sell service listings): `personal` → freelancer profile. `business` → verify at support.truelancer.com before planning a company presence.
 - **Ranking & conversion signals** (`checked 2026-12-20`, truelancer.com/legal/membership-policy): memberships set a monthly proposal allowance and renew automatically (paid fees are not refunded). About 20 free proposals/month on the free tier (`estimated`, third-party). How membership affects search ranking is not published (`unknown`) — spend proposals only on scored, above-floor opportunities.
 
 ## Search & discovery

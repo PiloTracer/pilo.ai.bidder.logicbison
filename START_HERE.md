@@ -2,6 +2,8 @@
 
 > This file is the operator's map. Read it once; after that, the decision tree is enough.
 
+**Maintaining the Bidder OS framework?** Run `@session-control start` for engineering work or `@ai-director - <task>` to route it. Agent OS resolves from the source pointer in `.cursorrules`; the local `.work/` stores engineering context. The workflows below are for Bidder OS domain work.
+
 **Three rules that save you grief:**
 
 1. **Profiles are evidence.** A profile claim without a linked evidence path is a liability, not an asset. `@bidder-profile audit` enforces this.
@@ -102,15 +104,17 @@ Your core profiles are the source of everything: every platform profile and ever
 
 ## 3b. Platform profiles (`profiles/platforms/`)
 
-One platform profile per platform × core profile — e.g. `profiles/platforms/upwork/<business-id>/`, `profiles/platforms/fiverr/<personal-id>/`. Each folder holds `PLATFORM_PROFILE.md` (what it is, state, account type), `profile-copy.md` (paste-ready fields within the platform's limits), `listings.md` (gigs, Hourlies, catalog projects, services — where the platform sells packages), `setup-checklist.md`, `operating-guide.md` (how to find work, bid, deliver and grow on that platform, command by command) and `claims-map.md`.
+One platform profile per platform × core profile — e.g. `profiles/platforms/upwork/<business-id>/`, `profiles/platforms/fiverr/<personal-id>/`. Each folder holds `PLATFORM_PROFILE.md` (what it is, state, account type), `profile-copy.md` (paste-ready fields within the platform's limits), `listings.md` (gigs, Hourlies, catalog projects, services — where the platform sells packages), `setup-checklist.md` (numbered steps to go-live), `operating-guide.md` (how to find work, bid, deliver and grow on that platform, command by command), `claims-map.md` and `research/` (what ranks there, from data you paste). Every write and review grades the profile with a **setup score** (0–100) and names the top 3 fixes.
 
 | You need… | Run |
 |-----------|-----|
 | Which platforms fit each profile, and in which order | `@bidder-presence plan` |
 | The optimal business profile for a platform | `@bidder-presence write <platform> business` |
 | A personal profile for a platform | `@bidder-presence write <platform> personal` |
+| Show it what ranks on the platform (paste search results, top profiles or competitor gigs) | `@bidder-presence research <platform> <profile-id> - <paste>` |
+| Be walked through account setup, one step at a time, to go-live | `@bidder-presence setup <platform> <profile-id>` (then `- done S<n>` after each step) |
 | Refresh platform profiles after a core profile changed | `@bidder-presence sync [<platform> <profile-id>]` |
-| Audit a draft or your live profile | `@bidder-presence review <platform> <profile-id> - <paste or screenshot>` |
+| Audit and score a draft or your live profile (0–100, top 3 fixes) | `@bidder-presence review <platform> <profile-id> - <paste or screenshot>` |
 | Record that it's published | `@bidder-presence live <platform> <profile-id> - <url>` |
 | How to work a platform day to day | open `profiles/platforms/<platform>/<profile-id>/operating-guide.md` |
 

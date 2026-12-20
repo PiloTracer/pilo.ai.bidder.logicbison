@@ -1,0 +1,27 @@
+# OFFER_PATTERNS — what has worked for this operator
+
+> Patterns are learned from **your** outcomes, per platform and motion. `@bidder-review monthly`
+> proposes entries from the tracker and each offer's `claims-map.md` (`## Tactics used`,
+> `## Patterns used`); you approve them; `@bidder-offer write` applies `adopted` patterns that fit
+> the platform and motion and lists their IDs under `## Patterns used`.
+> Binding rules: `standards/20261220-OFFER-STANDARD.md` § Pattern library. Generic tactics live in
+> the framework playbook (`concepts/winning-playbook/README.md`, T1–T25); this file holds only
+> what your own evidence supports.
+
+| ID | Platform | Motion | Element | Pattern | Evidence (opp-ids) | Replies / wins / sent | Status | Since |
+|----|----------|--------|---------|---------|--------------------|-----------------------|--------|-------|
+| — | — | — | — | <none yet> | — | — | — | — |
+
+## Entry rules (binding)
+
+- **Element** is one of: `opening` · `proof` · `structure` · `price position` · `question` · `close` · `listing`.
+- **Pattern** describes what was done so it can be repeated ("open with the client's deadline + the
+  same-size migration result"), never client names or PII.
+- **Status:** `testing` (fewer than 3 replies or wins behind it) → `adopted` (3+ and better than this
+  operator's baseline rate on that platform) or `dropped`. Sample sizes always shown; correlation is
+  never presented as cause.
+- A pattern is changed only by a new dated row; the old row is set to `dropped` or `superseded by P<n>`.
+
+## Next action
+
+After about 5 submitted offers on one platform, run `@bidder-review monthly` to propose the first patterns.

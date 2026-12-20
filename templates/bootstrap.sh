@@ -67,6 +67,7 @@ copy_if_missing "${TPL}/plans/NEXT.md.template" "${WORK}/plans/NEXT.md"
 copy_if_missing "${TPL}/plans/UNKNOWNS.md.template" "${WORK}/plans/UNKNOWNS.md"
 copy_if_missing "${TPL}/opportunities/tracker.md.template" "${WORK}/opportunities/tracker.md"
 copy_if_missing "${TPL}/reference/PLATFORM_NOTES.md.template" "${WORK}/reference/PLATFORM_NOTES.md"
+copy_if_missing "${TPL}/reference/OFFER_PATTERNS.md.template" "${WORK}/reference/OFFER_PATTERNS.md"
 copy_if_missing "${TPL}/research/research_index.md.template" "${WORK}/research/research_index.md"
 copy_if_missing "${TPL}/reports/README.md.template" "${WORK}/reports/README.md"
 

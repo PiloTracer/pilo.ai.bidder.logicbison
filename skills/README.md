@@ -8,7 +8,7 @@ Every skill is `skills/<id>/skill.md` with YAML frontmatter. Prefix: `bidder-`.
 | `bidder-bootstrap` | init · status | none |
 | `bidder-deploy-basic` | deploy (default) · update · status · `--no-merge` | none |
 | `bidder-profile` | create · update · list · audit · migrate · status | none (audit *promotes* `profiles-ready`) |
-| `bidder-presence` | plan · write · sync · review · live · status | `profiles-ready` (plan/write/sync/review) |
+| `bidder-presence` | plan · write · research · setup · sync · review · live · status | `profiles-ready` (plan/write/research/sync/review) |
 | `bidder-intake` | ingest · list · status | none |
 | `bidder-match` | score · decide · status | `profiles-ready` (score/decide) |
 | `bidder-offer` | write · review · revise · followup · interview · status | `profiles-ready` + stage ≥ `qualified` (write) |

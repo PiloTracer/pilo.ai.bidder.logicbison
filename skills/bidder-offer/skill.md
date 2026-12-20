@@ -10,7 +10,10 @@ description: >-
   (pre-send checklist incl. AI-artifact scan), revise (operator/client
   feedback -> updated draft), followup (one follow-up message after
   submission), interview (call prep sheet + post-call scope
-  confirmation), status (read-only draft pipeline). Binding
+  confirmation), status (read-only draft pipeline). Every package is
+  graded by a 0–100 offer score and improved on its weakest dimension;
+  prices state their position against the observed market band; adopted
+  patterns from the operator's pattern library are applied. Binding
   rules: standards/20261220-OFFER-STANDARD.md.
 ---
 
@@ -40,7 +43,7 @@ BLOCKED (prerequisite): <profiles-ready | opportunity qualified> not confirmed
   To proceed: <command>
 ```
 
-Load: brief.md, fit.md (chosen profile + bid mode + bridges), the chosen core profile `profiles/<id>/PROFILE.md` (capabilities, proof points, pricing posture, voice), its platform profile `profiles/platforms/<platform>/<id>/` when one exists (the offer must stay consistent with the public headline, rate and portfolio the client will open), `.work.bidder/reference/PLATFORM_NOTES.md` if present.
+Load: brief.md, fit.md (chosen profile + bid mode + bridges), the chosen core profile `profiles/<id>/PROFILE.md` (capabilities, proof points, pricing posture, voice), its platform profile `profiles/platforms/<platform>/<id>/` when one exists (the offer must stay consistent with the public headline, rate and portfolio the client will open), `.work.bidder/reference/PLATFORM_NOTES.md` if present, the newest `profiles/platforms/<platform>/<id>/research/` file if any (price band, keywords), and `.work.bidder/reference/OFFER_PATTERNS.md` (`adopted` patterns for this platform and motion).
 
 **Presence warning (never blocks):** if `profiles/platforms/README.md` has no `live` row for this platform and profile, repeat the warning from `@bidder-match` in the report — the package can be written, but the operator can't submit it until the platform profile is live.
 
@@ -71,9 +74,9 @@ All files under `opportunities/<opp-id>/offer/`:
 | `cover-letter.md` | The pitch. Opens with the client's problem **in their words**; states the approach; names the strongest evidence-backed proof point; for `bridge` bids, an honest bridge paragraph (per § Creative bridging); closes with a low-friction next step. Length per platform norm. |
 | `screening-answers.md` | Verbatim answers to every screening question; each answer cites the profile capability/proof point behind it. |
 | `deliverables.md` | Scope table: deliverable · what's included · acceptance criteria. **Out-of-scope list** (scope-creep shield). Milestones with dates derived from the client's timeline and the profile's concurrency constraint. |
-| `pricing.md` | Price from the profile's pricing posture — the band for this engagement type, floored by the walk-away number. Presentation format per platform (fixed / hourly / milestone breakdown). Never anchor to the client's budget ceiling; price the work, note flexibility. When the budget is unknown or tight, 2–3 scope options (core / recommended / extended), each priced from the band (playbook T11); a short paid first milestone where the platform supports milestones (T10). Net-of-fee arithmetic shown. |
+| `pricing.md` | Price from the profile's pricing posture — the band for this engagement type, floored by the walk-away number. Presentation format per platform (fixed / hourly / milestone breakdown). Never anchor to the client's budget ceiling; price the work, note flexibility. When the budget is unknown or tight, 2–3 scope options (core / recommended / extended), each priced from the band (playbook T11); a short paid first milestone where the platform supports milestones (T10). Net-of-fee arithmetic shown. Ends with `## Price position` (offer standard § Price position): band source + date, below / within / above, reason. |
 | `questions.md` | 2–4 genuine questions that show engagement with the brief (never filler). |
-| `claims-map.md` | Every claim in the package → the PROFILE.md evidence path or proof point behind it. Rows tagged `evidenced` or `assumption`. `assumption` rows must be phrased as assumptions in the client-facing text. Ends with `## Tactics used`: the playbook IDs applied (e.g. `T5 T6 T7 T8 T9 T10`) — `@bidder-review` measures them. |
+| `claims-map.md` | Every claim in the package → the PROFILE.md evidence path or proof point behind it. Rows tagged `evidenced` or `assumption`. `assumption` rows must be phrased as assumptions in the client-facing text. Ends with `## Tactics used`: the playbook IDs applied (e.g. `T5 T6 T7 T8 T9 T10`), then `## Patterns used`: pattern-library IDs applied, or `none` — `@bidder-review` measures both. |
 
 ### 3. Creative bridging in the offer
 
@@ -103,18 +106,23 @@ Run the offer-standard checklist:
 | 7 | AI-artifact scan run (generic filler, hedge-stacking, "delve/unleash/leverage"-class phrasing); findings reported |
 | 8 | No client PII, no invented names/testimonials |
 | 9 | Specificity test (playbook T6): the cover letter names details only this brief contains; it could not be sent to another job unchanged |
-| 10 | Opening two lines = problem mirror + most relevant evidenced result (T5); `## Tactics used` present |
+| 10 | Opening two lines = problem mirror + most relevant evidenced result (T5); `## Tactics used` and `## Patterns used` present |
+| 11 | `pricing.md` has `## Price position` (band source + date and position, or "no market band") |
 
 Any fail → fix and re-run; a third fail on the same check stops with the finding surfaced to the operator.
 
-### 6. File & report
+### 6. Offer score and weakest-first rewrite
+
+Grade the package per `standards/20261220-OFFER-STANDARD.md` § Offer score: O1–O8 with points and a reason citing `offer/<file>:L<n>`, the arithmetic, the band. Rewrite the dimension with the most points recoverable, re-run the coherence audit, re-score once. Write the final score table to the top of `claims-map.md` under `## Offer score` (draft → final). A score in the `rewrite` band is never presented as ready to send.
+
+### 7. File & report
 
 - Tracker stage → `drafted`.
-- Report per contract: what was generated (paths), audit result, and the immediate next action (`@bidder-offer review <opp-id>` or submit).
+- Report per contract: what was generated (paths), audit result, offer score (draft → final) and band, price position, and the immediate next action (`@bidder-offer review <opp-id>` or submit).
 
 ## review — Pre-send checklist
 
-Re-run the § coherence audit on the existing package; report `[PASS]/[FAIL]` per check with evidence. Fixes are proposed, applied only with operator approval (`**Needs your approval:**` with `path:L<n>` cites).
+Re-run the § coherence audit on the existing package; report `[PASS]/[FAIL]` per check with evidence, then the offer score (O1–O8, arithmetic, band) and the single change worth the most points. Fixes are proposed, applied only with operator approval (`**Needs your approval:**` with `path:L<n>` cites).
 
 ## revise — Update after feedback
 
@@ -157,3 +165,5 @@ Read-only: drafted offers, audit state, time since drafted (stale drafts), submi
 - Pricing at the client's stated max instead of the work's value band.
 - Shipping without the claims-map (unverifiable coherence).
 - Marking the package `Approved` — only the operator approves; the skill marks `In review`.
+- A score without its arithmetic, or `send` while an audit check fails.
+- Justifying a price only by what competitors charge.

@@ -45,10 +45,10 @@ BIDDER_SOURCE=REPLACE_BIDDER_SOURCE
 | `@bidder-bootstrap` | Scaffold `.work.bidder/` skeleton | none |
 | `@bidder-deploy-basic` | Thin-client deploy / update / status | none |
 | `@bidder-profile` | Create/update/list/audit profiles | none (audit *promotes* `profiles-ready`) |
-| `@bidder-presence` | Plan platforms; build/sync platform profiles (copy, listings, setup, operating guide); record live | `profiles-ready` (plan/write/sync/review) |
+| `@bidder-presence` | Plan platforms; build/sync platform profiles (copy, listings, setup, operating guide), graded by a setup score; research what ranks from pasted data; guided setup to go-live; record live | `profiles-ready` (plan/write/research/sync/review) |
 | `@bidder-intake` | Ingest an opportunity (text/image/PDF/URL) into a brief | none |
 | `@bidder-match` | Score fit vs profile; creative bridges; decide bid/pass | `profiles-ready` (score/decide) |
-| `@bidder-offer` | Generate the full offer package | `profiles-ready` + stage ≥ `qualified` (write) |
+| `@bidder-offer` | Generate the full offer package, graded by an offer score with price position and your adopted patterns | `profiles-ready` + stage ≥ `qualified` (write) |
 | `@bidder-review` | Weekly/monthly retro; reconcile ledgers | ≥1 tracked row beyond `captured` |
 | `@bidder-director` | Route free-form requests to the right skill | routes; checks gates |
 
@@ -84,13 +84,16 @@ BIDDER_SOURCE=REPLACE_BIDDER_SOURCE
 | All profiles, core + platform | `@bidder-profile list` |
 | Choose platforms | `@bidder-presence plan` |
 | Build a platform profile | `@bidder-presence write <platform> <personal|business|id>` |
+| Paste what ranks (search results, competitor gigs) | `@bidder-presence research <platform> <id> - <paste>` |
+| Walk me through setup to go-live | `@bidder-presence setup <platform> <id> [- done S<n>]` |
+| Score a platform profile (draft or live) | `@bidder-presence review <platform> <id> [- <paste>]` |
 | Refresh after a core change | `@bidder-presence sync <platform> <id>` |
 | Record published profile | `@bidder-presence live <platform> <id> - <url>` |
 | Capture an opportunity | `@bidder-intake ingest - <job post / image / pdf / url>` |
 | Score fit | `@bidder-match score <opp-id>` |
 | Bid or pass | `@bidder-match decide <opp-id> - <bid|bridge-bid|pass>` |
 | Write the offer | `@bidder-offer write <opp-id>` |
-| Pre-send check | `@bidder-offer review <opp-id>` |
+| Pre-send check + offer score | `@bidder-offer review <opp-id>` |
 | Follow up / prep a call | `@bidder-offer followup <opp-id>` / `@bidder-offer interview <opp-id>` |
 | Retro | `@bidder-review weekly` |
 | Close the day | `@bidder-session close` |

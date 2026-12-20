@@ -33,6 +33,7 @@
 - `plans/NEXT.md` — next actions
 - `plans/UNKNOWNS.md` — open questions
 - `reference/PLATFORM_NOTES.md` — per-platform submission norms learned in practice
+- `reference/OFFER_PATTERNS.md` — offer patterns that worked for this operator (proposed by `@bidder-review monthly`, approved by the operator)
 - `research/`, `drafts/`, `reports/` — as above
 
 ### Commit messages

@@ -1,5 +1,7 @@
 # Platform dossier — Fiverr (`fiverr`)
 
+**Last verified:** 2026-12-20 — re-check every dated fact when this is more than 90 days old (`scripts/framework-verify.sh` warns).
+
 > **Knowledge base as of 2026-12-20.** Briefs mechanics `checked 2026-12-20` against https://help.fiverr.com/hc/en-us/articles/4415608857745 (the official page is thin; seller-side matching details partly rest on community sources). Everything else not live-verified: fees, levels, and gig limits carry `estimated` tags — verify at https://help.fiverr.com/ before relying on them. Dated entries in a consumer project's `reference/PLATFORM_NOTES.md` override this dossier. Registry: `concepts/platform-adaptation/README.md`.
 
 ## Model & mechanics
@@ -16,8 +18,8 @@ So on Fiverr **the listing is the offer**. Without good gigs, nothing reaches th
 
 - **Seller profile:** display name, photo, one-line description, about text, languages, skills, education/certifications (only held ones), portfolio.
 - **Gig** (one per productized service; several gigs per seller):
-  - Title — "I will …" form, keyword-first, short (`estimated` limit ~80 characters).
-  - Category + subcategory + search tags (`estimated` up to 5).
+  - Title — "I will …" form, keyword-first, short (`estimated` limit ~80 characters incl. "I will "; search cards cut at ~50–60 — third-party guides 2026, confirm in the gig editor's counter).
+  - Category + subcategory + search tags (up to 5, `checked 2026-12-20`, help.fiverr.com — Creating a Gig; ~20 characters per tag `estimated`).
   - **Three packages** (Basic / Standard / Premium): deliverables, delivery days, revisions, price. Optional extras (faster delivery, add-ons).
   - Description (`estimated` limit ~1,200 characters) + FAQ.
   - Requirements: what the buyer must provide before work starts — this is the scope shield on Fiverr.

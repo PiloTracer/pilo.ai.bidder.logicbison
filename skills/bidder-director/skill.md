@@ -35,7 +35,9 @@ Honors the **operator handoff contract** (`skills/SKILL_DEPENDENCIES.md`).
 | "build the optimal business profile for <platform>" / "a personal profile for <platform>" / "set up my <platform> profile" / "make my Fiverr gigs" | `@bidder-presence write <platform> <business\|personal\|profile-id>` — kind from the words used; none named and several certified profiles → ask |
 | "update my platform profiles" / "my profile changed, refresh Upwork" | `@bidder-presence sync [<platform> <profile-id>]` |
 | "how do I work <platform>" / "guide me on <platform>" | the platform profile's `operating-guide.md` if it exists; else `@bidder-presence write <platform> <kind>` (it writes the guide) |
-| "check my <platform> profile" (+ pasted text/screenshot) | `@bidder-presence review <platform>` |
+| "check my <platform> profile" / "score my <platform> profile" / "how good is my profile" (+ pasted text/screenshot) | `@bidder-presence review <platform>` (audit + setup score + top 3 fixes) |
+| "guide me through setting up <platform>" / "what do I do next on <platform>" / "I did step S3" | `@bidder-presence setup <platform> [<profile-id>] [- done S<n>]` |
+| "what ranks on <platform>" / "look at these competitors / gigs / search results" (+ pasted data) | `@bidder-presence research <platform> [<profile-id>] - <pasted data>` |
 | "I published my <platform> profile" | `@bidder-presence live <platform> - <url>` |
 | "I got an invite / a brief / a message / a quote request" | `@bidder-intake ingest` (motion `inbound`) |
 | "guide me from zero" / "how do I start" | `START_HERE.md` § First-run journey — route to its first unmet step |
@@ -43,20 +45,20 @@ Honors the **operator handoff contract** (`skills/SKILL_DEPENDENCIES.md`).
 | "should I bid" / "is this a good fit" | `@bidder-match score` |
 | "I'll bid" / "skip this one" | `@bidder-match decide` |
 | "write the proposal" / "draft the offer" | `@bidder-offer write` |
-| "check before I send" | `@bidder-offer review` |
+| "check before I send" / "is this offer good" / "score my proposal" | `@bidder-offer review` (audit + offer score + the change worth most) |
 | "no answer yet" / "should I follow up" | `@bidder-offer followup` |
 | "they want a call" / "interview tomorrow" / "we talked, confirm scope" | `@bidder-offer interview` |
 | "I won" / "I lost" / "they replied" | tracker edit (stage / `Response` cell), then `@bidder-review weekly` |
 | "how do I win more" / "proposal tips" | reference read — `concepts/winning-playbook/README.md` |
 | "client replied" / "they want changes" | `@bidder-offer revise` |
 | "how am I doing" / "win rate" | `@bidder-review weekly` |
-| "were my passes right" | `@bidder-review monthly` |
+| "were my passes right" / "what works for me" / "update my patterns" | `@bidder-review monthly` (incl. pattern library proposals) |
 | "how do bids/proposals work on <platform>" / "fees/norms for <platform>" | reference read — `concepts/platform-adaptation/platforms/<slug>.md` (ungated; registry: `concepts/platform-adaptation/README.md`) |
 | "what can you do" | `list` (§ below) |
 
 ## Gate check before handoff
 
-For gated routes (`presence plan/write/sync/review`, `match`, `offer write`, `review weekly/monthly`):
+For gated routes (`presence plan/write/research/sync/review`, `match`, `offer write`, `review weekly/monthly`):
 
 1. Read `.work.bidder/gates.md` and `opportunities/tracker.md`.
 2. If the gate/stage won't hold, don't hand off into a BLOCKED report — say so up front and give the unblocking command:

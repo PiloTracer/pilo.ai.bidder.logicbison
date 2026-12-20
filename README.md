@@ -33,6 +33,13 @@ Then in chat:
 
 ---
 
+
+## Framework maintenance with Agent OS
+
+This framework checkout is an Agent OS thin client. Start engineering work with `@session-control start`, route engineering tasks through `@ai-director`, and track them in `.work/`. Source skills load through `AGENT_OS_SOURCE` in `.cursorrules`. The local verification commands are in [DOCS_TECH_STACK.md](DOCS_TECH_STACK.md).
+
+Bidder skills continue to operate on profiles and opportunities in downstream projects. A Bidder consumer's bootstrap uses the Bidder templates and does not copy this checkout's engineering memory.
+
 ## What you get
 
 - **Skills** — `@bidder-session`, `@bidder-bootstrap`, `@bidder-deploy-basic`, `@bidder-profile`, `@bidder-presence`, `@bidder-intake`, `@bidder-match`, `@bidder-offer`, `@bidder-review`, `@bidder-director`.
@@ -114,10 +121,10 @@ opportunity (text/img/pdf/screenshot) ──► @bidder-intake ingest
 | `@bidder-bootstrap` | Scaffold `.work.bidder/` in a project | none |
 | `@bidder-deploy-basic` | Thin-client deploy of the framework into a target | none |
 | `@bidder-profile` | Create/update/list/audit/migrate core profiles (personal / business) from docs & repos | promotes `profiles-ready` |
-| `@bidder-presence` | Choose platforms; build and sync platform profiles (copy, listings, setup, operating guide) from a certified core profile | `profiles-ready` |
+| `@bidder-presence` | Choose platforms; build and sync platform profiles (copy, listings, setup, operating guide) from a certified core profile, graded by a 0–100 setup score; research what ranks from pasted data; walk you through setup to go-live | `profiles-ready` (setup/live/status ungated) |
 | `@bidder-intake` | Ingest an opportunity (text, images, PDFs, exports) into a brief | none |
 | `@bidder-match` | Score fit vs profile(s); propose creative bridges | `profiles-ready` |
-| `@bidder-offer` | Offer package per platform and motion; follow-up; call prep + scope confirmation | `profiles-ready` + stage ≥ `qualified` |
+| `@bidder-offer` | Offer package per platform and motion, graded by a 0–100 offer score, priced against the market band, using your adopted patterns; follow-up; call prep + scope confirmation | `profiles-ready` + stage ≥ `qualified` |
 | `@bidder-review` | Weekly/monthly retro; win-rate; feeds profile updates | ≥1 tracked row beyond `captured` (weekly/monthly) |
 | `@bidder-director` | Route a free-form request to the right skill | routes; checks gates |
 

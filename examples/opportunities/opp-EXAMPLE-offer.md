@@ -52,6 +52,10 @@ Band for fixed-scope builds: $4,000–$9,000. Floor $85/h. Fee: Upwork shows 0�
 
 Recommended milestone split: M1 $1,200 · M2 $3,900 · M3 $1,700 = $6,800. All prices are inside the band; none is derived from a client budget (the budget is `unknown`).
 
+### Price position
+
+No market band — priced from posture only. Upwork shows proposal counts, not competing prices, and no `research/` file exists for `profiles/platforms/upwork/senior-backend/` yet. Next improvement: `@bidder-presence research upwork senior-backend - <pasted search results>`.
+
 ## questions.md
 
 1. When an order exists only in the web app, auto-create in NAV or hold for review?
@@ -70,11 +74,30 @@ Recommended milestone split: M1 $1,200 · M2 $3,900 · M3 $1,700 = $6,800. All p
 
 ### Coherence audit
 
-1 ✓ claims mapped · 2 ✓ prices in band, net ≥ floor at 10% and 15% · 3 ✓ out-of-scope list · 4 ✓ 192 words (Upwork 150–400) · 5 ✓ both screening questions quoted and answered · 6 ✓ opener mirrors the client's 5% and "which system is right" · 7 ✓ AI-artifact scan: no generic opener, no banned phrases; one hedge removed · 8 ✓ no PII · 9 ✓ specificity: NAV, 5%, three deliverables named · 10 ✓ opener = problem + matching proof.
+1 ✓ claims mapped · 2 ✓ prices in band, net ≥ floor at 10% and 15% · 3 ✓ out-of-scope list · 4 ✓ 192 words (Upwork 150–400) · 5 ✓ both screening questions quoted and answered · 6 ✓ opener mirrors the client's 5% and "which system is right" · 7 ✓ AI-artifact scan: no generic opener, no banned phrases; one hedge removed · 8 ✓ no PII · 9 ✓ specificity: NAV, 5%, three deliverables named · 10 ✓ opener = problem + matching proof; tactics and patterns listed · 11 ✓ price position stated (no market band).
+
+### Offer score
+
+| # | Dimension | Weight | Points | Reason |
+|---|-----------|--------|--------|--------|
+| O1 | Opening | 15 | 5 | the client's 5% and "which system is right" + the NAV connector result |
+| O2 | Specificity | 15 | 5 | NAV, 5%, the orphan-order question — only this brief |
+| O3 | Proof fit | 15 | 5 | same ERP, same problem class, evidenced |
+| O4 | Plan & scope | 15 | 4 → 5 | draft had no acceptance test for alerts; added to `deliverables.md` (weakest-first fix) |
+| O5 | Price & options | 10 | 4 | three options + paid first milestone; no market band to position against |
+| O6 | Questions & next step | 10 | 5 | one design question in the letter, three in `questions.md` |
+| O7 | Platform fit | 10 | 5 | 192 words, screening verbatim |
+| O8 | Voice | 10 | 5 | voice rules; scan: one hedge removed |
+
+Draft = 15 + 15 + 15 + 12 + 8 + 10 + 10 + 10 = 95 · Final = 15 + 15 + 15 + 15 + 8 + 10 + 10 + 10 = **98 / 100 — `send`**.
 
 ### Tactics used
 
 T5 T6 T7 T8 T9 T10 T11
+
+### Patterns used
+
+none — no pattern library entries yet
 
 ## Next action
 

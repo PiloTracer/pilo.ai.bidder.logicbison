@@ -26,6 +26,7 @@ REPO_ROOT=/path/to/project bash <bidder-os>/templates/bootstrap.sh
 | `profiles/platforms/README.md.template` | `profiles/platforms/README.md` (project root) | Platform profile index (presence ledger): state, sync, public URL |
 | `work/opportunities/tracker.md.template` | `.work.bidder/opportunities/tracker.md` | Opportunity stage ledger |
 | `work/reference/PLATFORM_NOTES.md.template` | `.work.bidder/reference/PLATFORM_NOTES.md` | Learned-in-practice platform overrides |
+| `work/reference/OFFER_PATTERNS.md.template` | `.work.bidder/reference/OFFER_PATTERNS.md` | Pattern library: offer patterns that worked, with evidence |
 | `work/research/research_index.md.template` | `.work.bidder/research/research_index.md` | Research evidence index |
 | `work/reports/README.md.template` | `.work.bidder/reports/README.md` | Reports-of-record conventions |
 | `cursorrules.bidder.template` | `.cursorrules` (only when absent) | Managed block with `BIDDER_SOURCE` rendered |

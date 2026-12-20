@@ -38,7 +38,7 @@ REPO_ROOT="$REPO_ROOT" bash "$SRC/templates/bootstrap.sh"
 ```
 
 2. The script is **copy-if-missing**: every existing file is skipped and reported, never clobbered.
-3. Verify the skeleton — project root: `profiles/README.md`, `profiles/platforms/README.md`; `.work.bidder/`: `README.md`, `gates.md`, `context/HANDOFF.md`, `plans/NEXT.md`, `plans/UNKNOWNS.md`, `opportunities/tracker.md`, `reference/PLATFORM_NOTES.md`, `research/research_index.md`, `reports/README.md`, `drafts/`.
+3. Verify the skeleton — project root: `profiles/README.md`, `profiles/platforms/README.md`; `.work.bidder/`: `README.md`, `gates.md`, `context/HANDOFF.md`, `plans/NEXT.md`, `plans/UNKNOWNS.md`, `opportunities/tracker.md`, `reference/PLATFORM_NOTES.md`, `reference/OFFER_PATTERNS.md`, `research/research_index.md`, `reports/README.md`, `drafts/`.
 4. Report created vs skipped per path.
 5. Close per contract:
    - Form B when a profile is needed next: `**Next step:** @bidder-profile create personal - <path to your CV/portfolio/docs>` (or `business`)
@@ -64,6 +64,7 @@ profiles/                       (project root — the operator's identity)
 ├── plans/NEXT.md · plans/UNKNOWNS.md
 ├── opportunities/tracker.md    (stage ledger)
 ├── reference/PLATFORM_NOTES.md
+├── reference/OFFER_PATTERNS.md
 ├── research/research_index.md
 ├── reports/README.md
 ├── drafts/

@@ -1,0 +1,34 @@
+name: verify
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  framework-verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Shell syntax
+        run: |
+          set -e
+          for s in templates/bootstrap.sh scripts/*.sh; do bash -n "$s"; done
+      - name: Framework verify
+        run: bash scripts/framework-verify.sh
+      - name: Self-test (planted defects must be caught)
+        run: bash scripts/framework-verify.sh --self-test
+      - name: Bootstrap smoke test (idempotent)
+        run: |
+          set -e
+          tmp="$(mktemp -d)"
+          git -C "$tmp" init -q
+          REPO_ROOT="$tmp" bash templates/bootstrap.sh
+          test -f "$tmp/profiles/platforms/README.md"
+          test -f "$tmp/.work.bidder/reference/OFFER_PATTERNS.md"
+          out="$(REPO_ROOT="$tmp" bash templates/bootstrap.sh)"
+          if echo "$out" | grep -q '^created:'; then echo "bootstrap rerun created files"; exit 1; fi

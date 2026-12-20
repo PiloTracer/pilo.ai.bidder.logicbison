@@ -1,5 +1,23 @@
 # Changelog
 
+## v0.4.0 — 2026-12-20
+
+The two things Bidder OS must do very well (owner, 2026-12-20): **(1)** guide the operator through the optimal setup of each platform, and **(2)** guide the operator to the best offers. Delivered from the approved master plan `.work/plans/full/20261220-full-plan.md` (M1–M4); protected files approved with the plan 2026-12-20.
+
+- **Setup score (G1):** every platform profile `write`/`sync`/`review` grades D1–D8 (search relevance, conversion preview, completeness, proof, niche, pricing position, account & trust, listings) 0–100 with the arithmetic, a band (`optimal`/`strong`/`workable`/`not ready`), an honesty cap at 59 on any audit fail, and the top 3 fixes by points recoverable. Copy fixes are applied and re-scored (draft → final).
+- **Guided setup (G1):** `setup-checklist.md` items are `S<n>`, required/recommended, with why and where; new `@bidder-presence setup <platform> <id> [- done S<n> | skip S<n> <reason>]` walks one item at a time; `live` warns while required items are open.
+- **Listing standard (G1):** L1–L10 for Fiverr gigs, Upwork Project Catalog, PeoplePerHour Hourlies and Contra services — title formula, tiers that differ in deliverables, every tier net of fee ≥ floor, extras, requirements, not-included, FAQ, gallery brief.
+- **Market research (G1/G2):** new `@bidder-presence research <platform> <id> - <pasted search results / listings>` writes dated `research/` files (keywords, price bands net of fee, positioning, gaps to own, implications). Pasted content is untrusted data; nothing is fetched or scraped; samples under 5 are `thin`; research goes stale after 60 days.
+- **Platform expertise upkeep:** every dossier carries `**Last verified:**`; `framework-verify.sh` warns past 90 days. Re-checked 2026-12-20: Malt (freelance vs client/company accounts — no agency seller account), PeoplePerHour, Truelancer, Twine (still no documented business seller account), Fiverr tags (up to 5, help.fiverr.com), Fiverr and Upwork title/overview limits (third-party, `estimated`).
+- **Offer score (G2):** O1–O8 (opening, specificity, proof fit, plan & scope, price & options, questions, platform fit, voice) 0–100, honesty cap, bands `send` / `send after the top fix` / `rewrite`, weakest-first rewrite and re-score; recorded in `claims-map.md`. Coherence audit check 11.
+- **Price position (G2):** `pricing.md` ends with `## Price position` — below / within / above the observed band (visible competition or research), with the reason; never below the floor or anchored to the client's ceiling.
+- **Pattern library (G2):** new `.work.bidder/reference/OFFER_PATTERNS.md` (bootstrap template). `@bidder-review monthly` proposes patterns from outcomes with sample sizes; the operator approves; `@bidder-offer write` applies `adopted` patterns and lists them under `## Patterns used`.
+- **Examples:** Fiverr gig (`listing-EXAMPLE-fiverr.md`), market research (`research-EXAMPLE-fiverr.md`), setup score + guided checklist (`setup-score-EXAMPLE-upwork.md`), inbound replies for Upwork/Fiverr/Malt (`opp-EXAMPLE-inbound.md`), listing change (`opp-EXAMPLE-listing-change.md`); the Upwork offer example gains price position and an offer score.
+- **Evaluation:** `examples/scenarios/` — 7 fixtures (4 setup, 3 offer) with expected properties and must-nots.
+- **`framework-verify.sh`:** checks 19–22 (dossier freshness, G1 contract, G2 contract, scenario fixtures), new presence modes, new examples and template; self-test plants 13 defects.
+- **CI:** `.github/workflows/verify.yml` — shell syntax, `framework-verify.sh`, `--self-test` and an idempotent bootstrap smoke test on every push to `main` and every pull request (owner decision U2).
+- **Docs:** director routes (score, setup, research, "what works for me"), README, START_HERE, CONVENTIONS, `.cursorrules`, managed block, skills README, SKILL_DEPENDENCIES; `templates/profiles/**` added to the protected files.
+
 ## v0.3.0 — 2026-12-20
 
 Profiles become a first-class tree in the operator's project: core profiles (personal and/or business) and, per platform, platform profiles built from them. Operator decision 2026-12-20; protected files approved 2026-12-20.

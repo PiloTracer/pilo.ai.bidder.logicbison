@@ -38,7 +38,8 @@ Honors the **operator handoff contract** (`skills/SKILL_DEPENDENCIES.md`) and th
 1. **Pass audit:** every `passed` row from the last month — re-score it against what actually happened in similar markets (client data available). Wrong passes get flagged; right passes get confirmed.
 2. **Bridge audit:** every bridge-bid — outcome per bridge pattern; which patterns earn promotion into `concepts/opportunity-fit/README.md` (via a `reports/` note the operator can adopt).
 3. **Tactic audit:** reply/win rates grouped by the tactic IDs in each offer's `claims-map.md` § Tactics used (playbook §8). Report which tactics co-occur with replies and wins, with sample sizes; recommend adopt / keep testing / drop. Never claim causation from a handful of offers.
-4. **Presence check:** inbound volume per platform (invites, briefs, quote requests, orders captured) vs the platform profile index (`profiles/platforms/README.md`) — platforms with live presence but no inbound get a `@bidder-presence review` suggestion.
+3b. **Pattern library:** compare offers that got replies or wins with those that didn't, per platform and motion — openings, proof framing, structure, price position (from each `pricing.md` § Price position), questions, closes, and offer scores vs outcomes. Propose new `.work.bidder/reference/OFFER_PATTERNS.md` rows (status `testing`) and status changes for existing ones (`testing` → `adopted` at 3+ replies/wins and above the platform baseline; → `dropped` when it underperforms), each with opp-ids and sample sizes, under `**Needs your approval:**`. Approved rows are written to `OFFER_PATTERNS.md` (create it from `templates/work/reference/OFFER_PATTERNS.md.template` if an older bootstrap lacks it). Also report whether higher offer scores co-occur with replies — if not, propose a weight review (`standards/20261220-OFFER-STANDARD.md` § Offer score).
+4. **Presence check:** inbound volume per platform (invites, briefs, quote requests, orders captured) vs the platform profile index (`profiles/platforms/README.md`) and each profile's last setup score — platforms with live presence but no inbound get a `@bidder-presence review` suggestion (with fresh `@bidder-presence research` first when the newest research is older than 60 days).
 5. **Posture check:** pricing posture vs observed win/loss at price points; capacity vs submission volume.
 6. Write `reports/YYYYMMDD-monthly-review.md`.
 
@@ -57,6 +58,7 @@ Reconcile, then report. This is the mode the standards name as the reconciler (`
 - Reports are records: never rewrite a past report; a correction is a new dated report.
 - Demotion is mandatory when evidence is missing — a stale PASS is worse than no gate.
 - Lesson suggestions never auto-apply to profiles; they are proposals for `@bidder-profile update`.
+- Pattern-library rows are written only after operator approval; patterns never contain client names or PII.
 - Client PII stays out of reports (use opp-ids).
 
 ## Anti-patterns

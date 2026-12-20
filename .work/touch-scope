@@ -1,0 +1,27 @@
+{
+  "ref": "",
+  "updated": "2026-12-20",
+  "goal": "Master plan M1-M4: platform setup excellence and offer excellence (approved 2026-12-20)",
+  "allowed_paths": [
+    ".cursorrules",
+    "DOCS_TECH_STACK.md",
+    "opencode.json",
+    "README.md",
+    "START_HERE.md",
+    "scripts/touch-scope-verify.sh",
+    "scripts/blast-radius-check.sh",
+    "CHANGELOG.md",
+    "CONVENTIONS.md"
+  ],
+  "allowed_patterns": [
+    ".work/**",
+    ".opencode/mcp/project-mcp/mcp_server.py",
+    "skills/**",
+    "standards/**",
+    "concepts/**",
+    "examples/**",
+    "templates/**",
+    "scripts/framework-verify.sh",
+    ".github/workflows/verify.yml"
+  ]
+}

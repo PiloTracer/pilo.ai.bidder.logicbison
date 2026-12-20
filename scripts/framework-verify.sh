@@ -26,6 +26,12 @@ if [[ "${1:-}" == "--self-test" ]]; then
   sed -i 's#profiles/platforms/README.md#.work.bidder/platforms/README.md#' "$tmp/fw/skills/bidder-match/skill.md"
   sed -i 's/^- \*\*Account types\*\*/- Account types/' "$tmp/fw/concepts/platform-adaptation/platforms/guru.md"
   sed -i 's/operating-guide\.md/guide.md/g' "$tmp/fw/skills/bidder-presence/skill.md"
+  sed -i '/^\*\*Last verified:\*\*/d' "$tmp/fw/concepts/platform-adaptation/platforms/twine.md"
+  sed -i 's/^## Setup score (binding)/## Score/' "$tmp/fw/standards/20261220-PLATFORM-PROFILE-STANDARD.md"
+  sed -i 's/^### setup — /### walk — /' "$tmp/fw/skills/bidder-presence/skill.md"
+  sed -i 's/^## Offer score (binding)/## Score/' "$tmp/fw/standards/20261220-OFFER-STANDARD.md"
+  sed -i 's/^## Must not/## Avoid/' "$tmp/fw/examples/scenarios/offer-listing-change.md"
+  sed -i '/OFFER_PATTERNS\.md\.template/d' "$tmp/fw/templates/bootstrap.sh"
   if bash "$tmp/fw/scripts/framework-verify.sh" >"$tmp/broken.out" 2>&1; then
     echo "self-test: planted defects were NOT caught"; echo "RESULT: FAIL"; exit 1
   fi
@@ -36,7 +42,13 @@ if [[ "${1:-}" == "--self-test" ]]; then
               'missing dossier: concepts/platform-adaptation/platforms/fiverr.md' \
               'legacy profile path in skills/bidder-match/skill.md' \
               'guru.md missing line: **Account types**' \
-              'bidder-presence missing platform profile file: operating-guide.md'; do
+              'bidder-presence missing platform profile file: operating-guide.md' \
+              'twine.md missing **Last verified:** date' \
+              'platform profile standard missing: ## Setup score (binding)' \
+              'bidder-presence missing mode: setup' \
+              'offer standard missing: ## Offer score (binding)' \
+              'offer-listing-change.md missing section: ## Must not' \
+              'bootstrap.sh does not scaffold reference/OFFER_PATTERNS.md'; do
     if grep -qF "$want" "$tmp/broken.out"; then echo "  caught: $want"; else echo "  MISSED: $want"; missed=1; fi
   done
   if [[ "$missed" -ne 0 ]]; then echo "RESULT: FAIL"; exit 1; fi
@@ -190,12 +202,12 @@ else
 fi
 
 # 14. Examples exist
-for f in examples/INDEX.md examples/profiles/profile-EXAMPLE.md examples/platforms/presence-EXAMPLE-upwork.md examples/platforms/operating-guide-EXAMPLE-upwork.md examples/opportunities/opp-EXAMPLE-brief.md examples/opportunities/opp-EXAMPLE-fit.md examples/opportunities/opp-EXAMPLE-offer.md; do
+for f in examples/INDEX.md examples/profiles/profile-EXAMPLE.md examples/platforms/presence-EXAMPLE-upwork.md examples/platforms/operating-guide-EXAMPLE-upwork.md examples/platforms/listing-EXAMPLE-fiverr.md examples/platforms/research-EXAMPLE-fiverr.md examples/platforms/setup-score-EXAMPLE-upwork.md examples/opportunities/opp-EXAMPLE-brief.md examples/opportunities/opp-EXAMPLE-fit.md examples/opportunities/opp-EXAMPLE-offer.md examples/opportunities/opp-EXAMPLE-inbound.md examples/opportunities/opp-EXAMPLE-listing-change.md; do
   if [[ -f "$f" ]]; then ok "$f exists"; else die "missing example: $f"; fi
 done
 
 # 15. Ledger work templates carry exactly one '## Next action'
-for f in templates/work/gates.md.template templates/work/context/HANDOFF.md.template templates/work/plans/NEXT.md.template templates/work/plans/UNKNOWNS.md.template templates/work/opportunities/tracker.md.template templates/work/reference/PLATFORM_NOTES.md.template templates/work/research/research_index.md.template templates/work/reports/README.md.template templates/profiles/README.md.template templates/profiles/platforms/README.md.template; do
+for f in templates/work/gates.md.template templates/work/context/HANDOFF.md.template templates/work/plans/NEXT.md.template templates/work/plans/UNKNOWNS.md.template templates/work/opportunities/tracker.md.template templates/work/reference/PLATFORM_NOTES.md.template templates/work/reference/OFFER_PATTERNS.md.template templates/work/research/research_index.md.template templates/work/reports/README.md.template templates/profiles/README.md.template templates/profiles/platforms/README.md.template; do
   if [[ ! -f "$f" ]]; then die "missing work template: $f"; continue; fi
   n="$(grep -c '^## Next action' "$f" || true)"
   if [[ "$n" == "1" ]]; then ok "$f has exactly one Next action"; else die "$f has $n '## Next action' headings (expected 1)"; fi
@@ -218,7 +230,7 @@ for file in PLATFORM_PROFILE.md profile-copy.md listings.md setup-checklist.md o
     if grep -qF "$file" "$f"; then ok "$id names $file"; else die "$id missing platform profile file: $file"; fi
   done
 done
-for mode in '### plan' '### write' '### sync' '### review' '### live' '### status'; do
+for mode in '### plan' '### write' '### research' '### setup' '### sync' '### review' '### live' '### status'; do
   if grep -qF "$mode" skills/bidder-presence/skill.md; then ok "bidder-presence has mode: ${mode#\#\#\# }"; else die "bidder-presence missing mode: ${mode#\#\#\# }"; fi
 done
 
@@ -228,6 +240,54 @@ if grep -qF '| Kind |' templates/profiles/README.md.template; then ok "core prof
 for mode in '### create' '### migrate' '### audit'; do
   if grep -qF "$mode" skills/bidder-profile/skill.md; then ok "bidder-profile has mode: ${mode#\#\#\# }"; else die "bidder-profile missing mode: ${mode#\#\#\# }"; fi
 done
+
+# 19. Platform expertise freshness: every dossier is dated; warn past 90 days
+age_days() {
+  local s
+  s="$(date -d "$1" +%s 2>/dev/null || date -j -f %Y-%m-%d "$1" +%s 2>/dev/null)" || return 1
+  echo $(( ( $(date +%s) - s ) / 86400 ))
+}
+for slug in "${platforms[@]}"; do
+  f="concepts/platform-adaptation/platforms/$slug.md"
+  [[ -f "$f" ]] || continue
+  d="$(sed -n 's/^\*\*Last verified:\*\* \([0-9]\{4\}-[0-9]\{2\}-[0-9]\{2\}\).*/\1/p' "$f" | head -n1)"
+  if [[ -z "$d" ]]; then die "$slug.md missing **Last verified:** date"; continue; fi
+  if age="$(age_days "$d")"; then
+    if [[ "$age" -gt 90 ]]; then printf '  warn: %s dossier last verified %s (%s days ago) — re-check its dated facts\n' "$slug" "$d" "$age"
+    else ok "$slug dossier verified $d ($age days ago)"; fi
+  else
+    die "$slug.md has an unreadable Last verified date: $d"
+  fi
+done
+
+# 20. Goal 1 contract: setup score, guided setup, listing standard, market research
+for needle in '## Setup score (binding)' '## Guided setup' '## Listing standard (binding)' '## Market research' '| D1 |' '| D8 |' '| L1 |' '| L10 |' 'Honesty cap'; do
+  if grep -qF -- "$needle" standards/20261220-PLATFORM-PROFILE-STANDARD.md; then ok "platform profile standard has: $needle"; else die "platform profile standard missing: $needle"; fi
+done
+for needle in 'Setup score' 'research/' 'S<n>'; do
+  if grep -qF -- "$needle" skills/bidder-presence/skill.md; then ok "bidder-presence has: $needle"; else die "bidder-presence missing: $needle"; fi
+done
+
+# 21. Goal 2 contract: price position, offer score, pattern library
+for needle in '### Price position (binding)' '## Offer score (binding)' '## Pattern library' '| O1 |' '| O8 |' 'Honesty cap'; do
+  if grep -qF -- "$needle" standards/20261220-OFFER-STANDARD.md; then ok "offer standard has: $needle"; else die "offer standard missing: $needle"; fi
+done
+for needle in 'Price position' 'Offer score' 'Patterns used' 'OFFER_PATTERNS.md'; do
+  if grep -qF -- "$needle" skills/bidder-offer/skill.md; then ok "bidder-offer has: $needle"; else die "bidder-offer missing: $needle"; fi
+done
+if grep -qF 'OFFER_PATTERNS' skills/bidder-review/skill.md; then ok "bidder-review proposes pattern-library entries"; else die "bidder-review missing pattern library (OFFER_PATTERNS)"; fi
+if grep -qF 'reference/OFFER_PATTERNS.md.template' templates/bootstrap.sh; then ok "bootstrap scaffolds reference/OFFER_PATTERNS.md"; else die "bootstrap.sh does not scaffold reference/OFFER_PATTERNS.md"; fi
+
+# 22. Scenario fixtures: inputs, command, expected properties, must-not; both goals covered
+n_setup=0; n_offer=0
+for f in examples/scenarios/*.md; do
+  [[ "$(basename "$f")" == README.md ]] && continue
+  case "$(basename "$f")" in setup-*) n_setup=$((n_setup + 1)) ;; offer-*) n_offer=$((n_offer + 1)) ;; esac
+  for sec in '## Inputs' '## Command' '## Expected properties' '## Must not'; do
+    grep -qF "$sec" "$f" || die "$(basename "$f") missing section: $sec"
+  done
+done
+if [[ "$n_setup" -ge 3 && "$n_offer" -ge 3 ]]; then ok "scenario fixtures: $n_setup setup, $n_offer offer"; else die "scenario fixtures: need >=3 setup and >=3 offer (have $n_setup, $n_offer)"; fi
 
 if [[ "$errors" -gt 0 ]]; then
   echo "RESULT: FAIL ($errors error(s))"

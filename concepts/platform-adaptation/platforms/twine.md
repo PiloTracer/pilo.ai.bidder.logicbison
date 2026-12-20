@@ -1,5 +1,7 @@
 # Platform dossier — Twine (`twine`)
 
+**Last verified:** 2026-12-20 — re-check every dated fact when this is more than 90 days old (`scripts/framework-verify.sh` warns).
+
 > **Knowledge base as of 2026-12-20.** Fees `checked 2026-12-20` by web search (sources noted inline); the rest not live-verified against platform documentation. Volatile facts — Pro tier, fees, API availability — carry `estimated` tags: verify at https://help.twine.net/ before relying on them. Dated entries in a consumer project's `reference/PLATFORM_NOTES.md` override this dossier. Registry: `concepts/platform-adaptation/README.md`.
 
 ## Model & mechanics
@@ -15,7 +17,7 @@ What must be live before the first offer (`@bidder-presence write twine` drafts 
 - **Profile**: role(s), bio, rate, location, skills, and a strong **portfolio** (images/video/audio/links) — Twine is sample-led.
 - Twine Pro subscription adds visibility and leads (`estimated`).
 
-- **Account types** (`checked 2026-12-20`, help.twine.net): an open, free freelancer profile with up to **five roles**; a paid **Pro** subscription is an add-on to that account. No agency/company account documented (`unknown`): `personal` → the fit; `business` → present the studio through the owner's profile and verify at help.twine.net.
+- **Account types** (`checked 2026-12-20`, help.twine.net): an open, free freelancer profile with up to **five roles**; a paid **Pro** subscription is an add-on to that account. No agency/company account documented (`unknown`, re-checked 2026-12-20 — none in help.twine.net): `personal` → the fit; `business` → present the studio through the owner's profile and verify at help.twine.net.
 - **Ranking & conversion signals** (`checked 2026-12-20`, twine.net blog/help): clients judge name, photo, location and cover image first (cover ≥585×160 px, 1170×320 preferred); testimonials can be requested from past clients and are sent automatically after Twine jobs; every pitch is manually reviewed by Twine's team. **Pro** members are featured above regular freelancers in client searches (vendor claim: ~30% higher hire chance — `estimated`). Free accounts report tight application limits (`estimated`, user reviews).
 
 ## Search & discovery

@@ -18,7 +18,7 @@ Everything in the package is read by a client before they commit money. Binding:
 - **Claims ↔ evidence.** Every capability statement in client-facing text has a row in `claims-map.md`. `evidenced` rows cite the PROFILE.md path; `assumption` rows are phrased conditionally ("I'd validate X in week 1").
 - **Scope shield.** `deliverables.md` always carries an explicit out-of-scope list. Unlisted extras become `@bidder-offer revise` events, not silent additions.
 - **Specificity.** The cover letter names details only this brief contains; a letter that could be sent to another job unchanged fails (`concepts/winning-playbook/README.md` T6).
-- **Tactics recorded.** `claims-map.md` ends with `## Tactics used` (playbook IDs) so outcomes can be measured.
+- **Tactics recorded.** `claims-map.md` ends with `## Tactics used` (playbook IDs) and `## Patterns used` (pattern-library IDs, or `none`) so outcomes can be measured.
 - **Follow-up limit.** At most one unanswered follow-up per opportunity, and only where the platform lets a freelancer message first.
 - **Screening fidelity.** Screening questions are answered verbatim-quoted then answered; never paraphrased into something easier.
 
@@ -28,6 +28,36 @@ Everything in the package is read by a client before they commit money. Binding:
 - Walk-away floor from constraints is absolute — a job below it belongs to `@bidder-match decide - pass`, not to a discounted offer. The floor is tested on the price **net of the platform's fee** (dossier § Costs & fees; Upwork shows the exact fee per job); `pricing.md` shows the arithmetic.
 - Presentation follows platform norm (fixed total / hourly / milestone table). Fixed-price work: milestone-gated payments named in `deliverables.md`.
 - Flexibility is offered as scope change, not discount: "if budget is tight, here's the smaller version" — price recomputed from the band.
+
+### Price position (binding)
+
+`pricing.md` ends with `## Price position`: where the price sits against the observed market band and why.
+
+- **Band source**, newest first: the opportunity's own visible competition (e.g. Freelancer's average bid, competing Fiverr Brief offers the operator pasted), then the newest `profiles/platforms/<platform>/<profile-id>/research/` file (`standards/20261220-PLATFORM-PROFILE-STANDARD.md` § Market research). Name the source and its date; research older than 60 days or a `thin` sample is indicative only.
+- **Position:** `below` / `within` / `above` the band's median, with the reason in one line (evidence strength, scope, speed, risk taken on). `above` needs a stated reason the client can see in the cover letter (proof, guarantee, scope); `below` is allowed only above the floor and only as a deliberate cold-start choice the core profile allows.
+- **Never:** below the floor net of fee; anchored to the client's budget ceiling; a price justified only by "competitors charge less".
+- No band available → `Price position: no market band — priced from posture only` (allowed; `@bidder-presence research` is the suggested next improvement).
+
+## Offer score (binding)
+
+`write` and `review` grade the package so the operator knows whether to send it and what to improve first. The coherence audit (`skills/bidder-offer/skill.md` § Coherence audit) is the pass/fail floor; the score measures strength above it.
+
+| # | Dimension | Weight | 5 = |
+|---|-----------|--------|-----|
+| O1 | Opening | 15 | the first two lines mirror the client's problem in their words and name the most relevant evidenced result (T5) |
+| O2 | Specificity | 15 | details only this brief contains; could not be sent to another job unchanged (T6) |
+| O3 | Proof fit | 15 | the proof shown matches this client's problem and is evidenced in `claims-map.md`; bridges stated honestly |
+| O4 | Plan & scope | 15 | concrete approach, milestones with acceptance criteria, an out-of-scope list |
+| O5 | Price & options | 10 | from the band, net of fee ≥ floor, price position stated, options or a paid first milestone where they fit (T10, T11) |
+| O6 | Questions & next step | 10 | 1–3 questions that change scope or price; a low-friction next step |
+| O7 | Platform fit | 10 | length, format and motion norms of § Platform adaptation; screening answered verbatim |
+| O8 | Voice | 10 | reads like the operator (voice rules); AI-artifact scan clean or findings fixed |
+
+**Arithmetic:** each dimension 0–5 with a one-line reason citing the package line (`offer/<file>:L<n>`); Score = Σ(weight × points ÷ 5), sum shown. **Honesty cap:** any coherence-audit fail caps the score at 59. **Bands:** 85–100 `send` · 70–84 `send after the top fix` · <70 `rewrite`. **Weakest first:** improve the dimension with the most points recoverable (weight × (5 − points) ÷ 5), re-score once, and report both scores. Patterns from `.work.bidder/reference/OFFER_PATTERNS.md` with status `adopted` that fit the platform and motion are applied before scoring.
+
+## Pattern library (`.work.bidder/reference/OFFER_PATTERNS.md`)
+
+What has worked for this operator, by platform and motion: openings, proof framing, structure, price position, questions, closes. Each pattern carries the opp-ids behind it and a sample size; status `testing` → `adopted` or `dropped`. `@bidder-review monthly` proposes entries from outcomes; the operator approves them; `@bidder-offer write` applies `adopted` patterns and records them under `## Patterns used` in `claims-map.md`. A pattern is never treated as proven below 3 replies or wins.
 
 ## Platform adaptation
 

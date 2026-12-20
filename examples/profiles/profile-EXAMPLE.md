@@ -58,6 +58,8 @@ Kind: personal
 - Portfolio: personal site + GitHub profile (illustrative links).
 - Response-time norm: <4h during working hours.
 - Connects budget: 60/month.
+- Publishable on public surfaces: all three proof points in § 3, with clients described by type only ("a 3PL client", "a distributor") — no client names, logos or screenshots.
+- Held back: ML data pipelines (`emerging`) and the feature-store pilot — never on public profiles or listings.
 
 ## Next action
 
