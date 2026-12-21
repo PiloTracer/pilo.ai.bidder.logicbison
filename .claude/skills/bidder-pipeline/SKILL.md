@@ -1,0 +1,1 @@
+../../../skills/bidder-pipeline/skill.md

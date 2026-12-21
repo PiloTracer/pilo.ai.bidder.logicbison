@@ -31,8 +31,12 @@
        ├── "My core profile changed"              ──► `@bidder-presence sync`
        ├── "I published it"                       ──► `@bidder-presence live <platform> <profile-id> - <url>`
        ├── "Which profile should I bid from?"     ──► `@bidder-profile list` + `@bidder-match`
-       ├── "I have an opportunity / invite / brief" ──► `@bidder-intake ingest - <job post>`
-       │                                            (paste text, attach image/PDF/screenshot)
+       ├── "Here's a job — get me to an offer"     ──► `@bidder-pipeline run - <job post>`
+       │                                            (paste text, attach image/PDF/screenshot; guided to a submit sheet)
+       ├── "I found several jobs"                  ──► `@bidder-pipeline triage - <posts separated by --->`
+       ├── "What should I do now / today?"        ──► `@bidder-pipeline today`
+       ├── "I sent it"                            ──► `@bidder-pipeline sent <opp-id>`
+       ├── "Just save this job for later"         ──► `@bidder-intake ingest - <job post>`
        ├── "Should I bid on this?"                ──► `@bidder-match score <opp-id>`
        ├── "Write the offer"                      ──► `@bidder-offer write <opp-id>`
        ├── "Check the draft before I send"        ──► `@bidder-offer review <opp-id>`
@@ -59,15 +63,37 @@ Do these in order. Each step's command is the one to type; each skill stops and 
 | 3 | Choose 2–3 platforms to start on | `@bidder-presence plan` | `plans/plan_presence.md` with your choice |
 | 4 | Build each platform profile — e.g. your business profile for Upwork, your personal profile for Fiverr (copy, gigs / Hourlies / catalog projects, setup checklist, operating guide) | `@bidder-presence write <platform> <personal\|business>` | `profiles/platforms/<platform>/<id>/` |
 | 5 | **You** work its `setup-checklist.md`, paste `profile-copy.md` into the platform, publish, and record it; from then on follow its `operating-guide.md` | `@bidder-presence live <platform> <id> - <url>` | `profiles/platforms/README.md` row `live` |
-| 6 | Find work: saved searches (bid platforms), inbox / briefs / quote requests (inbound), gig analytics (listing) — see each dossier's § Search & discovery | `@bidder-intake ingest - <post, invite, brief, message>` | opp `captured` |
-| 7 | Score and decide | `@bidder-match score <opp-id>` then `@bidder-match decide <opp-id> - <bid\|bridge-bid\|pass>` | opp `qualified` or `passed` |
-| 8 | Write the offer in the platform's shape (proposal, custom offer, Malt quote…) | `@bidder-offer write <opp-id>` | opp `drafted` |
-| 9 | Check it, then **you** submit it and log it | `@bidder-offer review <opp-id>` | tracker row `submitted` |
+| 6 | Find work: saved searches (bid platforms), inbox / briefs / quote requests (inbound), gig analytics (listing) — see each dossier's § Search & discovery and your `operating-guide.md`. Paste the job **plus the signals on its platform's capture card** (`concepts/opportunity-flow/README.md` §3) | `@bidder-pipeline run - <post, invite, brief, message>` (several posts: `@bidder-pipeline triage - <posts>`) | opp `captured` |
+| 7 | The run scores fit and stops for **your** call | answer: `@bidder-pipeline continue <opp-id> - <bid\|bridge-bid\|pass>` | opp `qualified` or `passed` |
+| 8 | The run writes the offer in the platform's shape (proposal, custom offer, Malt quote…), scores it and reviews it | approve fixes, if any: `@bidder-pipeline continue <opp-id> - approve` | opp `drafted` + `submit.md` |
+| 9 | **You** submit it, pasting `submit.md` top to bottom, then record it | `@bidder-pipeline sent <opp-id>` | tracker row `submitted` |
 | 9b | No reply after 2–4 days → one follow-up (where the platform allows); client wants a call → prep sheet, then a written scope confirmation. Update the tracker `Response` cell (`viewed` / `replied` / `interview`) | `@bidder-offer followup <opp-id>` · `@bidder-offer interview <opp-id>` | stage `won` / `lost` |
 | 9c | Won → deliver milestone 1 early, ask for the review at completion, add the work to your profile and portfolios (playbook T18–T21) | `@bidder-profile update <id> - <delivery>` | new evidence |
 | 10 | Learn from outcomes weekly; feed lessons back into profiles and presence | `@bidder-review weekly` | dated report in `reports/` |
 
+Every step of 6–9 also exists as its own command (`@bidder-intake ingest`, `@bidder-match score` / `decide`, `@bidder-offer write` / `review`) — §4. The pipeline runs them for you in order and never skips their gates or audits.
+
 Platforms in the registry: Upwork, Freelancer, Fiverr, Malt, PeoplePerHour, Workana, Guru, Contra, Truelancer, Twine (`concepts/platform-adaptation/README.md`). How each one works — bid, inbound or listing — changes steps 4, 6 and 8; the dossier for each platform says how.
+
+---
+
+## 1c. Daily routine — win faster
+
+Most of the advantage is speed and order: answer people already talking to you before hunting for new posts (playbook T2, T14), and submit to fresh posts early (T1).
+
+```text
+@bidder-pipeline today                     1. your ranked queue — replies, calls, invites, offers to finish, follow-ups due
+   └─ run the command on row 1, repeat
+open each live operating-guide.md          2. sourcing — saved searches / alerts / inbox per platform
+@bidder-pipeline triage - <the posts>      3. paste the batch; it captures every post and ranks them
+@bidder-pipeline continue <top opp-id>     4. guided to a send-ready offer; you decide bid/pass and you submit
+@bidder-pipeline sent <opp-id>             5. after submitting — records the date, tells you when to follow up
+@bidder-review weekly                      once a week — reply rates, time-to-submit, lessons
+```
+
+**What to give it.** Anything: post text, screenshots, PDFs, exports, a client message. With no post (a call, a referral), paste the input card from `concepts/opportunity-flow/README.md` §2. On bid platforms, also copy the few job-page signals on the platform's capture card (§3): proposals count, post age, payment verified, client history, the fee shown. They decide 25% of the fit score.
+
+**Where you decide.** Four stops, always yours: missing signals (answer or say `unknown`), bid/pass, review fixes, and submission. `--follow` lets a run go straight on when the fit score is ≥70 with no veto; it never passes, bridges or submits for you.
 
 ---
 
@@ -124,7 +150,11 @@ One platform profile per platform × core profile — e.g. `profiles/platforms/u
 
 | You need… | Run |
 |-----------|-----|
-| Capture a job post (text, image, PDF, screenshot) | `@bidder-intake ingest - <anything>` |
+| **Guided: job → send-ready offer** (stops only for your decisions) | `@bidder-pipeline run - <anything> [--follow]` |
+| Several posts at once → ranked queue | `@bidder-pipeline triage - <posts>` |
+| Resume an opportunity / answer a pipeline question | `@bidder-pipeline continue <opp-id> [- <answer>]` |
+| What to do now, across everything | `@bidder-pipeline today` |
+| Capture only (text, image, PDF, screenshot) | `@bidder-intake ingest - <anything>` |
 | Score fit and find creative bridges | `@bidder-match score <opp-id>` |
 | Commit to bid / pass | `@bidder-match decide <opp-id> - <bid|pass|bridge-bid>` |
 | Generate the offer package | `@bidder-offer write <opp-id>` |
@@ -132,7 +162,7 @@ One platform profile per platform × core profile — e.g. `profiles/platforms/u
 | One follow-up after silence | `@bidder-offer followup <opp-id>` |
 | Call prep / confirm scope after a call | `@bidder-offer interview <opp-id> [- <notes>]` |
 | Revise after client feedback | `@bidder-offer revise <opp-id> - <feedback>` |
-| Log that you submitted | Edit `opportunities/tracker.md` stage → `submitted`, or note it for `@bidder-review weekly` |
+| Log that you submitted | `@bidder-pipeline sent <opp-id>` (or edit `opportunities/tracker.md` stage → `submitted` with `submitted <date>` in Notes) |
 
 ---
 
@@ -156,3 +186,4 @@ Writes HANDOFF (Closed), refreshes NEXT/UNKNOWNS, drafts a commit message. Commi
 5. `standards/20261220-OFFER-STANDARD.md` — what an offer must contain, incl. creative bridging.
 6. `concepts/opportunity-fit/README.md` — the fit rubric and bridge patterns.
 7. `concepts/winning-playbook/README.md` — tactics T1–T25 and how wins get measured.
+8. `concepts/opportunity-flow/README.md` — the guided job → offer flow, capture cards, triage and the daily queue.

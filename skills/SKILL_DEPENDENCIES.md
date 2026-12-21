@@ -32,7 +32,7 @@ bidder-offer write             requires profiles-ready + stage ≥ qualified
        │
        │  Produces: offer/ package · stage: drafted
        ▼
-operator submits               stage: submitted (logged in tracker.md)
+operator submits               stage: submitted (logged in tracker.md, or via @bidder-pipeline sent)
        │
        ▼
 bidder-review weekly/monthly   requires ≥1 tracked row beyond captured
@@ -43,6 +43,8 @@ bidder-review weekly/monthly   requires ≥1 tracked row beyond captured
 ### Ungated by design
 
 `bidder-session`, `bidder-bootstrap`, `bidder-deploy-basic`, `bidder-intake`, every skill's `status` mode, and `bidder-director` routing run without a gate. Intake is ungated so an opportunity is never lost while a profile is still being built; match/offer then catch up.
+
+`bidder-pipeline` has no gate of its own: it orchestrates intake → match → offer, and each step runs the invoked skill's I0 unchanged. Without `profiles-ready`, a run still captures the job and then stops with the BLOCKED report. Its `today` and `status` modes are read-only.
 
 ## Global gate ledger
 
@@ -65,7 +67,7 @@ captured → qualified → drafted → submitted → won | lost | passed
 | `captured` | `@bidder-intake ingest` | `opportunities/<opp-id>/brief.md` exists with source material in `source/` |
 | `qualified` | `@bidder-match decide - bid` (or `bridge-bid`) | `fit.md` exists with a fit score and, for bridge-bid, at least one honest bridge |
 | `drafted` | `@bidder-offer write` (or `revise`) | `offer/` package exists and passes the offer-standard coherence audit |
-| `submitted` | operator (tracker edit or stated to `@bidder-review`) | tracker row notes submission date/platform |
+| `submitted` | operator (tracker edit, stated to `@bidder-review`, or `@bidder-pipeline sent` — which records the operator's own statement, never a platform action) | tracker row notes submission date/platform (`submitted <date>`) |
 | `won` / `lost` / `passed` | operator, reconciled by `@bidder-review weekly` | outcome note in tracker row |
 
 The operator may edit the tracker directly; skills reconcile rather than overwrite. A stale stage is demoted by `@bidder-review status`, never left as-is.
@@ -81,6 +83,7 @@ Every gated skill self-verifies the ledger in its own I0 pre-check, and `bidder-
 | `bidder-review` | ≥1 tracker row beyond `captured` (weekly/monthly) | `status` |
 | `bidder-presence` | `profiles-ready` (plan/write/research/sync/review) | `setup`, `live`, `status` |
 | `bidder-intake` | — | all |
+| `bidder-pipeline` | none of its own — each step runs the invoked skill's I0 (intake ungated; match/offer gated); `sent` requires stage `drafted` | `today`, `status`, and capture inside `run`/`triage` |
 | `bidder-profile` | — (audit is the promoter, not a consumer) | all |
 | `bidder-session`, `bidder-bootstrap`, `bidder-deploy-basic` | — | all |
 

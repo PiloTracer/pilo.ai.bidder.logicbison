@@ -30,7 +30,7 @@ REPO_ROOT=/path/to/project bash <bidder-os>/templates/bootstrap.sh
 | `work/research/research_index.md.template` | `.work.bidder/research/research_index.md` | Research evidence index |
 | `work/reports/README.md.template` | `.work.bidder/reports/README.md` | Reports-of-record conventions |
 | `cursorrules.bidder.template` | `.cursorrules` (only when absent) | Managed block with `BIDDER_SOURCE` rendered |
-| `AGENTS.md.template` | `AGENTS.md` (only when absent) | Pointer to `.cursorrules`; written by `@bidder-deploy-basic` (deploy/update), not by `bootstrap.sh` |
+| `AGENTS.md.template` | `AGENTS.md` (only when absent) | Pointer to `.cursorrules`; `@bidder-deploy-basic` adds it on deploy/update (`bootstrap.sh` does not) |
 
 Directories `context plans opportunities reference research drafts reports` are created under `.work.bidder/` regardless of templates. Profiles are scaffolded at the **project root** (`profiles/`, `profiles/platforms/`), not inside `.work.bidder/`; if the project still has the legacy `.work.bidder/profiles/` layout with real profiles, bootstrap skips `profiles/` and tells the operator to run `@bidder-profile migrate`.
 

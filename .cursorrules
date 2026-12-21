@@ -195,6 +195,7 @@ Reusable Bidder OS skills live under `skills/` (or `$BIDDER_SOURCE/skills/` in t
 | `@bidder-match` | Score fit vs profile; creative bridges; decide bid/pass | `profiles-ready` (score/decide) |
 | `@bidder-offer` | Generate the full offer package, graded by an offer score with price position and the operator's adopted patterns | `profiles-ready` + stage ≥ `qualified` (write) |
 | `@bidder-review` | Weekly/monthly retro; reconcile ledgers | ≥1 tracked row beyond `captured` |
+| `@bidder-pipeline` | Guided flow: paste a job → capture → fit → operator decision → offer → review → submit sheet; batch triage; daily `today` queue; record `sent` (`concepts/opportunity-flow/README.md`) | none of its own — each step's gate |
 | `@bidder-director` | Route free-form requests to the right skill | routes; checks gates |
 
 **Usage:** when a task matches a skill's purpose, read `skill.md` and follow the workflow. Every skill honors the **operator handoff contract** and (doc-generating skills) the **document clarity contract** in `skills/SKILL_DEPENDENCIES.md`.
@@ -292,9 +293,9 @@ Scope discipline: only produce deliverables directly related to the current requ
 ├── .cursorrules                  (this file — agent rules)
 ├── AGENTS.md · CLAUDE.md         (pointers to this file)
 ├── README.md · START_HERE.md · CONVENTIONS.md · CHANGELOG.md · DOCS_TECH_STACK.md
-├── skills/                       (10 bidder-* skills + SKILL_DEPENDENCIES.md)
+├── skills/                       (11 bidder-* skills + SKILL_DEPENDENCIES.md)
 ├── standards/                    (binding standards)
-├── concepts/                     (profile-model, platform-adaptation, opportunity-fit, winning-playbook)
+├── concepts/                     (profile-model, platform-adaptation, opportunity-fit, opportunity-flow, winning-playbook)
 ├── templates/                    (bootstrap.sh, work/ + profiles/ skeletons, cursorrules template)
 ├── examples/                     (fabricated reference artifacts — not memory)
 ├── scripts/                      (framework-verify.sh + Agent OS gate wrappers: touch-scope-verify.sh, blast-radius-check.sh)

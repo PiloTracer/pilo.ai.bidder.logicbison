@@ -79,8 +79,8 @@ for marker in AGENT_OS_AXIOMS_BEGIN AGENT_OS_AXIOMS_END; do
   fi
 done
 
-# 4. Ten skills: folder + skill.md + frontmatter name + registry + handoff contract
-skills=(bidder-session bidder-bootstrap bidder-deploy-basic bidder-profile bidder-presence bidder-intake bidder-match bidder-offer bidder-review bidder-director)
+# 4. Eleven skills: folder + skill.md + frontmatter name + registry + handoff contract
+skills=(bidder-session bidder-bootstrap bidder-deploy-basic bidder-profile bidder-presence bidder-intake bidder-match bidder-offer bidder-review bidder-director bidder-pipeline)
 for id in "${skills[@]}"; do
   if [[ ! -f "skills/$id/skill.md" ]]; then
     die "missing skills/$id/skill.md"
@@ -103,7 +103,7 @@ for id in "${skills[@]}"; do
 done
 
 # 5. Doc-generating skills reference the document clarity contract
-docgen=(bidder-bootstrap bidder-intake bidder-match bidder-offer bidder-presence bidder-profile bidder-review)
+docgen=(bidder-bootstrap bidder-intake bidder-match bidder-offer bidder-presence bidder-profile bidder-review bidder-pipeline)
 for id in "${docgen[@]}"; do
   if grep -qi 'document clarity contract' "skills/$id/skill.md" 2>/dev/null; then
     ok "$id references the document clarity contract"
@@ -126,8 +126,8 @@ for f in standards/20261220-BIDDER-CONVENTIONS.md standards/20261220-OFFER-STAND
   if [[ -f "$f" ]]; then ok "$f exists"; else die "missing standard: $f"; fi
 done
 
-# 8. Concepts: registry + four concept docs
-for f in concepts/README.md concepts/profile-model/README.md concepts/platform-adaptation/README.md concepts/opportunity-fit/README.md concepts/winning-playbook/README.md; do
+# 8. Concepts: registry + five concept docs
+for f in concepts/README.md concepts/profile-model/README.md concepts/platform-adaptation/README.md concepts/opportunity-fit/README.md concepts/winning-playbook/README.md concepts/opportunity-flow/README.md; do
   if [[ -f "$f" ]]; then ok "$f exists"; else die "missing concept doc: $f"; fi
 done
 

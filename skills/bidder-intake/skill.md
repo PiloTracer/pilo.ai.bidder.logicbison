@@ -26,6 +26,8 @@ Honors the **operator handoff contract** (`skills/SKILL_DEPENDENCIES.md`) and th
 | Image / screenshot | store; extract text from any visible post content |
 | PDF / document | store; extract text |
 | Job-board export (CSV/JSON) | store; treat each row as one opportunity |
+| Several posts in one paste (separated by a line holding only `---`, or clearly separate posts in one screenshot) | split; one brief + one tracker row per post. `@bidder-pipeline triage` ranks them afterwards |
+| Input card (`concepts/opportunity-flow/README.md` §2) — for calls, referrals, DMs without a post | read each line as the field it names; `unknown` stays `unknown` |
 | URL | store the URL + any fetchable text; note if fetch was unavailable |
 
 If the input contains no opportunity (e.g. a resume), stop: report what was received and ask whether it was meant for `@bidder-profile`.
@@ -46,11 +48,13 @@ If the input contains no opportunity (e.g. a resume), stop: report what was rece
    - Platform norms implied: proposal fields, interview stage, connects cost.
    - **Motion and channel** (registry § Sales motions): `bid` (public post), `inbound` (invite, message, Fiverr brief, Malt project request), or `listing` (a buyer wants changes to a published package). Record the channel in the platform's own words (e.g. `invite`, `brief`, `custom-offer request`, `quote request`).
    - Language of the post (critical on Workana and Malt).
+   - **Capture signals** — the platform's capture card (`concepts/opportunity-flow/README.md` §3): proposals/bids count, post age, payment verified, client spend/history, connects or bids required, fee shown, invite vs open post — whatever the payload shows. Write them under `## Capture signals` in brief.md; values not shown are `unknown` (never guessed), values the operator states are marked `operator-reported`.
+   - **Captured:** date and time of ingest, and the post age if shown (speed, playbook T1).
 4. **Write brief.md** per the clarity contract: Status `Draft`, Needs = missing fields the operator should fill (or `none`).
-5. **Tracker:** append row to `opportunities/tracker.md`, stage `captured`.
+5. **Tracker:** append row to `opportunities/tracker.md`, stage `captured`, Notes starting `captured <YYYY-MM-DD>`.
 6. **Gaps:** each missing critical field → one UNKNOWNS.md entry **or** one `**Needs your answer:**` item; never both.
 
-Critical fields (missing one blocks a good match): deliverables, budget signal, timeline, platform, motion.
+Critical fields (missing one blocks a good match): deliverables, budget signal, timeline, platform, motion. Missing capture-card signals are not critical: they cost the fit score partial credit, and `@bidder-pipeline run` asks only for the ones that move the score.
 
 A plain Fiverr gig order or PeoplePerHour Hourlie bought as listed is **not** an opportunity to bid on — the work is already sold. Don't file it; tell the operator to deliver it. File it only when the buyer asks for a change in scope or price.
 

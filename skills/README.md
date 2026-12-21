@@ -13,6 +13,7 @@ Every skill is `skills/<id>/skill.md` with YAML frontmatter. Prefix: `bidder-`.
 | `bidder-match` | score · decide · status | `profiles-ready` (score/decide) |
 | `bidder-offer` | write · review · revise · followup · interview · status | `profiles-ready` + stage ≥ `qualified` (write) |
 | `bidder-review` | weekly · monthly · status | ≥1 tracked row beyond `captured` |
+| `bidder-pipeline` | run · continue · triage · today · sent · status | none of its own — each step runs the invoked skill's I0 (intake ungated; match/offer gated) |
 | `bidder-director` | route (free-form) · list | routes; verifies gates before handing off |
 
 ## Conventions (binding)

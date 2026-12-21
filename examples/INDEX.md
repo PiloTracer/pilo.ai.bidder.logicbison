@@ -18,7 +18,10 @@ Content here is fabricated-but-plausible. **Examples are not memory** — do not
 | `opportunities/opp-EXAMPLE-offer.md` | Full offer package (cover letter, screening, milestones, 3 priced options with net-of-fee floor check, price position, claims map, offer score, tactics) | `@bidder-offer write` |
 | `opportunities/opp-EXAMPLE-inbound.md` | `inbound` motion: Upwork invite reply, Fiverr custom offer, Malt quote (Spanish) — price position and offer score | `@bidder-offer write` |
 | `opportunities/opp-EXAMPLE-listing-change.md` | `listing` motion: buyer asks to change a published package → priced extra | `@bidder-offer write` |
-| `scenarios/README.md` + 7 fixtures | Scenario fixtures: inputs, command, expected properties and must-nots for setup (Upwork personal, Fiverr business, Malt business, guided steps) and offers (bid, inbound below floor, listing change) | run by the operator or a reviewing agent |
+| `opportunities/opp-EXAMPLE-triage.md` | Triage queue for 6 pasted posts: vetoes, quick-screen signals, ranking, one command per row | `@bidder-pipeline triage` |
+| `opportunities/opp-EXAMPLE-today.md` | Today queue: replies → calls → invites → drafts → follow-ups → sourcing, one next step | `@bidder-pipeline today` |
+| `opportunities/opp-EXAMPLE-submit.md` | Submit sheet: pre-submit checks and the offer package in Upwork's field order | `@bidder-pipeline run` (step 8) |
+| `scenarios/README.md` + 10 fixtures | Scenario fixtures: inputs, command, expected properties and must-nots for setup (Upwork personal, Fiverr business, Malt business, guided steps), offers (bid, inbound below floor, listing change) and the guided flow (run, triage, today) | run by the operator or a reviewing agent |
 
 ## Next action
 

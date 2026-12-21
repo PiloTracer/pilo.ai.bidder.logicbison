@@ -6,7 +6,7 @@
 - Format: `{prefix}-{role}` in **kebab-case** (lowercase ASCII, hyphens).
 - Bidder OS prefix: `bidder-` (e.g. `bidder-profile`, `bidder-intake`, `bidder-offer`).
 - Platform profiles: `profiles/platforms/<platform>/<profile-id>/` at the project root (`PLATFORM_PROFILE.md`, `profile-copy.md`, `listings.md`, `setup-checklist.md`, `operating-guide.md`, `claims-map.md`), index `profiles/platforms/README.md`.
-- System skills: `bidder-session`, `bidder-bootstrap`, `bidder-deploy-basic`, `bidder-director` (meta-orchestrator).
+- System skills: `bidder-session`, `bidder-bootstrap`, `bidder-deploy-basic`, `bidder-director` (meta-orchestrator: routes, never does the work), `bidder-pipeline` (flow orchestrator: runs intake → match → offer in order and stops at operator decisions; owns no stage except recording the operator's `submitted`).
 - Every skill lives at `skills/<id>/skill.md` with YAML frontmatter (`name`, `description`).
 
 ### Documents

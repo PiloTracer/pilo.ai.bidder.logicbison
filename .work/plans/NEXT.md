@@ -6,6 +6,7 @@
 
 | Item | Artifact |
 |------|----------|
+| Operator opportunity flow — `bidder-pipeline` + `opportunity-flow` concept (SPEC approve-ready) | 2026-12-20 — `.work/features/operator-opportunity-flow/` |
 | Agent OS thin-client integration | .cursorrules, DOCS_TECH_STACK.md, opencode.json and .work |
 | Local change-safety gate integration | scripts/touch-scope-verify.sh and scripts/blast-radius-check.sh |
 | Integration verification | .work/context/HANDOFF.md and .work/analysis/20261220-mod06-agent-os-integration.md |
@@ -27,6 +28,10 @@
 
 | Priority | Item | Notes |
 |----------|------|-------|
+| 0a | ~~Protected registrations for `bidder-pipeline`~~ — applied 2026-12-20 (owner "approve all"); verify + self-test PASS | SPEC §12 |
+| 0a1 | ~~Refresh the consumer project's managed block~~ — done 2026-12-20: block refreshed (one row added; content outside the markers untouched), skeleton verified | `/mnt/data/pilo.ai.bidder.project/.cursorrules` |
+| 0a2 | ~~Run the 3 pipeline fixtures~~ — done 2026-12-20: round 1 1/3 → fixes F5–F7 → round 2 3/3 PASS + targeted review-fix and `sent` runs; SPEC Approved | `.work/reports/20261220-scenarios-pipeline-claude-code.md` |
+| 0a3 | Pipeline paths not yet measured: `run` without `profiles-ready` (R4), `--follow`, `continue` after `pass`; other clients (M4-T3) | `examples/scenarios/pipeline-run-upwork.md` § Must not |
 | 0 | ~~Rerun the 4 failed M4-T4 fixtures~~ — done 2026-12-20: 4/4 PASS, 7 of 7 overall. F4 tightened in the skills | `.work/reports/20261220-scenarios-claude-code.md` § Round 2 |
 | 0b | Fix the `bidder-session` "session-control" alias collision; consider a verifier check that every registry platform has an example | `skills/bidder-session/skill.md`, `scripts/framework-verify.sh` (protected) |
 | 0c | Give thin-client consumers Claude Code native skill loading (`.claude/skills`) via `@bidder-deploy-basic` | Consumer checked 2026-12-20: block identical to template, otherwise up to date |

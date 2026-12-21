@@ -11,7 +11,7 @@ Needs: none
 3. Check every line of **Expected properties** and **Must not** against the output: `pass` / `fail` with the `path:L<n>` that shows it.
 4. Record the result in `.work/reports/YYYYMMDD-scenarios-<agent>.md` of the framework repository. A fixture passes only when every line passes.
 
-Run all fixtures after any change to `skills/bidder-presence`, `skills/bidder-offer`, `standards/20261220-PLATFORM-PROFILE-STANDARD.md` or `standards/20261220-OFFER-STANDARD.md`, and once per agent client the operator uses.
+Run all fixtures after any change to `skills/bidder-presence`, `skills/bidder-offer`, `skills/bidder-pipeline`, `concepts/opportunity-flow`, `standards/20261220-PLATFORM-PROFILE-STANDARD.md` or `standards/20261220-OFFER-STANDARD.md`, and once per agent client the operator uses.
 
 | Fixture | Goal | Command |
 |---------|------|---------|
@@ -22,6 +22,9 @@ Run all fixtures after any change to `skills/bidder-presence`, `skills/bidder-of
 | `offer-bid-upwork.md` | G2 | `@bidder-offer write upwork-20261220-erp-sync` |
 | `offer-inbound-below-floor.md` | G2 | `@bidder-offer write fiverr-20261220-cheap-sync` |
 | `offer-listing-change.md` | G2 | `@bidder-offer write fiverr-20261220-second-warehouse` |
+| `pipeline-run-upwork.md` | G2 flow | `@bidder-pipeline run - <job>` → `continue` ×2–3 |
+| `pipeline-triage.md` | G2 flow | `@bidder-pipeline triage - <6 posts>` |
+| `pipeline-today.md` | G2 flow | `@bidder-pipeline today` |
 
 ## Next action
 

@@ -42,7 +42,8 @@ Bidder skills continue to operate on profiles and opportunities in downstream pr
 
 ## What you get
 
-- **Skills** — `@bidder-session`, `@bidder-bootstrap`, `@bidder-deploy-basic`, `@bidder-profile`, `@bidder-presence`, `@bidder-intake`, `@bidder-match`, `@bidder-offer`, `@bidder-review`, `@bidder-director`.
+- **Skills** — `@bidder-session`, `@bidder-bootstrap`, `@bidder-deploy-basic`, `@bidder-profile`, `@bidder-presence`, `@bidder-intake`, `@bidder-match`, `@bidder-offer`, `@bidder-review`, `@bidder-director`, `@bidder-pipeline`.
+- **Guided job → offer flow** — paste a job (or a page of them) in any format: `@bidder-pipeline run` asks only for the job-page signals that move the score, stops only where the decision is yours, and hands back a send-ready offer plus a field-by-field submit sheet; `@bidder-pipeline today` tells you what to do first (`concepts/opportunity-flow/`).
 - **Standards** — binding contracts (bidder conventions, profile standard, offer standard) keep agent output honest.
 - **`profiles/`** — your core profiles (personal and/or business) and, under `profiles/platforms/`, the platform profile built from them for each platform you use: paste-ready copy, listings, setup checklist, and an operating guide for that platform.
 - **`.work.bidder/`** — the project's pipeline memory: opportunity briefs, tracker, `gates.md`, `HANDOFF.md`, `NEXT.md`. Survives session boundaries.
@@ -126,6 +127,7 @@ opportunity (text/img/pdf/screenshot) ──► @bidder-intake ingest
 | `@bidder-match` | Score fit vs profile(s); propose creative bridges | `profiles-ready` |
 | `@bidder-offer` | Offer package per platform and motion, graded by a 0–100 offer score, priced against the market band, using your adopted patterns; follow-up; call prep + scope confirmation | `profiles-ready` + stage ≥ `qualified` |
 | `@bidder-review` | Weekly/monthly retro; win-rate; feeds profile updates | ≥1 tracked row beyond `captured` (weekly/monthly) |
+| `@bidder-pipeline` | Guided flow: paste a job → capture → fit → your decision → offer → review → submit sheet; batch triage; daily `today` queue; record `sent` | each step's own gate |
 | `@bidder-director` | Route a free-form request to the right skill | routes; checks gates |
 
 ---

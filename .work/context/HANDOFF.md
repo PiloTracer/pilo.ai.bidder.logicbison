@@ -2,7 +2,9 @@
 
 ## Session status
 
-**Closed:** 2026-12-20 (third close) - goal: rerun the 4 failed M4-T4 fixtures. Outcome: 4/4 PASS after F1–F3, so 7 of 7 scenario fixtures pass in Claude Code; F4 tightened in `bidder-presence` (strongest proof = best niche match) and `bidder-offer` (`listing` motion asks exactly one question). Earlier this day: all-platform examples, dossier official resources, F1–F3 (af01882).
+**Closed:** 2026-12-20 (fourth close) - goal: guide the operator from possible jobs to the best offers. Outcome: `bidder-pipeline` (run/continue/triage/today/sent/status) + `concepts/opportunity-flow/` shipped; protected registrations applied (owner "approve all"); fixtures 3/3 PASS after F5–F7; SPEC Approved; consumer block refreshed. Committed whole tree on "close commit full".
+
+**Earlier — Closed:** 2026-12-20 (third close) - goal: rerun the 4 failed M4-T4 fixtures. Outcome: 4/4 PASS after F1–F3, so 7 of 7 scenario fixtures pass in Claude Code; F4 tightened in `bidder-presence` (strongest proof = best niche match) and `bidder-offer` (`listing` motion asks exactly one question). Earlier this day: all-platform examples, dossier official resources, F1–F3 (af01882).
 
 **Updated:** 2026-12-20
 
@@ -46,6 +48,7 @@ Formal gaps remaining: `@plan-foundation certify plan-master-ready`. Done 2026-1
 | 2026-12-20 | M4-T4 round 2 | 4 failed fixtures rerun: 4/4 PASS (7 of 7 overall), report § Round 2; F4 skill tightening. Gates: verify + self-test PASS; framework untouched by the runs |
 | 2026-12-20 | M4-T4 grading + all-platform guidance | Report graded 3 PASS · 4 FAIL (F1–F4); `examples/platforms/kit-EXAMPLE-{freelancer,peopleperhour,malt,workana,guru,contra,truelancer,twine}.md`; `## Official resources` in all 10 dossiers (Malt description minimum corrected to 200 characters); F1 `skills/bidder-presence/skill.md`, F2 `standards/20261220-OFFER-STANDARD.md` (owner-approved), F3 `examples/scenarios/offer-bid-upwork.md`; CHANGELOG Unreleased. Gates: syntax, verify, self-test PASS; touch-scope pass; blast radius high (in scope). Consumer: no update needed |
 | 2026-12-20 | Verify + improvement review | Gates PASS; consumer managed block refreshed + OFFER_PATTERNS.md; `.work/analysis/20261220-improvement-review.md` (R1–R10, web sources); a1: CLAUDE.md + `.claude/skills/*/SKILL.md` links (native loading confirmed in Claude Code); a2: `.cursorrules` change-safety/layout/verification line, verifier check 10 covers all scripts; M4-T4 partial: `.work/reports/20261220-scenarios-claude-code.md` (guided-steps FAIL: S2 not ticked though reported done) |
+| 2026-12-20 | Operator opportunity flow (session 4, open) | SPEC `.work/features/operator-opportunity-flow/20261220-SPEC.md`; new skill `bidder-pipeline` (run/continue/triage/today/sent/status); concept `opportunity-flow/` with capture cards for all 10 platforms; intake/director/review/START_HERE wiring; 3 examples; 3 fixtures. Protected registrations applied (owner "approve all"). Fixtures: round 1 1/3 → F5–F7 → round 2 3/3 PASS + targeted review-fix and `sent` runs; SPEC Approved; consumer managed block refreshed. Gates: syntax, verify, self-test, touch-scope PASS; blast radius high (in scope) |
 | 2026-12-20 | Interrupted-session recovery | Propagated owner "approve all" to NEXT, plan v1.2, HANDOFF, DOCS_TECH_STACK §4, CHANGELOG (CI bullet). Gates re-run: syntax, verify, self-test, CI bootstrap smoke, touch-scope PASS; blast radius high (in scope) |
 
 ## Explicit unknowns
@@ -58,7 +61,7 @@ Triggered: no. Claude Code: skills load natively via `.claude/skills` (framework
 
 ## Findings to act on
 
-- `skills/bidder-session/skill.md` description says "Aliased as session-control", which collides with Agent OS `@session-control` now that skills load natively.
+- `skills/bidder-session/skill.md` description says "Aliased as session-control", which collides with Agent OS `@session-control` now that skills load natively. **Reproduced 2026-12-20:** `@session-control start` loaded `bidder-session` first (read-only, nothing written).
 - M4-T4 complete in Claude Code (7/7 after F1–F4). F4's tightening is not yet re-measured; M4-T3 (other clients) open.
 - The scenario setup script (session scratchpad) gives the Fiverr gig FAQ an unsupported Business Central claim and leaves the core profile index row empty; fix it before the next fixture run.
 - No verifier check that every registry platform has an example (needs a protected-file edit to `scripts/framework-verify.sh`).
@@ -67,11 +70,14 @@ Triggered: no. Claude Code: skills load natively via `.claude/skills` (framework
 
 ## Latest action (@ai-director)
 **Date:** 2026-12-20
-**Request:** "recommend critical improvements to this Agent OS Frameworks, are there any resources on the web that we can grab to improve this system, and make it more professional with better results, proceed."
-**Classified bucket:** plan-verify (brownfield improvement review + web research)
+**Request:** "design the operator flow for capturing jobs and producing offers (intake → match → offer)" — then, after the plan was approved: "all approved. proceed unattended and autonomous and implement the whole plan, so that this Agent OS Framework is able to guide the operator to improve the quality of the offers and the chances to get awarded projects and opportunities faster on any freelance website…"
+**Classified bucket:** feature-spec (brownfield feature on existing skills)
 **Routing confidence:** med
 **Executed:**
-1. Framework gates re-read from session start (all PASS) + web research (Agent Skills, AGENTS.md, promptfoo, Upwork/Fiverr help centre) → `.work/analysis/20261220-improvement-review.md` (R1–R10, proposal only)
-**User correction:** none
-**Blockers:** R3/R5/R8 touch protected or Agent OS source files — owner approval; GitHub CI status unknown (`gh` unauthenticated)
-**Next recommended:** run M4-T4 scenario fixtures (R1 step 1)
+1. @feature-spec create - operator-opportunity-flow → `.work/features/operator-opportunity-flow/20261220-SPEC.md` (R1–R10, I1–I4, §15 MOD-01/06/07 yes). CR0.2 readiness warning waived by the owner ("all approved")
+2. Implementation (owner: "implement the whole plan") → new skill `skills/bidder-pipeline/skill.md` (run · continue · triage · today · sent · status) + `.claude/skills` link (native loading confirmed); concept `concepts/opportunity-flow/README.md` (stop points, input card, 10 capture cards, quick screen, queue order, speed targets); edits to intake, director, review weekly, START_HERE §1/§1b/§1c/§4/§6, README, CONVENTIONS, skills/concepts READMEs; 3 examples; 3 fixtures; CHANGELOG
+3. @feature-spec review → approve-ready (5/5: H2s, §15, ADR 001–003 aligned, test plan, out of scope)
+4. Gates: shell syntax PASS; framework-verify PASS; --self-test PASS; touch-scope pass; blast radius high (all in scope)
+**User correction:** step 1 of the first plan (a free-standing analysis file) was not a registered skill — dropped at the operator's question "is this plan based on skills?"; folded into the SPEC §14 implementation map
+**Blockers:** none. Protected registrations (SPEC §12 items 1–4) applied on the owner's "approve all". Then, on "continue and complete everything": the 3 pipeline fixtures ran blind in Claude Code. Round 1 1/3 → fixes F5 (review fixes saved to disk), F6 (follow-ups from the dossier or T13), F7 (`skip — <veto>`) → round 2 3/3 PASS, plus targeted review-fix and `sent` runs ($10.43, `.work/reports/20261220-scenarios-pipeline-claude-code.md`). SPEC Approved. Consumer managed block refreshed via the `@bidder-deploy-basic update` protocol (one row; outside the markers untouched)
+**Next recommended:** `@session-control close commit` (owner's call); later, measure the R4 / `--follow` / `pass` paths and other clients (NEXT 0a3)

@@ -21,7 +21,8 @@ Honors the **operator handoff contract** (`skills/SKILL_DEPENDENCIES.md`).
 
 | Intent signal | Route to |
 |---------------|----------|
-| "start the day" / "what's next" / "where were we" | `@bidder-session start` / `status` |
+| "where were we" / "load context" | `@bidder-session start` / `status` |
+| "start the day" / "what should I do now / today" / "what's next" / "my queue" | `@bidder-pipeline today` (read-only ranked queue; run `@bidder-session start` first if the session is not open) |
 | "I'm done for today" | `@bidder-session close` |
 | "scaffold / set up / initialize" | `@bidder-bootstrap init` |
 | "install into project X" | `@bidder-deploy-basic - X` |
@@ -39,9 +40,14 @@ Honors the **operator handoff contract** (`skills/SKILL_DEPENDENCIES.md`).
 | "guide me through setting up <platform>" / "what do I do next on <platform>" / "I did step S3" | `@bidder-presence setup <platform> [<profile-id>] [- done S<n>]` |
 | "what ranks on <platform>" / "look at these competitors / gigs / search results" (+ pasted data) | `@bidder-presence research <platform> [<profile-id>] - <pasted data>` |
 | "I published my <platform> profile" | `@bidder-presence live <platform> - <url>` |
-| "I got an invite / a brief / a message / a quote request" | `@bidder-intake ingest` (motion `inbound`) |
+| "here's a job — help me bid" / "make me an offer for this" / any job payload with a request for an offer | `@bidder-pipeline run - <payload>` (guided: capture → fit → your decision → offer → review → submit sheet) |
+| "I found several jobs" / a saved-search page / several posts or an export | `@bidder-pipeline triage - <payload>` |
+| "continue" / an answer to a pipeline question (`bid`, `pass`, capture values, `approve`) for an opp-id | `@bidder-pipeline continue <opp-id> - <answer>` |
+| "I sent it" / "I submitted the proposal" | `@bidder-pipeline sent <opp-id>` |
+| "what should I copy from the job page" / "what info do you need" | reference read — `concepts/opportunity-flow/README.md` §2–§3 (input card, the platform's capture card) |
+| "I got an invite / a brief / a message / a quote request" | `@bidder-pipeline run - <payload>` (motion `inbound`); capture only: `@bidder-intake ingest` |
 | "guide me from zero" / "how do I start" | `START_HERE.md` § First-run journey — route to its first unmet step |
-| "I saw a job" + any payload (text/image/pdf/URL) | `@bidder-intake ingest` |
+| "I saw a job" + any payload, "just save it" | `@bidder-intake ingest` (capture only; to go further: `@bidder-pipeline continue <opp-id>`) |
 | "should I bid" / "is this a good fit" | `@bidder-match score` |
 | "I'll bid" / "skip this one" | `@bidder-match decide` |
 | "write the proposal" / "draft the offer" | `@bidder-offer write` |
@@ -58,7 +64,7 @@ Honors the **operator handoff contract** (`skills/SKILL_DEPENDENCIES.md`).
 
 ## Gate check before handoff
 
-For gated routes (`presence plan/write/research/sync/review`, `match`, `offer write`, `review weekly/monthly`):
+For gated routes (`presence plan/write/research/sync/review`, `match`, `offer write`, `review weekly/monthly`, and `pipeline run/continue` past capture):
 
 1. Read `.work.bidder/gates.md` and `opportunities/tracker.md`.
 2. If the gate/stage won't hold, don't hand off into a BLOCKED report — say so up front and give the unblocking command:
@@ -69,6 +75,8 @@ Unblock first: <command>.
 ```
 
 3. If it will hold, state the exact command: `@bidder-match score upwork-20261220-erp-sync`.
+
+**Pipeline default:** a job payload with a request for help, an offer, or a decision goes to `@bidder-pipeline run`. A payload with no request ("save this") goes to `@bidder-intake ingest`. If `profiles-ready` is not PASS, `run` still captures the job safely and then stops with the unblocking command, so route there anyway and say so up front.
 
 ## Ambiguity rule
 

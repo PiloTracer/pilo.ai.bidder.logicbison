@@ -1,29 +1,29 @@
 {
   "ref": "",
   "updated": "2026-12-20",
-  "goal": "Owner-approved 2026-12-20: a1 CLAUDE.md + .claude/skills; a2 .cursorrules drift + verifier check 10; M4-T4 scenario run",
+  "goal": "Owner-approved 2026-12-20: operator-opportunity-flow \u2014 guided job-to-offer flow (@bidder-pipeline run/triage/today), capture cards, director/intake/START_HERE wiring, examples, fixtures. Protected files untouched (proposed as follow-ups). Owner 'approve all' 2026-12-20: SPEC \u00a712 protected registrations applied.",
   "allowed_paths": [
-    ".cursorrules",
-    "DOCS_TECH_STACK.md",
-    "opencode.json",
     "README.md",
     "START_HERE.md",
-    "scripts/touch-scope-verify.sh",
-    "scripts/blast-radius-check.sh",
     "CHANGELOG.md",
     "CONVENTIONS.md",
-    "CLAUDE.md"
+    "templates/README.md",
+    ".cursorrules",
+    "skills/SKILL_DEPENDENCIES.md",
+    "templates/cursorrules.bidder.template",
+    "scripts/framework-verify.sh",
+    "standards/20261220-PLATFORM-PROFILE-STANDARD.md"
   ],
   "allowed_patterns": [
     ".work/**",
-    ".opencode/mcp/project-mcp/mcp_server.py",
-    "skills/**",
-    "standards/**",
-    "concepts/**",
+    "skills/bidder-pipeline/**",
+    "skills/bidder-intake/**",
+    "skills/bidder-director/**",
+    "skills/README.md",
+    "concepts/README.md",
+    "concepts/opportunity-flow/**",
     "examples/**",
-    "templates/**",
-    "scripts/framework-verify.sh",
-    ".github/workflows/verify.yml",
-    ".claude/skills/**"
+    ".claude/skills/**",
+    "skills/bidder-review/**"
   ]
 }
