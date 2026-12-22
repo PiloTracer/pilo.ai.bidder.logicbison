@@ -1,7 +1,8 @@
 ---
 name: bidder-intake
 description: >-
-  Capture a potential opportunity in any format — pasted text, images,
+  Capture a potential opportunity in any format — pasted or organized
+  (labelled) text, text files, images,
   screenshots, PDFs, job-board exports, URLs — into a structured
   opportunity brief. Modes: ingest (capture + extract + file), list
   (tracker summary), status (read-only). Ungated: capture must never be
@@ -25,9 +26,9 @@ Honors the **operator handoff contract** (`skills/SKILL_DEPENDENCIES.md`) and th
 | Pasted text (job post, DM, email) | store verbatim in `source/` |
 | Image / screenshot | store; extract text from any visible post content |
 | PDF / document | store; extract text |
-| Job-board export (CSV/JSON) | store; treat each row as one opportunity |
-| Several posts in one paste (separated by a line holding only `---`, or clearly separate posts in one screenshot) | split; one brief + one tracker row per post. `@bidder-pipeline triage` ranks them afterwards |
-| Input card (`concepts/opportunity-flow/README.md` §2) — for calls, referrals, DMs without a post | read each line as the field it names; `unknown` stays `unknown` |
+| Organized text: labelled lines, headings or a table — pasted, or a `.txt`/`.md` file path (`concepts/opportunity-flow/README.md` §2, the input card) — also for calls, referrals, DMs without a post | store verbatim (a file: copy it, leave the original alone); map each label to its field by the §2 reading rules; `unknown` stays `unknown` |
+| Job-board export (text or CSV) | store; treat each row as one opportunity |
+| Several posts in one paste or file (separated by a line holding only `---`, each opened by an `Opportunity:` line, or clearly separate posts in one screenshot) | split; one brief + one tracker row per post; each `source/` holds only its own post. `@bidder-pipeline triage` ranks them afterwards |
 | URL | store the URL + any fetchable text; note if fetch was unavailable |
 
 If the input contains no opportunity (e.g. a resume), stop: report what was received and ask whether it was meant for `@bidder-profile`.
@@ -39,6 +40,7 @@ If the input contains no opportunity (e.g. a resume), stop: report what was rece
 1. **Assign id:** `<platform>-<YYYYMMDD>-<slug>` (e.g. `upwork-20261220-erp-sync`). Platform guessed from content, normalized to a canonical slug (`upwork | freelancer | fiverr | malt | peopleperhour | workana | guru | contra | truelancer | twine | generic` — registry: `concepts/platform-adaptation/README.md`); `generic` when unknown. Collision → suffix `-2`, `-3`.
 2. **File it:** `opportunities/<opp-id>/source/` (raw material) + `brief.md`.
 3. **Extract** (leave `unknown` rather than guess):
+   - Title or operator reference, and link, if given.
    - Client: name/handle, country, spend, rating, hire history (if shown).
    - Problem **in the client's words** (quote, don't paraphrase away nuance).
    - Deliverables / scope signals.
@@ -49,6 +51,7 @@ If the input contains no opportunity (e.g. a resume), stop: report what was rece
    - **Motion and channel** (registry § Sales motions): `bid` (public post), `inbound` (invite, message, Fiverr brief, Malt project request), or `listing` (a buyer wants changes to a published package). Record the channel in the platform's own words (e.g. `invite`, `brief`, `custom-offer request`, `quote request`).
    - Language of the post (critical on Workana and Malt).
    - **Capture signals** — the platform's capture card (`concepts/opportunity-flow/README.md` §3): proposals/bids count, post age, payment verified, client spend/history, connects or bids required, fee shown, invite vs open post — whatever the payload shows. Write them under `## Capture signals` in brief.md; values not shown are `unknown` (never guessed), values the operator states are marked `operator-reported`.
+   - **Other details:** labelled values that fit no field above, under `## Other details`; scores, fit opinions or suggested prices in the source are marked `source note` and never used as ours.
    - **Captured:** date and time of ingest, and the post age if shown (speed, playbook T1).
 4. **Write brief.md** per the clarity contract: Status `Draft`, Needs = missing fields the operator should fill (or `none`).
 5. **Tracker:** append row to `opportunities/tracker.md`, stage `captured`, Notes starting `captured <YYYY-MM-DD>`.
@@ -80,5 +83,6 @@ Read-only counts per stage: captured / qualified / drafted / submitted / won / l
 
 - Summarizing away the client's exact words (quote the problem).
 - Filling budget/timeline with guesses.
+- Dropping a labelled value because no field matches it (it goes under `## Other details`).
 - Dropping screenshots without storing them in `source/`.
 - Creating briefs without a tracker row (the opportunity becomes invisible).

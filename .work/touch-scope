@@ -1,29 +1,23 @@
 {
   "ref": "",
-  "updated": "2026-12-20",
-  "goal": "Owner-approved 2026-12-20: operator-opportunity-flow \u2014 guided job-to-offer flow (@bidder-pipeline run/triage/today), capture cards, director/intake/START_HERE wiring, examples, fixtures. Protected files untouched (proposed as follow-ups). Owner 'approve all' 2026-12-20: SPEC \u00a712 protected registrations applied.",
+  "updated": "2026-12-21",
+  "goal": "Operator-requested platform expertise refresh: verify the six existing marketplace integrations, their Costa Rican payout routes, reliability and work demand; correct guidance and improve platform selection/setup. Fix the session skill alias collision. Added 2026-12-21: opportunity skills read organized (labelled) text input.",
   "allowed_paths": [
-    "README.md",
-    "START_HERE.md",
     "CHANGELOG.md",
-    "CONVENTIONS.md",
-    "templates/README.md",
-    ".cursorrules",
-    "skills/SKILL_DEPENDENCIES.md",
-    "templates/cursorrules.bidder.template",
-    "scripts/framework-verify.sh",
-    "standards/20261220-PLATFORM-PROFILE-STANDARD.md"
+    "concepts/platform-adaptation/README.md",
+    "skills/bidder-presence/skill.md",
+    "skills/bidder-session/skill.md",
+    "concepts/opportunity-flow/README.md",
+    "examples/scenarios/setup-malt-business.md",
+    "skills/bidder-intake/skill.md",
+    "skills/bidder-pipeline/skill.md",
+    "skills/bidder-director/skill.md",
+    "examples/INDEX.md",
+    "examples/opportunities/opp-EXAMPLE-organized-text.md"
   ],
   "allowed_patterns": [
     ".work/**",
-    "skills/bidder-pipeline/**",
-    "skills/bidder-intake/**",
-    "skills/bidder-director/**",
-    "skills/README.md",
-    "concepts/README.md",
-    "concepts/opportunity-flow/**",
-    "examples/**",
-    ".claude/skills/**",
-    "skills/bidder-review/**"
+    "concepts/platform-adaptation/platforms/**",
+    "examples/platforms/**"
   ]
 }

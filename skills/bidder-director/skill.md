@@ -41,7 +41,7 @@ Honors the **operator handoff contract** (`skills/SKILL_DEPENDENCIES.md`).
 | "what ranks on <platform>" / "look at these competitors / gigs / search results" (+ pasted data) | `@bidder-presence research <platform> [<profile-id>] - <pasted data>` |
 | "I published my <platform> profile" | `@bidder-presence live <platform> - <url>` |
 | "here's a job — help me bid" / "make me an offer for this" / any job payload with a request for an offer | `@bidder-pipeline run - <payload>` (guided: capture → fit → your decision → offer → review → submit sheet) |
-| "I found several jobs" / a saved-search page / several posts or an export | `@bidder-pipeline triage - <payload>` |
+| "I found several jobs" / a saved-search page / several posts, a text file listing opportunities, or an export | `@bidder-pipeline triage - <payload>` |
 | "continue" / an answer to a pipeline question (`bid`, `pass`, capture values, `approve`) for an opp-id | `@bidder-pipeline continue <opp-id> - <answer>` |
 | "I sent it" / "I submitted the proposal" | `@bidder-pipeline sent <opp-id>` |
 | "what should I copy from the job page" / "what info do you need" | reference read — `concepts/opportunity-flow/README.md` §2–§3 (input card, the platform's capture card) |

@@ -1,14 +1,22 @@
 # Platform dossier — Contra (`contra`)
 
-**Last verified:** 2026-12-20 — re-check every dated fact when this is more than 90 days old (`scripts/framework-verify.sh` warns).
+**Last verified:** 2026-12-21 — re-check every dated fact when this is more than 90 days old (`scripts/framework-verify.sh` warns).
 
 > **Knowledge base as of 2026-12-20.** Fees `checked 2026-12-20` by web search (sources noted inline); the rest not live-verified against platform documentation. Volatile facts — the commission model, opportunity flow, API availability — carry `estimated` tags: verify at https://help.contra.com/ before relying on them. Dated entries in a consumer project's `reference/PLATFORM_NOTES.md` override this dossier. Registry: `concepts/platform-adaptation/README.md`.
+
+> **2026-12-21 refresh:** the eligibility, payout, protection, work-source evidence and explicitly dated corrections below were checked against the cited documents. Other baseline facts retain their original dates or estimates.
 
 ## Model & mechanics
 
 Motions: **inbound (primary) · bid (apply to opportunities) · listing (services)** (see registry § Sales motions).
 
-**Commission-free (0% fee)** stated model (`estimated` — verify). **No auction**: there is no connects currency and no public bid list. Freelancers may apply to posted opportunities with a short message, but clients mostly **shortlist** freelancers and **converse**; the relationship is the funnel, not a bid round.
+**Commission-free freelancer earnings** (`checked 2026-12-21`); payment processor, FX and payout-speed fees still affect net proceeds. **No auction**: there is no connects currency and no public bid list. Freelancers may apply to posted opportunities with a short message, but clients mostly **shortlist** freelancers and **converse**; the relationship is the funnel, not a bid round.
+
+## Eligibility, payments & work quality
+
+- **Costa Rica — wallet routes documented, country-specific availability pending** (`checked 2026-12-21`). Contra documents PayPal, Payoneer, bank transfers and other payout methods; its wallet options depend on the country of the operator's ID. Verified Costa Rican profiles and Costa Rican profiles displaying earned amounts and hires are visible, but the linked country-by-method table could not be opened and Costa Rica is absent from the published local-bank fee table. Confirm at Wallet → Add an account with the actual ID country before recommending paid access. Standard payouts add four days of clearance; bank settlement may add time. [Wallet setup](https://help.contra.com/en/articles/9322950-your-contra-wallet) · [Payouts](https://help.contra.com/en/articles/10008642-payouts) · [Country overview](https://client-help.contra.com/en/articles/9708244-payout-options-for-contractors) · [Costa Rican freelancer directory](https://contra.com/discover?locations=Alajuela+Province%EF%BC%8C+Costa+Rica+%28ChIJl8JNYBlRoI8ReYlMoVfuaa8%29&view=people).
+- **Reliability:** the company has documented venture backing ([Series A investor](https://www.unusual.vc/contra-powering-the-future-of-independent-work/)). Choose a funded escrow project (fixed, hourly or milestones) for a new client. Contra assists with agreement and disputes but cannot itself decide a contested resolution; invoice/payment-link transactions lack the same project dispute process. [Paid projects](https://help.contra.com/en/articles/9322763-paid-projects) · [Payment and dispute rules](https://contra.com/blog/payments).
+- **Work potential:** public featured programming jobs include one-time and ongoing contracts, with sample full-stack projects in the $8k–$15k range (`measured` advertised ranges, 2026-12-21, not awards). A useful portfolio-led and selective application channel. Confirm the feed's availability, job recency and actual eligibility; a featured page does not establish win rate. [Programming opportunities](https://contra.com/featured-jobs/freelance-programming-jobs) · [Application flow](https://help.contra.com/en/articles/9322973-applying-to-jobs-on-contra).
 
 ## Platform profile & listings
 
@@ -30,7 +38,7 @@ What must be live before the first offer (`@bidder-presence write contra` drafts
 ## Bidding & proposal grammar
 
 - 80–200 words, conversational — this is a message, not a formal proposal.
-- The "offer" is a short intro + a genuine question. Follow-up messages are normal here, not spam.
+- The "offer" is a short intro + a genuine question. Follow up once in an existing conversation where the platform permits it.
 - Portfolio travels with the profile; lead with the strongest relevant sample.
 
 ## Pricing presentation
@@ -44,7 +52,7 @@ Whether the company behind the opportunity is identified · how specific the bri
 
 ## Costs & fees (volatile — `estimated`)
 
-- **No commission on freelancer earnings** (`checked 2026-12-20` — https://contra.com/commission-free). On the free plan the client pays a per-payment fee (~$15–$29 reported) and faster payouts cost extra; **Contra Pro** (reported $29/month or $199/year) waives those and opens all job posts (`estimated` — verify).
+- Contra advertises no freelancer commission; free-plan client payment fees and faster payout fees differ by plan. Pro ($29/month or $199/year when checked 2026-12-21) lifts job-access limits and affects visibility and fees; verify current checkout. Processor fees are separate: PayPal 2%; Payoneer fee descriptions conflict (client help says capped at $3; freelancer fees page says $3 + 1–2% or location-specific flat fees). Use the quoted wallet fee; never assume zero cost. [Plans](https://contra.com/features/payments) · [Fees overview](https://help.contra.com/en/articles/9322934-fees-overview).
 - No connects-style bid currency.
 
 ## API
@@ -58,8 +66,8 @@ No public opportunity API documented (`estimated`). v0.1 discovery is operator-d
 
 ## Bidder OS adaptation rules
 
-- **Match:** competition intensity (15%) is near-zero **by construction** — read client shortlist behavior instead, and raise effective scores for good fits.
-- **Offer:** generate a conversational intro (not a formal cover letter) + `questions.md` as the follow-up list. The package still carries `claims-map.md` and the scope shield internally, even though the client-facing text is short.
+- **Match:** read competition from applicant count, shortlist size, opportunity freshness and client engagement when shown. Without these signals use the rubric's unknown/partial-credit treatment; absence of a public bid list establishes no competitive advantage.
+- **Offer:** generate a conversational application or inbound reply + `questions.md` as the follow-up list. When preparing an agreement include project type, funded milestones or hours, acceptance and payout costs. The package still carries `claims-map.md` and the scope shield internally, even though the client-facing text is short.
 
 ## Official resources
 

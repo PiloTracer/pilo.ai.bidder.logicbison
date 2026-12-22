@@ -1,8 +1,10 @@
 # Platform dossier — Fiverr (`fiverr`)
 
-**Last verified:** 2026-12-20 — re-check every dated fact when this is more than 90 days old (`scripts/framework-verify.sh` warns).
+**Last verified:** 2026-12-21 — re-check every dated fact when this is more than 90 days old (`scripts/framework-verify.sh` warns).
 
 > **Knowledge base as of 2026-12-20.** Briefs mechanics `checked 2026-12-20` against https://help.fiverr.com/hc/en-us/articles/4415608857745 (the official page is thin; seller-side matching details partly rest on community sources). Everything else not live-verified: fees, levels, and gig limits carry `estimated` tags — verify at https://help.fiverr.com/ before relying on them. Dated entries in a consumer project's `reference/PLATFORM_NOTES.md` override this dossier. Registry: `concepts/platform-adaptation/README.md`.
+
+> **2026-12-21 refresh:** the eligibility, payout, protection, work-source evidence and explicitly dated corrections below were checked against the cited documents. Other baseline facts retain their original dates or estimates.
 
 ## Model & mechanics
 
@@ -13,6 +15,12 @@ Motions: **listing** (primary) · **inbound**. Fiverr is a **gig marketplace**: 
 3. **Briefs** — a buyer posts a project brief; Fiverr matches it to sellers whose gigs fit, and invited sellers may send a tailored offer (a buyer receives up to ~5 offers). Sellers cannot browse and pick briefs freely; invitations depend on gig relevance and seller standing (`checked 2026-12-20`; matching rules `estimated`).
 
 So on Fiverr **the listing is the offer**. Without good gigs, nothing reaches the pipeline.
+
+## Eligibility, payments & work quality
+
+- **Costa Rica — supported via documented wallet routes, subject to account verification** (`checked 2026-12-21`). Fiverr supports PayPal where accounts can receive payments, and Payoneer balance or bank transfer through Payoneer. Check the Costa Rican account's provider eligibility and ID/phone verification in My Business → Earnings → Manage payout methods. First PayPal setup and withdrawal require desktop. The published withdrawal minimum/fee pairs (USD) are PayPal $1/$0, Payoneer account $10/$3, bank via Payoneer $20/$1; provider and FX costs may apply. [Payout rules](https://help.fiverr.com/hc/en-us/articles/360010530058-Withdrawing-your-earnings-managing-payout-methods) · [PayPal setup](https://help.fiverr.com/hc/en-us/articles/360011149477-Setting-up-PayPal-as-a-payout-method).
+- **Reliability:** Fiverr is a public company with an annual report filed with the SEC ([2025 filing](https://www.sec.gov/Archives/edgar/data/1762301/000117891326000858/zk2634486.htm)). Orders, recorded requirements and the Resolution Center give a documented delivery/payment process. Start after the order is active, submit through the order page, and keep all scope changes there. Funds ordinarily clear 14 days after completion; eligible programs can shorten clearance. [Freelancer workflow](https://help.fiverr.com/hc/en-us/articles/34069565843985-How-Fiverr-works-for-freelancers).
+- **Work potential:** the software development category includes automation, integrations, CRM/ERP and maintenance, with 78,000+ service results in the public snapshot (`measured` page count, 2026-12-21). Results show supply and reviewed services, not available jobs or a conversion forecast. Strong candidate for evidenced, bounded technical packages; measure impressions → clicks → orders before buying promotion. [Category](https://www.fiverr.com/categories/programming-tech/software-development).
 
 ## Platform profile & listings
 
@@ -38,6 +46,7 @@ No job search for sellers. Discovery means: buyers find the gig through Fiverr s
 
 - **Custom offer / brief offer:** short — 60–150 words of description plus the structured fields (price, delivery days, revisions, what's included). Mirror the buyer's words, restate the deliverable, name what's not included.
 - **First reply to a message:** fast and specific; ask the 1–2 questions that change price or scope.
+- Eligible Level 1+ sellers can send hourly custom offers with a minimum estimated 8 hours, an hourly rate and optional weekly limit; log work with supporting evidence by Sunday 23:59 UTC. Use these fields in the inbound offer when available; fixed-price gigs remain the starting route for new sellers (`checked 2026-12-21`, [Hourly work](https://help.fiverr.com/hc/en-us/articles/27516246556945-Hourly-work-for-freelancers)).
 - No cover-letter culture; long proposals read as off-platform style.
 
 ## Pricing presentation
@@ -52,9 +61,9 @@ Buyer's order history and reviews given (visible in some flows) · whether requi
 
 ## Costs & fees (volatile — `estimated`)
 
-- Seller fee: ~20% of each order, including tips (`estimated` — verify at https://help.fiverr.com/).
+- Seller earnings are 80% of the purchase amount, including extras and tips (`checked 2026-12-21`, [Earnings](https://help.fiverr.com/hc/en-us/articles/9234443621137-Your-earnings-page)).
 - Buyer service fee is charged on top to the buyer (`estimated`).
-- Revenue clearance delay before withdrawal (`estimated` ~7–14 days by level).
+- Earnings normally clear in 14 days; eligible programs may have shorter clearance (`checked 2026-12-21`, [Freelancer workflow](https://help.fiverr.com/hc/en-us/articles/34069565843985-How-Fiverr-works-for-freelancers)).
 - Responding to Briefs does not count toward response rate (`checked 2026-12-20`).
 
 ## API
@@ -74,7 +83,7 @@ No public seller API documented (`estimated`). Work is operator-driven from the 
 - **Presence:** each gig maps to **one capability cluster** in the certified profile with evidence; package tiers come from the pricing posture band. A gig without evidence behind it is not written. Requirements + "not included" carry the scope shield.
 - **Intake:** record the channel — `order` (as listed, no offer needed), `message` (custom offer), or `brief` (invited brief). Motion: `listing` for orders, `inbound` for messages and briefs.
 - **Match:** competition intensity reads as the brief's offer cap (~5) and level gating, not as a bid list. Gig orders as listed skip match unless the buyer asks for scope changes.
-- **Offer:** inbound shape — custom-offer text + structured fields (`pricing.md` holds price, delivery days, revisions, extras). `claims-map.md` and the scope shield stay in the package even though the client-facing text is short.
+- **Offer:** inbound shape — custom-offer text + structured fields (`pricing.md` holds price, delivery days, revisions, extras for fixed work; hourly rate, hours estimate, weekly cap and reporting for eligible hourly work). `claims-map.md` and the scope shield stay in the package even though the client-facing text is short.
 
 ## Official resources
 

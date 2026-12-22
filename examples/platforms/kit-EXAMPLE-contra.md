@@ -31,10 +31,10 @@ Needs: operator confirms the free-plan client fees and Contra Pro price at https
 
 | Item | Arithmetic | Floor $85/h |
 |------|------------|-------------|
-| Service | $1,200, no freelancer commission → $1,200 ÷ 10 h = $120/h (payout-method fees aside) | ✓ |
-| Hourly | $110/h net of commission | ✓ |
+| Service | $1,200 × 0.98 ÷ 10 h = $117.60/h (illustrative PayPal 2% withdrawal, before further FX) | ✓ |
+| Hourly | $110 × 0.98 = $107.80/h (same withdrawal assumption) | ✓ |
 
-On the free plan the **client** pays a per-payment fee (~$15–$29 reported); Contra Pro (reported $29/month or $199/year) waives it (`estimated`). Pro is worth it only if fee waivers and job access win more than its price.
+Confirm wallet availability for your ID country and actual payout/FX charges. Contra Pro ($29/month or $199/year when checked 2026-12-21) lifts job-access limits and changes plan fees; compare its cost with realistic earnings.
 
 ## First reply (inbound motion)
 
@@ -44,11 +44,11 @@ On the free plan the **client** pays a per-payment fee (~$15–$29 reported); Co
 >
 > How many orders a day go through the sync?
 
-(89 words — a message, not a proposal.) A follow-up after a few quiet days is normal on Contra.
+(89 words — a message, not a proposal.) Follow up once in an existing conversation if the platform permits it.
 
 ## Setup checklist (first steps)
 
-- [ ] S1 (required) Create the independent profile; claim the custom URL
+- [ ] S1 (required) Create the independent profile; verify a payout option in Wallet for your ID country before paid access or work; claim the custom URL
 - [ ] S2 (required) Publish the case study above plus one per publishable proof point
 - [ ] S3 (required) Publish the audit Service
 - [ ] S4 (recommended) Set Work Preferences so matching searches find you; request real client recommendations

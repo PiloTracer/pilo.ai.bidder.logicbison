@@ -1,14 +1,22 @@
 # Platform dossier — Freelancer (`freelancer`)
 
-**Last verified:** 2026-12-20 — re-check every dated fact when this is more than 90 days old (`scripts/framework-verify.sh` warns).
+**Last verified:** 2026-12-21 — re-check every dated fact when this is more than 90 days old (`scripts/framework-verify.sh` warns).
 
 > **Knowledge base as of 2026-12-20.** Fees `checked 2026-12-20` by web search (sources noted inline); the rest not live-verified against platform documentation. Volatile facts — fees, subscription tiers, API availability — carry `estimated` tags: verify at https://www.freelancer.com/support before relying on them. Dated entries in a consumer project's `reference/PLATFORM_NOTES.md` override this dossier. Registry: `concepts/platform-adaptation/README.md`.
+
+> **2026-12-21 refresh:** the eligibility, payout, protection, work-source evidence and explicitly dated corrections below were checked against the cited documents. Other baseline facts retain their original dates or estimates.
 
 ## Model & mechanics
 
 Motions: **bid (primary; contests secondary)** (see registry § Sales motions).
 
 Projects are structured as **milestones**: the client posts a project, freelancers bid, and the awarded project advances milestone by milestone. Bids are submitted on a **public bid board** — bid amount and delivery time are first-class fields visible to the client and to every other bidder. Separately, **contests** exist: the client posts spec work, freelancers submit unsolicited solutions, and one winner takes the prize (unpaid until won).
+
+## Eligibility, payments & work quality
+
+- **Costa Rica — supported via documented wallet routes, subject to account verification** (`checked 2026-12-21`). Costa Rican freelancer profiles exist, including reviewed technical sellers. PayPal and Payoneer are withdrawal methods, each with a USD $50 minimum and $1 fee. Location determines available methods; complete email, phone and any identity checks, then confirm the chosen route in Withdraw funds. The first request has a 15-day security clearance before processing. Wire also exists (USD $500 minimum/$25 fee plus intermediary charges); do not assume inexpensive local bank withdrawals in Costa Rica. [Withdrawal rules](https://www.freelancer.com/support/payments/how-to-withdraw-funds) · [Payoneer setup](https://www.freelancer.com/support/payments/payoneer-withdrawals) · [Costa Rican developer with reviews](https://www.vn.freelancer.com/u/ranvli).
+- **Reliability:** parent Freelancer Limited is listed on the ASX ([FLN listing](https://www.asx.com.au/markets/company/FLN)). Proposed milestones show the payment schedule during bidding; secure funding before each phase. The milestone system includes dispute resolution, while a direct transfer through the platform does not. Review project fee and funding before accepting an award. [Getting paid](https://www.freelancer.com/support/project/how-do-i-get-paid).
+- **Work potential:** the public API integration feed showed active automation, backend and enterprise integration projects; sample listings had tens to hundreds of bids (`measured` snapshot, 2026-12-21). Strong search-led source with substantial competition and budget noise. Filter by relevant skills, fresh funded work, employer history and net floor. [API integration jobs](https://www.freelancer.com/jobs/api-integration/).
 
 ## Platform profile & listings
 
@@ -48,8 +56,8 @@ Payment verified · client's awarded-project history · rating · whether the po
 
 ## Costs & fees (volatile — `estimated`)
 
-- Project fee: **10% of each payment, minimum $5** on fixed-price and hourly; paid memberships reduce the fixed-price fee (reported ~3–5%) but not hourly (`checked 2026-12-20` — https://www.freelancer.com/feesandcharges; tier numbers vary by source).
-- Bids: free accounts get a small monthly allowance (reported 6/month) and need a minimum account balance to bid; paid tiers raise it (Basic ~50/month) (`checked 2026-12-20`, `estimated` counts).
+- Fixed-price fee: **max(10% of awarded project amount, $5)** charged on acceptance, with fees on additional payments; hourly fee: **10% per payment**. Recruiter projects in the Preferred Freelancer Program: 15% on receipt. Check the account-specific membership rate and fee shown before accepting (`checked 2026-12-21`, [Fees and charges](https://www.freelancer.com/feesandcharges)).
+- Free members start with 6 bids/month. Some projects require a $20 available balance; higher thresholds may apply by account, region or category. Check the bid screen and current membership before buying bids (`checked 2026-12-21`, [Fees and charges](https://www.freelancer.com/feesandcharges)).
 - Client fee is separate (~3%) and not your cost.
 
 ## API
@@ -65,9 +73,9 @@ REST API v4 with public developer docs — the most open of the registry's platf
 
 ## Bidder OS adaptation rules
 
-- **Intake:** note the milestone structure and the visible bid fields (amount + timeline are public).
+- **Intake:** note the milestone structure, funding, fee shown, any balance requirement and the visible bid fields (amount + timeline).
 - **Match:** **contests = pass by default** — operator opt-in only as a deliberate portfolio play; competition intensity reads bid-board crowding.
-- **Offer:** milestone table mandatory; outcome framing; bid amount never below the floor; public-board awareness — never price against the client's ceiling.
+- **Offer:** milestone table mandatory; calculate the whole fixed-price award fee once and include the initial cash-flow effect; hourly uses each payment. Outcome framing and public-board awareness; price from the posture band.
 
 ## Official resources
 

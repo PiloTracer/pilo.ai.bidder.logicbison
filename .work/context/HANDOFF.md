@@ -2,11 +2,13 @@
 
 ## Session status
 
+**Closed:** 2026-12-21 - goal: six-platform eligibility and expertise refresh; then organized-text opportunity input. Outcome: six dossiers, kits and presence planning updated; session-control alias collision fixed; intake, pipeline and director read labelled text (not JSON). Verify and self-test PASS. Not run: organized-text input against an agent; five baseline scenarios timed out earlier. Whole tree committed on "close commit push full".
+
 **Closed:** 2026-12-20 (fourth close) - goal: guide the operator from possible jobs to the best offers. Outcome: `bidder-pipeline` (run/continue/triage/today/sent/status) + `concepts/opportunity-flow/` shipped; protected registrations applied (owner "approve all"); fixtures 3/3 PASS after F5–F7; SPEC Approved; consumer block refreshed. Committed whole tree on "close commit full".
 
 **Earlier — Closed:** 2026-12-20 (third close) - goal: rerun the 4 failed M4-T4 fixtures. Outcome: 4/4 PASS after F1–F3, so 7 of 7 scenario fixtures pass in Claude Code; F4 tightened in `bidder-presence` (strongest proof = best niche match) and `bidder-offer` (`listing` motion asks exactly one question). Earlier this day: all-platform examples, dossier official resources, F1–F3 (af01882).
 
-**Updated:** 2026-12-20
+**Updated:** 2026-12-21
 
 **Repository state:** main at 4b57c75 after the first close (pushed); this close commits the all-platform work and F1–F3. Earlier: main at 88bc666 (v0.4.0, committed and pushed) at the 2026-12-20 verify session start; this close commits a1/a2, the improvement review and the partial M4-T4 report. Agent OS thin-client adoption. No local task registry or approved master plan was present. No task ref was assigned to this exploratory integration.
 
@@ -20,6 +22,17 @@ Brownfield approval waiver: 2026-12-20 — owner approved .work/plans/full/20261
 Formal gaps remaining: `@plan-foundation certify plan-master-ready`. Done 2026-12-20 (owner "approve all"): docs 01/04 Confirmed; ADR 003 Decided; U2/U4 resolved. Done: `@plan-master integrity` pass; master plan Approved 2026-12-20 (owner, brownfield waiver).
 
 **Recommended pick-up file:** .work/plans/NEXT.md
+
+## 2026-12-21 platform review and improvements
+
+All six named platforms were already supported. The revised dossiers document payout eligibility, actual payment protection, technical-work evidence, current platform fees and setup conditions. For Costa Rica, Fiverr and Freelancer.com are the first choices, PeoplePerHour and Malt are secondary, Contra is deferred pending country-specific Wallet methods, and Guru is deferred pending current suitable jobs and eligible international-wire confirmation. The framework's presence plan applies country/provider requirements and records unresolved setup checks; no additional slugs or protected files changed. Corrected the session-control alias collision. Report: `.work/reports/20261221-platform-eligibility-review.md`.
+
+Verification: `framework-verify.sh` and `--self-test` RESULT: PASS; syntax, idempotent bootstrap, source status, whitespace, focused dossier assertions and touch scope pass. Blast radius high but in-scope warning (exit 2). Codex behavioral review: targeted CR presence plan and corrected Malt fixture PASS; guided setup/triage/today PASS; pipeline-run partially verified; five baseline scenarios timed out with exit 124. Evidence and remaining work: `.work/reports/20261221-platform-guidance-verification.md`. MOD-01/06/07 review: `.work/analysis/20261221-platform-guidance-concepts.md`. Session closed 2026-12-21.
+
+
+## 2026-12-21 organized text input
+
+Operator decision: opportunity input is organized, labelled text, not JSON. Reading rules live in `concepts/opportunity-flow/README.md` §2; intake, pipeline and director point to them. Not run: scenario fixtures against an agent.
 
 ## Fresh start - what the next session should do first
 
@@ -61,7 +74,7 @@ Triggered: no. Claude Code: skills load natively via `.claude/skills` (framework
 
 ## Findings to act on
 
-- `skills/bidder-session/skill.md` description says "Aliased as session-control", which collides with Agent OS `@session-control` now that skills load natively. **Reproduced 2026-12-20:** `@session-control start` loaded `bidder-session` first (read-only, nothing written).
+- ~~`bidder-session` description aliases Agent OS `@session-control`~~ — corrected 2026-12-21; native routing rerun not measured.
 - M4-T4 complete in Claude Code (7/7 after F1–F4). F4's tightening is not yet re-measured; M4-T3 (other clients) open.
 - The scenario setup script (session scratchpad) gives the Fiverr gig FAQ an unsupported Business Central claim and leaves the core profile index row empty; fix it before the next fixture run.
 - No verifier check that every registry platform has an example (needs a protected-file edit to `scripts/framework-verify.sh`).

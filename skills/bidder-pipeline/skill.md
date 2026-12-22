@@ -46,7 +46,7 @@ Binding references: flow, stop points, input card, capture cards, quick screen, 
 
 `@bidder-pipeline run - <job payload> [--follow]`
 
-The payload is anything `@bidder-intake` accepts, or the input card (`concepts/opportunity-flow/README.md` §2). A payload holding several posts (separated by `---`, or an export) → run `triage` instead, and say so in one line.
+The payload is anything `@bidder-intake` accepts, including organized text or a text file's path (the input card and its reading rules: `concepts/opportunity-flow/README.md` §2). A payload holding several posts (separated by `---` or `Opportunity:` lines, or an export) → run `triage` instead, and say so in one line.
 
 1. **Capture.** Run `@bidder-intake ingest - <payload>`. This creates the brief, stage `captured`, and `captured <date>` in the Notes.
 2. **Capture gaps (STOP 1).** Compare `brief.md` with the critical fields (intake § ingest) and the platform's capture card (concept §3). Ask for a value only when it changes a rubric factor or the floor test. Anything to ask → stop with one numbered `**Needs your answer:**` list (exact field names; "or `unknown`") and `**Next step:** @bidder-pipeline continue <opp-id> - <answers>`. Nothing to ask → go on.
@@ -83,9 +83,9 @@ An answer that doesn't fit the open stop point (for example `bid` while capture 
 
 ## triage — several posts at once
 
-`@bidder-pipeline triage - <posts | export> [--top <n>]`
+`@bidder-pipeline triage - <posts | text file | export> [--top <n>]`
 
-1. **Split** the payload into posts: lines holding only `---`, export rows, or clearly separate posts in a screenshot. Run `@bidder-intake ingest` for each, so every post gets a brief and a `captured` row. Report duplicates of already-tracked posts (same platform, same client words) instead of filing them twice.
+1. **Split** the payload into posts: lines holding only `---`, `Opportunity:` lines (concept §2 reading rules), export rows, or clearly separate posts in a screenshot. Run `@bidder-intake ingest` for each, so every post gets a brief and a `captured` row. Report duplicates of already-tracked posts (same platform, same client words) instead of filing them twice.
 2. **Quick screen** each post per concept §4: vetoes (only when `profiles-ready` is PASS; otherwise say `vetoes not checked — no certified profile`) and `+`/`0`/`−` signals from the capture card. **Never** call it a score, and never write `fit.md`.
 3. **Rank** per concept §4 and pick the top N (default 3). Vetoed posts get no rank number: their Rank cell is `skip — <veto>`, and they're listed after the ranked rows.
 4. **Write** `.work.bidder/reports/YYYYMMDD-triage.md` (a dated report of record; a second triage the same day writes `YYYYMMDD-triage-2.md`):

@@ -6,7 +6,7 @@ Needs: operator confirms seller eligibility from their country and the current c
 
 ## Account type
 
-`personal` → individual freelancer profile (Malt documents freelance accounts and client/company buyer accounts; no agency seller account). **Eligibility check first:** Malt serves European markets; whether a freelancer based outside them can register and receive payouts is `unknown` — verify at help.malt.com before writing anything (setup S1).
+`personal` → individual freelancer profile with registered sole-trader activity. Costa Rica is explicitly accepted; registered companies can also register as freelancers. The operator must complete the prescribed legal documents and MangoPay bank verification (setup S1).
 
 ## Visibility rules this profile must meet
 
@@ -44,7 +44,7 @@ Fictional request: "Necesitamos sincronizar el stock entre Prestashop y nuestro 
 
 ## Setup checklist (first steps)
 
-- [ ] S1 (required) Verify you can register and be paid from your country; then create the freelancer account
+- [ ] S1 (required) Check country and legal form; prepare passport and recent registration proof, then verify the bank account with MangoPay
 - [ ] S2 (required) Fill every visibility field above; set status **available**
 - [ ] S3 (required) Paste the Spanish title, description and skills; set TJM 800 €
 - [ ] S4 (recommended) Ask past clients for Malt recommendations (real ones only)

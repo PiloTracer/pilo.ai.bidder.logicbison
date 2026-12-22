@@ -22,7 +22,7 @@ Needs: operator confirms the `estimated` field limits and the current bid allowa
 |------|------------|-------------|
 | Hourly rate shown | $100/h × (1 − 10% project fee) = $90.00/h | ✓ |
 | Fixed bid below | $4,800 × 0.90 = $4,320 net ÷ 48 h estimate = $90.00/h | ✓ |
-| Minimum fee check | 10% of each payment, minimum $5 (`checked 2026-12-20`) — every milestone is far above $50, so the minimum never binds | — |
+| Minimum fee check | max($480, $5) = $480 charged when the $4,800 award is accepted (`checked 2026-12-21`); budget the initial fee before starting | — |
 
 Bids are public: competitors see the amount. Price from the posture band, never from other bids or the client's budget.
 
@@ -47,10 +47,10 @@ Fictional post: "WooCommerce orders don't reach SAP Business One reliably — ab
 
 ## Setup checklist (first steps)
 
-- [ ] S1 (required) Verify email, phone and payment method; complete identity (KYC) verification — why: verification badges show on every bid; the Verified badge needs KYC + email (`estimated`)
+- [ ] S1 (required) Verify email, phone and identity; check Withdraw funds for an eligible PayPal/Payoneer route and its quoted costs; review the award fee and milestone funding before work
 - [ ] S2 (required) Paste headline, summary, skills and rate from `profile-copy.md`
 - [ ] S3 (required) Add the three portfolio items — why: bid ranking scores profile quality
-- [ ] S4 (recommended) Check the free bid allowance (reported 6/month) and the minimum balance needed to bid — pick a paid tier only if the arithmetic in the operating guide says it pays
+- [ ] S4 (recommended) Check the free bid allowance (starts at 6/month) and any balance needed for a particular bid — pick a paid tier only if the arithmetic in the operating guide says it pays
 - [ ] S5 (recommended) Save searches for "ERP integration", "order sync", "API integration" with email alerts — fresh posts get the first bids
 
 ## Platform traps

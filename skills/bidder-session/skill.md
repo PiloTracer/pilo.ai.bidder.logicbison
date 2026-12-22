@@ -11,7 +11,8 @@ description: >-
   applies to `.work.bidder/` and `profiles/`. A whole-tree word (full,
   whole, complete, tree) commits every changed file regardless of scope or
   blast radius. Never commits unless the invocation includes commit or
-  push. Aliased as session-control.
+  push. Use bidder-session for bidding workflows; Agent OS session-control
+  handles engineering maintenance.
 ---
 
 # bidder-session

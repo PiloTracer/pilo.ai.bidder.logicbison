@@ -25,21 +25,36 @@ A stop with nothing to ask is skipped. With every capture field present, stop 1 
 
 ## 2. What the operator can give
 
-Anything `@bidder-intake` accepts: pasted post text, a screenshot, a PDF, a job-board export, a URL, a client message. **Several posts at once** work too: separate them with a line holding only `---`, or paste an export. Each post becomes its own brief (`@bidder-pipeline triage`).
+Anything `@bidder-intake` accepts: pasted post text, **organized text** (labelled lines, below), a text file's path, a screenshot, a PDF, a job-board export, a URL, a client message. **Several posts at once** work too: separate them with a line holding only `---`, start each with its own `Opportunity:` line, or paste an export. Each post becomes its own brief (`@bidder-pipeline triage`).
 
-When there is no post (a call, a referral, a DM summary), paste the **input card**. Every line is optional, and an unknown line stays `unknown`:
+**Organized text — the input card.** Use it for a job you have already written up, or when there is no post (a call, a referral, a DM summary). Every line is optional, and an unknown line stays `unknown`:
 
 ```text
+Opportunity:         <title or your own reference — starts a new opportunity>
+Link:                <job page URL>
 Platform:            (upwork | fiverr | … | generic)
 Motion:              (bid = public post | inbound = invite / message / brief / quote request | listing = buyer asks to change a gig)
-Client's words:      "<the problem exactly as they said it>"
+Client:              <name or handle, country, history if shown>
+Client's words:      "<the problem or full post text, exactly as they said it>"
 Deliverables:        <what they want delivered>
+Stack / skills:      <tools, technologies, domain terms>
 Budget / type:       <stated range, fixed or hourly — or unknown>
 Timeline:            <deadline or duration>
 Screening questions: <verbatim, one per line>
 Signals seen:        <the capture-card values for this platform — §3>
 My availability:     <start date / hours a week, if it matters for this one>
 ```
+
+How labelled text is read:
+
+- **Labels are matched by meaning, not exact spelling.** Markdown headings, bold labels, bullets, tables and other languages work the same way (`Budget`, `## Budget`, `Presupuesto`). Order doesn't matter. A value runs until the next label, so it can span several lines or paragraphs.
+- **One opportunity per `Opportunity:` line or `---`.** Both together still mark one boundary. A `---` or heading inside one opportunity (its fields continue, no new title, link or client) is not a boundary. If the split is unclear, ask one question before filing.
+- **A label with no matching field** is kept in the brief under `## Other details`, never dropped.
+- **Only quoted or post text counts as the client's words.** A summary is recorded as a summary, and the verbatim problem stays `unknown`.
+- **Scores, fit opinions or suggested prices in the text** are kept as `source note`. They never replace `@bidder-match` scoring or `@bidder-offer` pricing.
+- **Conflicting values** (label says $500, post text says $800): record both and ask.
+
+Worked example: `examples/opportunities/opp-EXAMPLE-organized-text.md`.
 
 ## 3. Capture cards — what to copy besides the post text
 
@@ -48,18 +63,18 @@ The post text rarely carries the signals behind **Competition (15%)** and **Clie
 | Platform | Copy these (in addition to the post) | Feeds |
 |----------|--------------------------------------|-------|
 | Upwork | proposals count band · post age · payment verified · client total spent + hire rate · connects required · the **fee shown** on the proposal screen · invite or open post | competition · client quality · floor test (fee) · T1/T2 |
-| Freelancer | bids count + **average bid** · post age · payment verified · client rating + awarded history · project or contest | competition · price position band · client quality |
-| Fiverr | channel (message / Brief / custom-offer request / change to an order) · buyer's order history if shown · whether a "free sample" is asked | motion · client quality · red flag |
-| Malt | request type (project request / message) · company named · start date + duration · whether several freelancers were contacted (if stated) | client quality · timeline fit · speed |
+| Freelancer | bids count + **average bid** · post age · payment verified · client rating + awarded history · project or contest · fee shown / bid balance required if shown | competition · price position band · client quality · floor test |
+| Fiverr | channel (message / Brief / custom-offer request / change to an order) · buyer's order history if shown · fixed or hourly (seller eligibility / hours) · whether a "free sample" is asked | motion · price fit · client quality · red flag |
+| Malt | request type (project request / message) · company named · start date + duration · remote/on-site and country eligibility · whether several freelancers were contacted (if stated) | client quality · timeline/eligibility fit · speed |
 | Workana | proposals count · post age · post language · payment verified · award history | competition · language rule · client quality |
-| PeoplePerHour | rail (Project or Hourlie change) · proposals count if shown · payment verified · buy history · **whether this client is new to you** (the fee tier) | competition · client quality · floor test |
-| Guru | payment verified · employer history · invite or open job · bids left this month | client quality · bid budget |
-| Contra | company identified · opportunity or inbound message · rate range if shown | client quality · motion |
+| PeoplePerHour | rail (Project or Hourlie change) · proposals count if shown · payment verified · buy history · **lifetime billing with this client** (the fee tier) · funded deposit if shown | competition · client quality · floor test |
+| Guru | payment verified · employer history · invite or open job · bids left this month · proposed SafePay balance / payment term | client quality · bid budget · payment risk |
+| Contra | company identified · opportunity or inbound message · rate range · applicants or shortlist if shown · escrow/project type if known | client quality · motion · competition · budget fit |
 | Truelancer | payment verified · budget anchor · proposals count · proposals left this month | veto (stricter gating) · competition |
 | Twine | applications count or cap if shown · post age · brief specificity · applications left | competition · speed |
 | Direct / generic | how they found you · decision maker named · budget stated or not | client quality · motion |
 
-**Ask only what moves the score.** The run asks for a missing value only when it changes a rubric factor or the floor test. Example: the Upwork fee matters to the floor test; a Contra rate range does not. One numbered list, at most once per opportunity.
+**Ask only what moves the score.** The run asks for a missing value only when it changes a rubric factor or the floor test. Example: the Upwork fee matters to the floor test; a Contra rate range can inform budget fit but it is not a fee. One numbered list, at most once per opportunity.
 
 ## 4. Triage — many posts, five minutes
 
