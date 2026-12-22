@@ -21,7 +21,16 @@ Rubric source (binding): `concepts/opportunity-fit/README.md`.
 
 ---
 
-## I0 — Gate pre-check
+## I0 — Load and gate pre-check
+
+**Step 0 — load the data. Do this first, before opening any opportunity file.** If the project root has `bin/bidder-data`, the opportunity may also live in an app's database, and the files alone can be out of date or incomplete:
+
+```bash
+bin/bidder-data check
+bin/bidder-data context <opp-id>    # when check says "Mode: database"
+```
+
+Use what only the database holds: team comments, the workspace's platform fee (it replaces the dossier's fee in every floor test), earlier AI results and findings, links, private marks. After writing, run `bin/bidder-data sync <opp-id>` and report any open problem. Rules for every mode and problem: `concepts/opportunity-store/README.md`. No `bin/bidder-data` → work on the files. An app that runs this skill itself has already loaded everything and skips this step. Otherwise every report starts with `Data: database` or `Data: files` (or `stopped` / `unknown` with the reason).
 
 Read `.work.bidder/gates.md`. `profiles-ready` counts as met only when its `**Status:**` starts with `PASS`.
 
@@ -42,7 +51,7 @@ Also require `opportunities/<opp-id>/brief.md`; missing → redirect to `@bidder
 
 ## score
 
-1. Load brief + every certified core profile (`profiles/<id>/PROFILE.md`). Shortlist candidate profiles (domain overlap, constraints, pricing posture).
+1. Load brief, client material in `source/`, the store's database context, and every certified core profile (`profiles/<id>/PROFILE.md`). Shortlist candidate profiles (domain overlap, constraints, pricing posture).
 2. Score each candidate on the rubric (0–100), showing the arithmetic:
 
 | Factor | Weight | Notes |

@@ -1,23 +1,18 @@
 {
   "ref": "",
   "updated": "2026-12-21",
-  "goal": "Owner request 2026-12-21: labelled-text opportunity records and several offers per opportunity, shared with the Bidder App",
+  "goal": "Owner request 2026-12-21: skills detect a companion app's database and use it together with the opportunity files",
   "allowed_paths": [
-    ".cursorrules",
     "CHANGELOG.md",
     "CONVENTIONS.md",
     "START_HERE.md",
-    "concepts/README.md",
-    "concepts/opportunity-flow/README.md",
-    "scripts/framework-verify.sh",
-    "standards/20261220-BIDDER-CONVENTIONS.md",
-    "standards/20261220-OFFER-STANDARD.md"
+    "concepts/README.md"
   ],
   "allowed_patterns": [
     ".work/**",
     "concepts/opportunity-records/**",
+    "concepts/opportunity-store/**",
     "skills/**",
-    "templates/**",
     "examples/**"
   ]
 }

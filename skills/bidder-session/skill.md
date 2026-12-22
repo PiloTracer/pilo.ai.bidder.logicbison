@@ -59,7 +59,17 @@ if [ -f "$ROOT/skills/bidder-session/skill.md" ]; then ROLE=source; else ROLE=ta
 
 ---
 
-## I0 — Files & scope
+## I0 — Load, files & scope
+
+**Step 0 — load the data. Do this first, before opening any opportunity file.** If the project root has `bin/bidder-data`, the opportunity may also live in an app's database, and the files alone can be out of date or incomplete:
+
+```bash
+bin/bidder-data check
+bin/bidder-data sync               # when check says "Mode: database"
+bin/bidder-data list
+```
+
+This applies to `start`, `status`, `context` and `close`. `sync` only brings both sides in step, so it is allowed in the read-only modes. Rules for every mode and problem: `concepts/opportunity-store/README.md`. No `bin/bidder-data` → work on the files. An app that runs this skill itself has already loaded everything and skips this step. Otherwise every report starts with `Data: database` or `Data: files` (or `stopped` / `unknown` with the reason).
 
 | File | Purpose |
 |------|---------|
@@ -82,13 +92,13 @@ Missing skeleton → redirect: `To proceed: @bidder-bootstrap init`.
 ### start
 
 1. Read HANDOFF, NEXT, UNKNOWNS, gates.md, `profiles/README.md`, `profiles/platforms/README.md`, tracker. Legacy layout (`.work.bidder/profiles/` with real profiles, no `profiles/`) → report it first with `@bidder-profile migrate`.
-2. Report: gate state (one line), core profiles (ids + kind + audit state), platform profiles (live / drafted / stale per platform × profile), open opportunities (stage counts), top 3 NEXT items.
+2. Report: data mode (`database` / `files` / `stopped` / `unknown`, plus open sync problems and AI results waiting for a decision), gate state (one line), core profiles (ids + kind + audit state), platform profiles (live / drafted / stale per platform × profile), open opportunities (stage counts), top 3 NEXT items.
 3. Mark HANDOFF `Open <date> — <goal>` (goal from invocation args, else carry over).
 4. Close per contract (Form A unless something needs attention).
 
 ### status
 
-Read-only compact snapshot: gate, profile count, tracker stage counts, HANDOFF line, first NEXT item. No writes.
+Read-only compact snapshot: data mode, gate, profile count, tracker stage counts, HANDOFF line, first NEXT item. No writes.
 
 ### context
 
@@ -96,7 +106,7 @@ Read-only full load of all I0 files + each certified PROFILE.md's capability tab
 
 ### close
 
-1. Summarize session work from what actually happened this session.
+1. In `Mode: database`, run `bin/bidder-data sync` and carry any open problem into HANDOFF. Summarize session work from what actually happened this session.
 2. Write HANDOFF: `Closed <date>` + what changed + in-flight items.
 3. Refresh NEXT.md (ordered) and UNKNOWNS.md (new questions only).
 4. Draft commit message; commit/push only if requested (per scope rule).

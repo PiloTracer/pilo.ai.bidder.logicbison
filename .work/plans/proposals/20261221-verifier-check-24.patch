@@ -1,0 +1,38 @@
+diff --git a/scripts/framework-verify.sh b/scripts/framework-verify.sh
+index 15d8c74..3257d38 100644
+--- a/scripts/framework-verify.sh
++++ b/scripts/framework-verify.sh
+@@ -34,6 +34,7 @@ if [[ "${1:-}" == "--self-test" ]]; then
+   sed -i '/OFFER_PATTERNS\.md\.template/d' "$tmp/fw/templates/bootstrap.sh"
+   sed -i 's/opportunity-records/records/g' "$tmp/fw/skills/bidder-offer/skill.md"
+   sed -i 's#offers/<offer-id>/#offer/#g' "$tmp/fw/standards/20261220-OFFER-STANDARD.md"
++  sed -i 's/opportunity-store/store/g' "$tmp/fw/skills/bidder-match/skill.md"
+   if bash "$tmp/fw/scripts/framework-verify.sh" >"$tmp/broken.out" 2>&1; then
+     echo "self-test: planted defects were NOT caught"; echo "RESULT: FAIL"; exit 1
+   fi
+@@ -52,7 +53,8 @@ if [[ "${1:-}" == "--self-test" ]]; then
+               'offer-listing-change.md missing section: ## Must not' \
+               'bootstrap.sh does not scaffold reference/OFFER_PATTERNS.md' \
+               'bidder-offer does not reference opportunity-records' \
+-              'old single-offer path: standards/20261220-OFFER-STANDARD.md'; do
++              'old single-offer path: standards/20261220-OFFER-STANDARD.md' \
++              'bidder-match does not load through opportunity-store'; do
+     if grep -qF "$want" "$tmp/broken.out"; then echo "  caught: $want"; else echo "  MISSED: $want"; missed=1; fi
+   done
+   if [[ "$missed" -ne 0 ]]; then echo "RESULT: FAIL"; exit 1; fi
+@@ -304,6 +306,15 @@ done
+ hits="$(grep -rnE '(`|<opp-id>/)offer/' skills standards templates concepts CONVENTIONS.md START_HERE.md README.md | grep -v '^concepts/opportunity-records/' || true)"
+ if [[ -n "$hits" ]]; then die "old single-offer path: ${hits%%$'\n'*}"; else ok "no old single-offer paths"; fi
+ 
++# 24. Every skill that reads opportunities loads through the store (files, database or both)
++store=concepts/opportunity-store/README.md
++for needle in 'Mode: database' 'Mode: files' 'Mode: stopped' 'Mode: unknown' 'bin/bidder-data context' 'bin/bidder-data sync'; do
++  if grep -qF -- "$needle" "$store" 2>/dev/null; then ok "store concept has: $needle"; else die "store concept missing: $needle"; fi
++done
++for id in bidder-session bidder-director bidder-intake bidder-match bidder-offer bidder-pipeline bidder-review; do
++  if grep -qF 'opportunity-store' "skills/$id/skill.md"; then ok "$id loads through opportunity-store"; else die "$id does not load through opportunity-store"; fi
++done
++
+ if [[ "$errors" -gt 0 ]]; then
+   echo "RESULT: FAIL ($errors error(s))"
+   exit 1

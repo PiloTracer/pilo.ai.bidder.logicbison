@@ -60,13 +60,14 @@ Honors the **operator handoff contract** (`skills/SKILL_DEPENDENCIES.md`).
 | "how am I doing" / "win rate" | `@bidder-review weekly` |
 | "were my passes right" / "what works for me" / "update my patterns" | `@bidder-review monthly` (incl. pattern library proposals) |
 | "how do bids/proposals work on <platform>" / "fees/norms for <platform>" | reference read — `concepts/platform-adaptation/platforms/<slug>.md` (ungated; registry: `concepts/platform-adaptation/README.md`) |
+| "is the database / app connected" / "sync" / "my changes are not in the app" / "the files are gone" | `bin/bidder-data check`, `sync` or `restore <opp-id>` (`concepts/opportunity-store/README.md`) |
 | "what can you do" | `list` (§ below) |
 
 ## Gate check before handoff
 
 For gated routes (`presence plan/write/research/sync/review`, `match`, `offer write`, `review weekly/monthly`, and `pipeline run/continue` past capture):
 
-1. Read `.work.bidder/gates.md` and `opportunities/tracker.md`.
+1. Check the data mode (`concepts/opportunity-store/README.md` §1); in `Mode: database`, run `bin/bidder-data sync` so the tracker is current. Read `.work.bidder/gates.md` and `opportunities/tracker.md`.
 2. If the gate/stage won't hold, don't hand off into a BLOCKED report — say so up front and give the unblocking command:
 
 ```text
@@ -91,7 +92,7 @@ Read-only: the routing table above plus current gate state, so the operator sees
 ## Hard rules
 
 - The director never does the work — it routes. No writing profiles, briefs, or offers from here.
-- Always resolve opp-ids/profile-ids from the tracker/index; never invent one.
+- Always resolve opp-ids/profile-ids from the tracker/index, and in `Mode: database` also from `bin/bidder-data list`; never invent one.
 - A request that fits no row → say so, suggest the closest skill, and let the operator confirm.
 
 ## Anti-patterns

@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- **Files and database together:** the opportunity skills find out whether a companion app's database is available (`bin/bidder-data check`), load through it, save back to it, and stop when the two sides need a person. Comments, platform fees, AI results, links and private marks that exist only in the database now reach the brief, the fit and the offer. Projects without an app work as before. New concept `concepts/opportunity-store/README.md`.
+
 - **Opportunity records and several offers per opportunity:** each opportunity has a labelled-text record (`opportunity.md`), and each offer its own folder and record (`offers/<offer-id>/offer.md`) with a status. The records are the source of truth, shared with companion apps; `tracker.md` is a summary rebuilt from them. Commands accept an offer id, and `@bidder-offer write <opp-id> new - <name>` adds a scenario. A sent offer is frozen. Format: `concepts/opportunity-records/README.md`. Older layouts are read as described in its §5. Verifier check 23.
 
 - **Organized text input:** `@bidder-intake` and `@bidder-pipeline` read opportunities written as labelled text, pasted or from a text file, with several per file (`Opportunity:` lines or `---`). The input card gains Opportunity, Link, Client and Stack lines; reading rules in `concepts/opportunity-flow/README.md` §2; unmatched labels are kept under `## Other details`. JSON is no longer listed as an input. Example: `opp-EXAMPLE-organized-text.md`.

@@ -2,6 +2,8 @@
 
 ## Session status
 
+**2026-12-21 (uncommitted, from the Bidder project session):** opportunity skills load and save through a companion app's database when `bin/bidder-data` exists: `concepts/opportunity-store/README.md`, Step 0 in six skills, routing in `bidder-director`. Verify and self-test PASS. Agent runs: `offer review` and `intake` in database mode, `offer review` and `pipeline today` in files mode. Needs the owner: approve `.work/plans/proposals/20261221-verifier-check-24.patch` (protected verifier; `git apply` it).
+
 **Closed:** 2026-12-21 - goal: six-platform eligibility and expertise refresh; then organized-text opportunity input. Outcome: six dossiers, kits and presence planning updated; session-control alias collision fixed; intake, pipeline and director read labelled text (not JSON). Verify and self-test PASS. Not run: organized-text input against an agent; five baseline scenarios timed out earlier. Whole tree committed on "close commit push full".
 
 **Closed:** 2026-12-20 (fourth close) - goal: guide the operator from possible jobs to the best offers. Outcome: `bidder-pipeline` (run/continue/triage/today/sent/status) + `concepts/opportunity-flow/` shipped; protected registrations applied (owner "approve all"); fixtures 3/3 PASS after F5–F7; SPEC Approved; consumer block refreshed. Committed whole tree on "close commit full".

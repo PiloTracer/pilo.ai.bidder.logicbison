@@ -19,7 +19,17 @@ Honors the **operator handoff contract** (`skills/SKILL_DEPENDENCIES.md`) and th
 
 ---
 
-## I0 — Accepted inputs
+## I0 — Load and accepted inputs
+
+**Step 0 — load the data. Do this first, before opening any opportunity file.** If the project root has `bin/bidder-data`, the opportunity may also live in an app's database, and the files alone can be out of date or incomplete:
+
+```bash
+bin/bidder-data check
+bin/bidder-data sync               # when check says "Mode: database"
+bin/bidder-data list
+```
+
+Look for the same job in the list and in the files (same link, or the same client words): report a duplicate instead of filing it twice. Rules for every mode and problem: `concepts/opportunity-store/README.md`. No `bin/bidder-data` → work on the files. An app that runs this skill itself has already loaded everything and skips this step. Otherwise every report starts with `Data: database` or `Data: files` (or `stopped` / `unknown` with the reason).
 
 | Input | Handling |
 |-------|----------|
@@ -55,7 +65,8 @@ If the input contains no opportunity (e.g. a resume), stop: report what was rece
    - **Captured:** date and time of ingest, and the post age if shown (speed, playbook T1).
 4. **Write brief.md** per the clarity contract: Status `Draft`, Needs = missing fields the operator should fill (or `none`).
 5. **Record:** write `opportunities/<opp-id>/opportunity.md` (`concepts/opportunity-records/README.md` §2) with stage `captured`, every label present (`unknown` or `none` when empty) and `captured <YYYY-MM-DD>` in the notes block. Then add its summary row to `opportunities/tracker.md`.
-6. **Gaps:** each missing critical field → one UNKNOWNS.md entry **or** one `**Needs your answer:**` item; never both.
+6. **Save:** in `Mode: database`, `bin/bidder-data sync <opp-id>` puts the new opportunity in the app. Report an open problem word for word.
+7. **Gaps:** each missing critical field → one UNKNOWNS.md entry **or** one `**Needs your answer:**` item; never both.
 
 Critical fields (missing one blocks a good match): deliverables, budget signal, timeline, platform, motion. Missing capture-card signals are not critical: they cost the fit score partial credit, and `@bidder-pipeline run` asks only for the ones that move the score.
 
