@@ -30,9 +30,17 @@ All six named platforms were already supported. The revised dossiers document pa
 Verification: `framework-verify.sh` and `--self-test` RESULT: PASS; syntax, idempotent bootstrap, source status, whitespace, focused dossier assertions and touch scope pass. Blast radius high but in-scope warning (exit 2). Codex behavioral review: targeted CR presence plan and corrected Malt fixture PASS; guided setup/triage/today PASS; pipeline-run partially verified; five baseline scenarios timed out with exit 124. Evidence and remaining work: `.work/reports/20261221-platform-guidance-verification.md`. MOD-01/06/07 review: `.work/analysis/20261221-platform-guidance-concepts.md`. Session closed 2026-12-21.
 
 
+## 2026-12-21 opportunity records
+
+Owner request from the consumer project's Bidder App: labelled-text records (`opportunity.md`, `offers/<offer-id>/offer.md`), several offers per opportunity, tracker as a summary. Contract: `concepts/opportunity-records/README.md`. Protected files changed with it: standards, `SKILL_DEPENDENCIES.md`, `templates/`, `framework-verify.sh` (check 23 added, none removed), two lines of `.cursorrules`. Verify and self-test PASS. Not run: any skill against an agent with the new layout. Committed on the owner's approval before that test; the consumer block needs `@bidder-deploy-basic update`.
+
 ## 2026-12-21 organized text input
 
 Operator decision: opportunity input is organized, labelled text, not JSON. Reading rules live in `concepts/opportunity-flow/README.md` §2; intake, pipeline and director point to them. Not run: scenario fixtures against an agent.
+
+## 2026-12-21 consumer update check
+
+`@bidder-deploy-basic update` on `/mnt/data/pilo.ai.bidder.project`: managed block identical to the template, skeleton complete, all verify checks PASS, no file changed. That project has its own uncommitted Agent OS files, left as they were. Session closed.
 
 ## Fresh start - what the next session should do first
 

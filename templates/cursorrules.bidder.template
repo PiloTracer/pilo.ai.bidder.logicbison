@@ -17,7 +17,7 @@
   profiles): stop and run `@bidder-profile migrate` before any profile work.
 - Never hand-promote a gate or stage: `profiles-ready` in `gates.md` is written
   solely by `@bidder-profile audit`; opportunity stages in
-  `opportunities/tracker.md` are written by their promoting skill or the operator.
+  `opportunities/<opp-id>/opportunity.md` are updated only by their promoting skill or the operator.
 - A stale gate/stage is demoted, never left as-is (`@bidder-review status` reconciles).
 
 ## Source resolution (MANDATORY before reading any framework path)
@@ -57,7 +57,9 @@ BIDDER_SOURCE=REPLACE_BIDDER_SOURCE
 
 - One global gate: `profiles-ready`, promoted ONLY by `@bidder-profile audit`.
 - Opportunity stages: `captured → qualified → drafted → submitted → won | lost | passed`,
-  recorded in `opportunities/tracker.md`.
+  recorded in `opportunities/<opp-id>/opportunity.md`, summarised in `tracker.md`.
+- Records are labelled text shared with other tools: change values, keep every label
+  (`concepts/opportunity-records/README.md`). An opportunity can hold several offers.
 - Both contracts bind every output: **operator handoff contract** and **document
   clarity contract** (`skills/SKILL_DEPENDENCIES.md`).
 - Offers price from the profile's pricing posture band, never from the client's

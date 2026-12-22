@@ -54,7 +54,7 @@ Everything in the package is read by a client before they commit money. Binding:
 | O7 | Platform fit | 10 | length, format and motion norms of § Platform adaptation; screening answered verbatim |
 | O8 | Voice | 10 | reads like the operator (voice rules); AI-artifact scan clean or findings fixed |
 
-**Arithmetic:** each dimension 0–5 with a one-line reason citing the package line (`offer/<file>:L<n>`); Score = Σ(weight × points ÷ 5), sum shown. **Honesty cap:** any coherence-audit fail caps the score at 59. **Bands:** 85–100 `send` · 70–84 `send after the top fix` · <70 `rewrite`. **Weakest first:** improve the dimension with the most points recoverable (weight × (5 − points) ÷ 5), re-score once, and report both scores. Patterns from `.work.bidder/reference/OFFER_PATTERNS.md` with status `adopted` that fit the platform and motion are applied before scoring.
+**Arithmetic:** each dimension 0–5 with a one-line reason citing the package line (`offers/<offer-id>/<file>:L<n>`); Score = Σ(weight × points ÷ 5), sum shown. **Honesty cap:** any coherence-audit fail caps the score at 59. **Bands:** 85–100 `send` · 70–84 `send after the top fix` · <70 `rewrite`. **Weakest first:** improve the dimension with the most points recoverable (weight × (5 − points) ÷ 5), re-score once, and report both scores. Patterns from `.work.bidder/reference/OFFER_PATTERNS.md` with status `adopted` that fit the platform and motion are applied before scoring.
 
 ## Pattern library (`.work.bidder/reference/OFFER_PATTERNS.md`)
 

@@ -2,7 +2,7 @@
 Status: In review (2026-12-20)
 Needs: operator approval, then manual submission on Upwork
 
-> Reference example — fabricated but plausible; built from `examples/profiles/profile-EXAMPLE.md`, `opp-EXAMPLE-brief.md` and `opp-EXAMPLE-fit.md`. In a real project these sections are separate files under `opportunities/<opp-id>/offer/` (`cover-letter.md`, `screening-answers.md`, `deliverables.md`, `pricing.md`, `questions.md`, `claims-map.md`). Evidence paths are illustrative. Do not copy into `.work.bidder/`.
+> Reference example — fabricated but plausible; built from `examples/profiles/profile-EXAMPLE.md`, `opp-EXAMPLE-brief.md` and `opp-EXAMPLE-fit.md`. In a real project these sections are separate files under `opportunities/<opp-id>/offers/offer-1/`, beside the record `offer.md` (`cover-letter.md`, `screening-answers.md`, `deliverables.md`, `pricing.md`, `questions.md`, `claims-map.md`). Evidence paths are illustrative. Do not copy into `.work.bidder/`.
 
 ## cover-letter.md (Upwork, 192 words)
 
@@ -101,4 +101,4 @@ none — no pattern library entries yet
 
 ## Next action
 
-Operator reviews, then submits on Upwork and sets the tracker row to `submitted` with the date.
+Operator reviews, then submits on Upwork and records it with `@bidder-pipeline sent`.

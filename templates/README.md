@@ -24,7 +24,7 @@ REPO_ROOT=/path/to/project bash <bidder-os>/templates/bootstrap.sh
 | `work/plans/UNKNOWNS.md.template` | `.work.bidder/plans/UNKNOWNS.md` | Open questions |
 | `profiles/README.md.template` | `profiles/README.md` (project root) | Core profile index (personal / business), layout, commands |
 | `profiles/platforms/README.md.template` | `profiles/platforms/README.md` (project root) | Platform profile index (presence ledger): state, sync, public URL |
-| `work/opportunities/tracker.md.template` | `.work.bidder/opportunities/tracker.md` | Opportunity stage ledger |
+| `work/opportunities/tracker.md.template` | `.work.bidder/opportunities/tracker.md` | Summary of opportunity records |
 | `work/reference/PLATFORM_NOTES.md.template` | `.work.bidder/reference/PLATFORM_NOTES.md` | Learned-in-practice platform overrides |
 | `work/reference/OFFER_PATTERNS.md.template` | `.work.bidder/reference/OFFER_PATTERNS.md` | Pattern library: offer patterns that worked, with evidence |
 | `work/research/research_index.md.template` | `.work.bidder/research/research_index.md` | Research evidence index |

@@ -162,7 +162,7 @@ One platform profile per platform × core profile — e.g. `profiles/platforms/u
 | One follow-up after silence | `@bidder-offer followup <opp-id>` |
 | Call prep / confirm scope after a call | `@bidder-offer interview <opp-id> [- <notes>]` |
 | Revise after client feedback | `@bidder-offer revise <opp-id> - <feedback>` |
-| Log that you submitted | `@bidder-pipeline sent <opp-id>` (or edit `opportunities/tracker.md` stage → `submitted` with `submitted <date>` in Notes) |
+| Log that you submitted | `@bidder-pipeline sent <opp-id>` (or set `Stage: submitted` in the opportunity's `opportunity.md`, with `submitted <date>` in its notes) |
 
 ---
 

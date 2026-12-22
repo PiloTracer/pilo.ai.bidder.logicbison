@@ -118,7 +118,7 @@ A skipped post stays `captured`; triage never writes `passed`. Pass reasons are 
 | Capture → submit on a `bid` post | within 24 h of capture, earlier on fresh posts | T1 |
 | Follow-up | once, after 2–4 days, where allowed | T13 |
 
-The tracker Notes carry `captured <date>`, `submitted <date>` and `followup <date>`, so `@bidder-review weekly` can report time-to-submit per platform and test these defaults against the operator's own reply rates.
+The record notes (and the tracker's Notes column) carry `captured <date>`, `submitted <date>` and `followup <date>`, so `@bidder-review weekly` can report time-to-submit per platform and test these defaults against the operator's own reply rates.
 
 ## 7. Never
 

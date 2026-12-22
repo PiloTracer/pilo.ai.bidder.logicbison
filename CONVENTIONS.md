@@ -27,8 +27,8 @@
 
 ### Project memory (`.work.bidder/`)
 - `gates.md` — readiness ledger (authoritative gate state)
-- `opportunities/` — one dir per opportunity (`brief.md`, `source/`, `fit.md`, `offer/`)
-- `opportunities/tracker.md` — the stage ledger across all opportunities
+- `opportunities/` — one dir per opportunity (`opportunity.md`, `brief.md`, `source/`, `fit.md`, `offers/<offer-id>/`); labelled-text format: `concepts/opportunity-records/README.md`
+- `opportunities/tracker.md` — summary table rebuilt from the opportunity records
 - `context/HANDOFF.md` — session handoff
 - `plans/NEXT.md` — next actions
 - `plans/UNKNOWNS.md` — open questions
@@ -53,6 +53,6 @@
 ## Gate discipline
 
 - The only **global** gate is `profiles-ready`, promoted solely by `@bidder-profile audit`.
-- Opportunities advance through a **stage machine** recorded in `opportunities/tracker.md`: `captured → qualified → drafted → submitted → won | lost | passed`. Each stage has one promoting skill (see `standards/20261220-BIDDER-CONVENTIONS.md`).
+- Opportunities advance through a **stage machine** recorded in each `opportunity.md` and summarised in `opportunities/tracker.md`: `captured → qualified → drafted → submitted → won | lost | passed`. Each stage has one promoting skill (see `standards/20261220-BIDDER-CONVENTIONS.md`).
 - Gated skills read `gates.md` and the tracker in their own I0 pre-check; they do not rely on `bidder-director` having checked first.
 - A gate/stage that no longer holds is demoted, never left stale. `@bidder-review status` reconciles the ledger.

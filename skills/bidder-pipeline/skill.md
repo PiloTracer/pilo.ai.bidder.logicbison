@@ -36,6 +36,7 @@ Binding references: flow, stop points, input card, capture cards, quick screen, 
 
 - **Invoke, don't re-implement.** Each step follows the invoked skill's `skill.md` in full: its I0, steps, audits and hard rules. This file adds order, stop points and the submit sheet, nothing else.
 - **One writer per stage.** Stages are written only by their owners: `captured` by intake, `qualified`/`passed` by match `decide`, `drafted` by offer `write`. The one exception is `submitted`, recorded by `sent` on the operator's own statement (§ sent).
+- **Records first.** Stage, response and notes live in `opportunity.md`; each offer has its own record. "Tracker" below means the record plus its summary row, written as in `concepts/opportunity-records/README.md` §4. Commands take an optional `<offer-id>`; §3 there says which offer is meant without one.
 - **Stops are real.** At a stop point the run ends its turn with a Form B close. It never answers a stop point itself.
 - **Stops are recorded.** On stopping, append to the tracker Notes `stop: capture-gaps`, `stop: decide` or `stop: review-fixes` (with the date). Remove it when the stop is answered. `continue`, `status` and `today` read open stops from there and from the files on disk, never from chat memory.
 - **One report.** A run that passes several steps reports once at the end: one line per step (`step → result → file`), then the stop or the result, then the contract close. The intermediate skill reports are folded into that line list, not repeated.
@@ -56,9 +57,9 @@ The payload is anything `@bidder-intake` accepts, including organized text or a 
    - With `--follow`, a recommendation of `bid` with a score ≥70, and no veto: run `@bidder-match decide <opp-id> - bid`, record `followed recommendation (--follow)` in the tracker note, and continue.
    - Otherwise stop. `**Needs your answer:** 1. Bid, bridge-bid or pass on <opp-id>? (recommendation: <x>, score <n>)`, `**Next step:** @bidder-pipeline continue <opp-id> - <bid|bridge-bid|pass>`.
 6. **Write.** Run `@bidder-offer write <opp-id>`: the package, coherence audit, offer score with the weakest-first rewrite, and stage `drafted`.
-7. **Review (STOP 3 when fixes exist).** Run `@bidder-offer review <opp-id>`. If review proposes fixes, write them to `opportunities/<opp-id>/review-fixes.md` before stopping: clarity header, one row per fix (`F<n>` · `offer/<file>:L<n>` · current text · proposed text · reason · points recovered), and `## Next action`. Then stop with the same fixes under `**Needs your approval:**` (`F<n>` + `path:L<n>`) and `**Next step:** @bidder-pipeline continue <opp-id> - approve` (all), `- approve F1 F3` (some) or edits. The file is what `approve` refers to, because a later session can't see this chat. Band `send after the top fix`: the top fix is a proposed fix, so stop. Band `send` with no fixes: go on. A `rewrite` band never goes on: stop and say what the rewrite needs.
-8. **Submit sheet.** Write `opportunities/<opp-id>/submit.md` (§ Submit sheet).
-9. **Hand-off (STOP 4).** Report: the offer score and band, the price and its position, the cost to submit (dossier, `estimated`), and the deadline that matters (post age and T1, or the inbound reply-same-day target). Close with `**Next step:** submit on <platform> using opportunities/<opp-id>/submit.md, then @bidder-pipeline sent <opp-id>`.
+7. **Review (STOP 3 when fixes exist).** Run `@bidder-offer review <opp-id>`. If review proposes fixes, write them to `opportunities/<opp-id>/offers/<offer-id>/review-fixes.md` before stopping: clarity header, one row per fix (`F<n>` · `offers/<offer-id>/<file>:L<n>` · current text · proposed text · reason · points recovered), and `## Next action`. Then stop with the same fixes under `**Needs your approval:**` (`F<n>` + `path:L<n>`) and `**Next step:** @bidder-pipeline continue <opp-id> - approve` (all), `- approve F1 F3` (some) or edits. The file is what `approve` refers to, because a later session can't see this chat. Band `send after the top fix`: the top fix is a proposed fix, so stop. Band `send` with no fixes: go on. A `rewrite` band never goes on: stop and say what the rewrite needs.
+8. **Submit sheet.** Write `opportunities/<opp-id>/offers/<offer-id>/submit.md` (§ Submit sheet).
+9. **Hand-off (STOP 4).** Report: the offer score and band, the price and its position, the cost to submit (dossier, `estimated`), and the deadline that matters (post age and T1, or the inbound reply-same-day target). Close with `**Next step:** submit on <platform> using opportunities/<opp-id>/offers/<offer-id>/submit.md, then @bidder-pipeline sent <opp-id>`.
 
 ## continue — resume at the next step
 
@@ -125,8 +126,8 @@ Client names and handles never appear in the triage report. Use opp-ids and sign
 
 `@bidder-pipeline sent <opp-id> [- <YYYY-MM-DD>] [- <note>]`
 
-1. Require stage `drafted`. Anything else → stop with the current stage and the right command.
-2. This records the operator's own statement that they submitted on the platform. It is not an action on the platform. Write stage `submitted`, `Response` `none`, and append `submitted <date>` to the Notes (date given, else today).
+1. Require stage `drafted`. Anything else → stop with the current stage and the right command. Resolve which offer was sent; the operator's statement also selects it, unless another offer is `selected` → ask.
+2. This records the operator's own statement that they submitted on the platform. It is not an action on the platform. Set that offer's status to `sent`, write stage `submitted`, `Response` `none`, and append `submitted <date>` to the Notes (date given, else today).
 3. Report the follow-up rule for this platform from the dossier and T13: the earliest follow-up date (submitted + 2 days) and the latest (+4 days), or `no follow-up — <platform> doesn't let you message first` (dossier or T13, `estimated`), or `follow-up window <dates> — check the platform lets you message first (dossier silent)`.
 4. Close: `**Next step:** @bidder-pipeline today`.
 
@@ -138,7 +139,7 @@ Read-only: per open opportunity, the stage, the open stop point (if any) and the
 
 ## Submit sheet
 
-`opportunities/<opp-id>/submit.md`, produced by `run` step 8 (and by `continue` when it reaches step 8). It contains only package content, rearranged in the order the platform's form asks for it, so the operator pastes it top to bottom. It never adds new claims.
+`opportunities/<opp-id>/offers/<offer-id>/submit.md`, produced by `run` step 8 (and by `continue` when it reaches step 8). It contains only package content, rearranged in the order the platform's form asks for it, so the operator pastes it top to bottom. It never adds new claims.
 
 ```markdown
 # Submit sheet: <opp-id>
@@ -154,9 +155,9 @@ Needs: you submit on <platform>; nothing is sent by Bidder OS
 ## Fields, in the platform's order
 | # | Platform field | Paste from |
 |---|----------------|-----------|
-| 1 | <e.g. Upwork: bid type + amount / milestones> | `offer/pricing.md:L<n>` |
-| 2 | <cover letter> | `offer/cover-letter.md` (whole file body) |
-| 3 | <screening question 1, verbatim> | `offer/screening-answers.md:L<n>` |
+| 1 | <e.g. Upwork: bid type + amount / milestones> | `offers/<offer-id>/pricing.md:L<n>` |
+| 2 | <cover letter> | `offers/<offer-id>/cover-letter.md` (whole file body) |
+| 3 | <screening question 1, verbatim> | `offers/<offer-id>/screening-answers.md:L<n>` |
 | … | | |
 
 ## After you submit
@@ -180,7 +181,7 @@ A field the dossier doesn't name is listed as `check on the platform` rather tha
 
 - Never submit, post, message, or log in anywhere. Stop 4 is always the operator's.
 - Never answer a stop point for the operator. `--follow` applies to a `bid` with a score ≥70 and no veto, and to nothing else (not bridge-bid, not pass, not review fixes).
-- Never write `fit.md`, `offer/` or a stage another skill owns. Never write a quick-screen value as a score.
+- Never write `fit.md`, `offers/<offer-id>/` or a stage another skill owns. Never write a quick-screen value as a score.
 - Never skip a sub-skill's audit, gate or scoring step to go faster.
 - Capture values the operator reports are marked `operator-reported`. Values the post didn't show stay `unknown`, never guessed.
 - Client PII stays in the opportunity directory; reports and queues use opp-ids.

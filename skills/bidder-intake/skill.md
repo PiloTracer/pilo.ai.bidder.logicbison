@@ -54,7 +54,7 @@ If the input contains no opportunity (e.g. a resume), stop: report what was rece
    - **Other details:** labelled values that fit no field above, under `## Other details`; scores, fit opinions or suggested prices in the source are marked `source note` and never used as ours.
    - **Captured:** date and time of ingest, and the post age if shown (speed, playbook T1).
 4. **Write brief.md** per the clarity contract: Status `Draft`, Needs = missing fields the operator should fill (or `none`).
-5. **Tracker:** append row to `opportunities/tracker.md`, stage `captured`, Notes starting `captured <YYYY-MM-DD>`.
+5. **Record:** write `opportunities/<opp-id>/opportunity.md` (`concepts/opportunity-records/README.md` §2) with stage `captured`, every label present (`unknown` or `none` when empty) and `captured <YYYY-MM-DD>` in the notes block. Then add its summary row to `opportunities/tracker.md`.
 6. **Gaps:** each missing critical field → one UNKNOWNS.md entry **or** one `**Needs your answer:**` item; never both.
 
 Critical fields (missing one blocks a good match): deliverables, budget signal, timeline, platform, motion. Missing capture-card signals are not critical: they cost the fit score partial credit, and `@bidder-pipeline run` asks only for the ones that move the score.
@@ -85,4 +85,4 @@ Read-only counts per stage: captured / qualified / drafted / submitted / won / l
 - Filling budget/timeline with guesses.
 - Dropping a labelled value because no field matches it (it goes under `## Other details`).
 - Dropping screenshots without storing them in `source/`.
-- Creating briefs without a tracker row (the opportunity becomes invisible).
+- Creating briefs without a record and tracker row (the opportunity becomes invisible).

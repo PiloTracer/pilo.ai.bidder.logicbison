@@ -1,9 +1,9 @@
 # Opportunity tracker — stage ledger
 
 > Stage machine per opportunity: `captured → qualified → drafted → submitted → won | lost | passed`.
-> One writer per stage (see `standards/20261220-BIDDER-CONVENTIONS.md`); the operator may
-> record outcomes and submission dates here directly. Stale rows are demoted by
-> `@bidder-review status`, never left as-is.
+> **Summary only.** Each row is rebuilt from `<opp-id>/opportunity.md`; edit the record, not this
+> table (format: `concepts/opportunity-records/README.md`). One writer per stage (see
+> `standards/20261220-BIDDER-CONVENTIONS.md`). Stale rows are demoted by `@bidder-review status`.
 
 | Opp id | Platform | Motion | Stage | Response | Profile | Bid mode | Budget signal | Score | Next action | Notes |
 |--------|----------|--------|-------|----------|---------|----------|---------------|-------|-------------|-------|

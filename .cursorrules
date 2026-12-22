@@ -262,7 +262,7 @@ Before claiming completion:
 2. Evidence paths cited in profiles, fit sheets, and offers resolve to real files (in `examples/`, illustrative paths are explicitly marked as such).
 3. Pricing arithmetic closes: every offered price sits inside the profile's pricing-posture band and honors the rate floor — never derived from the client's budget ceiling.
 4. Fit-score weights sum to 100% (Capability 35 · Evidence 20 · Budget/timeline 20 · Competition 15 · Client quality 10) and the weighted sum matches the stated total.
-5. Tracker stages reconcile with files on disk (`qualified` ⇒ `fit.md` exists; `drafted` ⇒ `offer/` exists; stale rows demoted).
+5. Tracker stages reconcile with files on disk (`qualified` ⇒ `fit.md` exists; `drafted` ⇒ an `offers/<offer-id>/` package exists; stale rows demoted).
 6. Consequential decisions are recorded in `.work.bidder/reports/` — dated files, never rewritten.
 7. Report the actual analysis — not assumed conclusions. A check that could not be run is **not run**, never a pass.
 
@@ -295,7 +295,7 @@ Scope discipline: only produce deliverables directly related to the current requ
 ├── README.md · START_HERE.md · CONVENTIONS.md · CHANGELOG.md · DOCS_TECH_STACK.md
 ├── skills/                       (11 bidder-* skills + SKILL_DEPENDENCIES.md)
 ├── standards/                    (binding standards)
-├── concepts/                     (profile-model, platform-adaptation, opportunity-fit, opportunity-flow, winning-playbook)
+├── concepts/                     (profile-model, platform-adaptation, opportunity-fit, opportunity-flow, opportunity-records, winning-playbook)
 ├── templates/                    (bootstrap.sh, work/ + profiles/ skeletons, cursorrules template)
 ├── examples/                     (fabricated reference artifacts — not memory)
 ├── scripts/                      (framework-verify.sh + Agent OS gate wrappers: touch-scope-verify.sh, blast-radius-check.sh)

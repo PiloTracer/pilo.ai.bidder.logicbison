@@ -26,7 +26,7 @@ Honors the **operator handoff contract** (`skills/SKILL_DEPENDENCIES.md`) and th
 
 ## weekly
 
-1. **Reconcile the ledger:** for each row, verify evidence matches the stage (a `drafted` row needs an `offer/` package; a `submitted` row needs a date note; a `won/lost` row needs an outcome note). Demote stages whose evidence vanished.
+1. **Reconcile the ledger:** rebuild each tracker row from its `opportunity.md` (the record wins, `concepts/opportunity-records/README.md` §4) and report differences. Then verify evidence matches the stage (a `drafted` row needs an offer package in `offers/`; a `submitted` row needs a date note; a `won/lost` row needs an outcome note). Demote stages whose evidence vanished.
 2. **Stats:** offers sent this week, win/loss/pending, pass count, bridge-bid count, and the **funnel** per platform from the tracker `Response` column — reply rate, interview rate, close rate (`concepts/winning-playbook/README.md` §1). State sample sizes; below ~5 submitted offers on a platform, call the rate noise. **Speed:** median capture → submit time per platform from the tracker Notes (`captured <date>` · `submitted <date>`), with reply rate split by same-day vs later submission. These dates are recorded by `@bidder-pipeline` and `@bidder-intake`; rows without both dates are counted as `unknown`, never estimated. Targets: `concepts/opportunity-flow/README.md` §6.
 3. **Lessons:** for each outcome, one line — what worked, what didn't, which profile/bridge was involved.
 4. **Profile feedback:** suggestions for `@bidder-profile update` (e.g. "bridge pattern A won 2/2 — add to voice/proof points"; "passed on budget floor 3× — raise floor"). Suggestions are advisory; the operator approves via the contract close.
@@ -47,7 +47,7 @@ Honors the **operator handoff contract** (`skills/SKILL_DEPENDENCIES.md`) and th
 
 Reconcile, then report. This is the mode the standards name as the reconciler (`standards/20261220-BIDDER-CONVENTIONS.md` § Lifecycle), so it is **not** read-only:
 
-1. Demote any tracker stage whose evidence is missing (`qualified` without `fit.md` → `captured`; `drafted` without `offer/` → `qualified`) and any `profiles-ready` PASS whose cited profile no longer exists. Each demotion is one line in the report with the evidence path checked.
+1. Demote any tracker stage whose evidence is missing (`qualified` without `fit.md` → `captured`; `drafted` without any package in `offers/` → `qualified`) and any `profiles-ready` PASS whose cited profile no longer exists. Each demotion is one line in the report with the evidence path checked.
 2. Report: gate ledger (PASS/NOT MET per gate), tracker stage counts, stale drafts (>14 days in `drafted` without submission note), profiles with `stale` audit state, platform profiles whose Sync is `stale` (recomputed against the core profile's Certified date and written back to `profiles/platforms/README.md`), presence rows that are `drafted` but not `live`.
 3. No report file is written; demotions are the only writes.
 

@@ -10,10 +10,11 @@ Bidder OS has one **global gate** and one **per-opportunity stage machine**.
 GLOBAL GATE:  profiles-ready            (recorded in .work.bidder/gates.md)
 
 OPPORTUNITY:  captured → qualified → drafted → submitted → won | lost | passed
-              (recorded in .work.bidder/opportunities/tracker.md)
+              (recorded in .work.bidder/opportunities/<opp-id>/opportunity.md,
+               summarised in opportunities/tracker.md)
 ```
 
-A gate/stage counts as reached only when its `**Status:**` (or tracker stage cell) carries the exact token; trailing commentary is fine, `NOT MET`, `Draft`, or an empty cell are not.
+A gate/stage counts as reached only when its `**Status:**` (or record `Stage` label) carries the exact token; trailing commentary is fine, `NOT MET`, `Draft`, or an empty cell are not.
 
 **One writer per gate/stage.** This is binding: a second writer makes the ledger unverifiable.
 
@@ -23,11 +24,11 @@ A gate/stage counts as reached only when its `**Status:**` (or tracker stage cel
 | platform profile `drafted` (per platform × core profile; `profiles/platforms/README.md`) | `@bidder-presence write\|sync` | `profiles/platforms/<platform>/<profile-id>/` passes the audit in `20261220-PLATFORM-PROFILE-STANDARD.md` |
 | platform profile `live` | `@bidder-presence live` (operator-stated) | public URL recorded |
 | platform profile sync `current`/`stale` | recomputed by `@bidder-review status` / `@bidder-presence status`; `@bidder-presence sync` restores `current` | `Source audit` equals the core profile's Certified date |
-| `captured` | `@bidder-intake ingest` | `brief.md` + `source/` exist |
+| `captured` | `@bidder-intake ingest` | `opportunity.md` + `brief.md` + `source/` exist |
 | `qualified` | `@bidder-match decide - bid\|bridge-bid` | `fit.md` exists; bridge-bid needs ≥1 honest bridge |
-| `drafted` | `@bidder-offer write\|revise` | `offer/` package passes the coherence audit |
-| `submitted` | operator (tracker note or stated to `@bidder-review`) | tracker row with submission date |
-| `won`/`lost`/`passed` | operator, reconciled by `@bidder-review weekly` | outcome note in tracker row |
+| `drafted` | `@bidder-offer write\|revise` | an `offers/<offer-id>/` package passes the coherence audit |
+| `submitted` | operator (record edit, `@bidder-pipeline sent`, or stated to `@bidder-review`) | record notes with submission date |
+| `won`/`lost`/`passed` | operator, reconciled by `@bidder-review weekly` | outcome reason in the record |
 
 **Demotion is mandatory.** A state whose evidence no longer holds is set back — `@bidder-profile audit` demotes `profiles-ready`; `@bidder-review status` reconciles both ledgers. A stale PASS is worse than no gate.
 
@@ -36,8 +37,8 @@ A gate/stage counts as reached only when its `**Status:**` (or tracker stage cel
 | Type | Pattern | Location |
 |------|---------|----------|
 | Core profiles (personal / business) | `PROFILE.md` (+ `evidence/`); index `README.md` | `<project>/profiles/<profile-id>/` — project root, not `.work.bidder/` |
-| Opportunity briefs | `brief.md`, `fit.md`, `offer/` | `.work.bidder/opportunities/<opp-id>/` |
-| Stage ledger | `tracker.md` | `.work.bidder/opportunities/` |
+| Opportunity record and files | `opportunity.md`, `brief.md`, `fit.md`, `offers/<offer-id>/` (format: `concepts/opportunity-records/README.md`) | `.work.bidder/opportunities/<opp-id>/` |
+| Stage summary | `tracker.md` | `.work.bidder/opportunities/` |
 | Platform profiles + their index | `README.md`; `<platform>/<profile-id>/` (`PLATFORM_PROFILE.md`, `profile-copy.md`, `listings.md`, `setup-checklist.md`, `operating-guide.md`, `claims-map.md`) | `<project>/profiles/platforms/` |
 | Gate ledger | `gates.md` | `.work.bidder/` |
 | Handoff | `HANDOFF.md` | `.work.bidder/context/` |

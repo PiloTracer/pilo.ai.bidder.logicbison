@@ -61,7 +61,7 @@ Also require `opportunities/<opp-id>/brief.md`; missing → redirect to `@bidder
 
 `@bidder-match decide <opp-id> - <bid|pass|bridge-bid>`
 
-- **bid / bridge-bid** → stage `qualified` in tracker.md; record chosen profile + mode; bridge-bid requires ≥1 honest bridge in fit.md (else BLOCKED with the reason).
+- **bid / bridge-bid** → stage `qualified` in `opportunity.md`, then the tracker row (`concepts/opportunity-records/README.md` §4); record chosen profile + mode; bridge-bid requires ≥1 honest bridge in fit.md (else BLOCKED with the reason).
 - **pass** → stage `passed`; record the reason (below-floor budget, out-of-domain, client quality, capacity) so `@bidder-review monthly` can audit it later.
 - Operator override is allowed: `decide ... - bid` when the rubric says pass is fine — record the override in the tracker note. The rubric advises; the operator decides.
 

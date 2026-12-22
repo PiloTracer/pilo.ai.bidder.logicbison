@@ -1,23 +1,23 @@
 {
   "ref": "",
   "updated": "2026-12-21",
-  "goal": "Operator-requested platform expertise refresh: verify the six existing marketplace integrations, their Costa Rican payout routes, reliability and work demand; correct guidance and improve platform selection/setup. Fix the session skill alias collision. Added 2026-12-21: opportunity skills read organized (labelled) text input.",
+  "goal": "Owner request 2026-12-21: labelled-text opportunity records and several offers per opportunity, shared with the Bidder App",
   "allowed_paths": [
+    ".cursorrules",
     "CHANGELOG.md",
-    "concepts/platform-adaptation/README.md",
-    "skills/bidder-presence/skill.md",
-    "skills/bidder-session/skill.md",
+    "CONVENTIONS.md",
+    "START_HERE.md",
+    "concepts/README.md",
     "concepts/opportunity-flow/README.md",
-    "examples/scenarios/setup-malt-business.md",
-    "skills/bidder-intake/skill.md",
-    "skills/bidder-pipeline/skill.md",
-    "skills/bidder-director/skill.md",
-    "examples/INDEX.md",
-    "examples/opportunities/opp-EXAMPLE-organized-text.md"
+    "scripts/framework-verify.sh",
+    "standards/20261220-BIDDER-CONVENTIONS.md",
+    "standards/20261220-OFFER-STANDARD.md"
   ],
   "allowed_patterns": [
     ".work/**",
-    "concepts/platform-adaptation/platforms/**",
-    "examples/platforms/**"
+    "concepts/opportunity-records/**",
+    "skills/**",
+    "templates/**",
+    "examples/**"
   ]
 }

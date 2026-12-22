@@ -32,7 +32,7 @@ Honors the **operator handoff contract** (`skills/SKILL_DEPENDENCIES.md`) and th
 ## I0 — Gate pre-check
 
 1. `.work.bidder/gates.md`: `profiles-ready` must be `PASS`.
-2. `opportunities/tracker.md`: stage must be `qualified` or later for `write`; `review`/`revise` require an existing `offer/` package; `followup`/`interview` require stage `submitted` (or `drafted` for `interview` on `inbound` opportunities, where the call often comes before the quote).
+2. `opportunities/<opp-id>/opportunity.md`: stage must be `qualified` or later for `write`; `review`/`revise` require an existing offer package; `followup`/`interview` require stage `submitted` (or `drafted` for `interview` on `inbound` opportunities, where the call often comes before the quote).
 
 Either missing → stop:
 
@@ -42,6 +42,8 @@ BLOCKED (prerequisite): <profiles-ready | opportunity qualified> not confirmed
   Current state: <what was found>
   To proceed: <command>
 ```
+
+**Which offer:** an opportunity can hold several offers. `{OFFER}` is `opportunities/<opp-id>/offers/<offer-id>/`; `concepts/opportunity-records/README.md` §3 says which one a command means. Every mode takes an optional `<offer-id>` after `<opp-id>`; `write <opp-id> new - <name>` adds a scenario. A `sent` offer is frozen: changes go into a new offer based on it.
 
 Load: brief.md, fit.md (chosen profile + bid mode + bridges), the chosen core profile `profiles/<id>/PROFILE.md` (capabilities, proof points, pricing posture, voice), its platform profile `profiles/platforms/<platform>/<id>/` when one exists (the offer must stay consistent with the public headline, rate and portfolio the client will open), `.work.bidder/reference/PLATFORM_NOTES.md` if present, the newest `profiles/platforms/<platform>/<id>/research/` file if any (price band, keywords), and `.work.bidder/reference/OFFER_PATTERNS.md` (`adopted` patterns for this platform and motion).
 
@@ -67,7 +69,7 @@ Every motion keeps the full internal package (`deliverables.md` scope shield, `q
 
 ### 2. Build the package
 
-All files under `opportunities/<opp-id>/offer/`:
+All files under `{OFFER}`, starting with the record `offer.md` (`concepts/opportunity-records/README.md` §3, status `in-progress`):
 
 | File | Content |
 |------|---------|
@@ -113,11 +115,12 @@ Any fail → fix and re-run; a third fail on the same check stops with the findi
 
 ### 6. Offer score and weakest-first rewrite
 
-Grade the package per `standards/20261220-OFFER-STANDARD.md` § Offer score: O1–O8 with points and a reason citing `offer/<file>:L<n>`, the arithmetic, the band. Rewrite the dimension with the most points recoverable, re-run the coherence audit, re-score once. Write the final score table to the top of `claims-map.md` under `## Offer score` (draft → final). A score in the `rewrite` band is never presented as ready to send.
+Grade the package per `standards/20261220-OFFER-STANDARD.md` § Offer score: O1–O8 with points and a reason citing `offers/<offer-id>/<file>:L<n>`, the arithmetic, the band. Rewrite the dimension with the most points recoverable, re-run the coherence audit, re-score once. Write the final score table to the top of `claims-map.md` under `## Offer score` (draft → final). A score in the `rewrite` band is never presented as ready to send.
 
 ### 7. File & report
 
-- Tracker stage → `drafted`.
+- `offer.md`: status → `in-review`, with price and offer score. `final`, `selected` and `discarded` are the operator's.
+- `opportunity.md` stage → `drafted`, then the tracker row. A stage already past `drafted` stays.
 - Report per contract: what was generated (paths), audit result, offer score (draft → final) and band, price position, and the immediate next action (`@bidder-offer review <opp-id>` or submit).
 
 ## review — Pre-send checklist
@@ -126,7 +129,7 @@ Re-run the § coherence audit on the existing package; report `[PASS]/[FAIL]` pe
 
 ## revise — Update after feedback
 
-Input: client/operator feedback text. Apply changes to the package; re-run the coherence audit (feedback can break coherence — e.g. a client asks for something out of scope or below floor; surface it, don't silently comply). The stage does not move: a `drafted` row stays `drafted`, and a `submitted` row (the client came back after submission) stays `submitted`.
+Input: client/operator feedback text. Apply changes to the package; re-run the coherence audit (feedback can break coherence — e.g. a client asks for something out of scope or below floor; surface it, don't silently comply). For a `sent` offer, write the revision as a new offer (`Based on:` the sent one) and leave the sent files unchanged. The stage does not move: a `drafted` row stays `drafted`, and a `submitted` row (the client came back after submission) stays `submitted`.
 
 ## followup — one follow-up after submission
 
@@ -134,16 +137,16 @@ Input: client/operator feedback text. Apply changes to the package; re-run the c
 
 1. Check the dossier: if the platform doesn't let a freelancer message the client before the client responds, stop and say so — never suggest a workaround.
 2. Check the tracker: if a follow-up was already sent with no reply, stop — one unanswered follow-up is the limit (playbook T13).
-3. Write `offer/followup.md`: ≤60 words, adds one new useful thing (an answer to the scoping question, a relevant detail, a small insight), no guilt or urgency. Voice pass + AI-artifact scan.
-4. Report; the operator sends it and notes `followup <date>` in the tracker row.
+3. Write `{OFFER}followup.md`: ≤60 words, adds one new useful thing (an answer to the scoping question, a relevant detail, a small insight), no guilt or urgency. Voice pass + AI-artifact scan.
+4. Report; the operator sends it and notes `followup <date>` in the record's notes block.
 
 ## interview — call prep and confirmation
 
 `@bidder-offer interview <opp-id> [- <client's message or call notes>]`
 
-- **Before the call** → `offer/call-prep.md`: agenda (≤5 lines), the 3 scope questions that matter, risks seen in the brief, the proof point to show, price options from `pricing.md` (core / recommended / extended), the walk-away line (floor, scope items that can't be cut), and how to close (next step + timeline). Playbook T15, T17.
-- **After the call** (notes given) → `offer/scope-confirmation.md`: short message restating scope, acceptance criteria, milestones, price, start date — for the operator to send before the contract (T16). Anything agreed that breaks the floor or adds unpriced scope is surfaced under `**Needs your approval:**`, never silently accepted.
-- Operator sets the tracker `Response` cell to `interview`.
+- **Before the call** → `{OFFER}call-prep.md`: agenda (≤5 lines), the 3 scope questions that matter, risks seen in the brief, the proof point to show, price options from `pricing.md` (core / recommended / extended), the walk-away line (floor, scope items that can't be cut), and how to close (next step + timeline). Playbook T15, T17.
+- **After the call** (notes given) → `{OFFER}scope-confirmation.md`: short message restating scope, acceptance criteria, milestones, price, start date — for the operator to send before the contract (T16). Anything agreed that breaks the floor or adds unpriced scope is surfaced under `**Needs your approval:**`, never silently accepted.
+- Operator sets the record's `Response` to `interview`.
 
 ## status
 

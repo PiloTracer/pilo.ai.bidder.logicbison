@@ -69,7 +69,7 @@ if [ -f "$ROOT/skills/bidder-session/skill.md" ]; then ROLE=source; else ROLE=ta
 | `.work.bidder/gates.md` | Gate ledger (profiles-ready state) |
 | `profiles/README.md` | Core profile index — project root (id, kind, audit state, last audit) |
 | `profiles/platforms/README.md` | Platform profile index — project root (platform × profile, state, sync) |
-| `.work.bidder/opportunities/tracker.md` | Opportunity stage ledger + brief summary |
+| `.work.bidder/opportunities/tracker.md` | Summary of every opportunity record (`opportunities/<opp-id>/opportunity.md`) |
 
 Missing skeleton → redirect: `To proceed: @bidder-bootstrap init`.
 

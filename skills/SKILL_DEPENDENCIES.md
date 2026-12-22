@@ -22,7 +22,7 @@ bidder-presence plan/write/research/sync/review requires profiles-ready (setup/l
        ▼
 bidder-intake ingest           ungated — capture can happen before profiles exist
        │
-       │  Produces: opportunities/<opp-id>/brief.md · stage: captured
+       │  Produces: opportunities/<opp-id>/opportunity.md + brief.md · stage: captured
        ▼
 bidder-match score/decide      requires profiles-ready
        │
@@ -30,9 +30,9 @@ bidder-match score/decide      requires profiles-ready
        ▼
 bidder-offer write             requires profiles-ready + stage ≥ qualified
        │
-       │  Produces: offer/ package · stage: drafted
+       │  Produces: offers/<offer-id>/ package · stage: drafted
        ▼
-operator submits               stage: submitted (logged in tracker.md, or via @bidder-pipeline sent)
+operator submits               stage: submitted (logged in opportunity.md, or via @bidder-pipeline sent)
        │
        ▼
 bidder-review weekly/monthly   requires ≥1 tracked row beyond captured
@@ -56,7 +56,7 @@ A gate counts as met only when its `**Status:**` value starts with the word `PAS
 
 ## Opportunity stage machine
 
-Recorded per opportunity in `.work.bidder/opportunities/tracker.md`:
+Recorded in each `.work.bidder/opportunities/<opp-id>/opportunity.md` and summarised in `opportunities/tracker.md` (format and write order: `concepts/opportunity-records/README.md`):
 
 ```text
 captured → qualified → drafted → submitted → won | lost | passed
@@ -64,13 +64,13 @@ captured → qualified → drafted → submitted → won | lost | passed
 
 | Stage | Promoted by (only writer) | Evidence |
 |-------|---------------------------|----------|
-| `captured` | `@bidder-intake ingest` | `opportunities/<opp-id>/brief.md` exists with source material in `source/` |
+| `captured` | `@bidder-intake ingest` | `opportunity.md` and `brief.md` exist with source material in `source/` |
 | `qualified` | `@bidder-match decide - bid` (or `bridge-bid`) | `fit.md` exists with a fit score and, for bridge-bid, at least one honest bridge |
-| `drafted` | `@bidder-offer write` (or `revise`) | `offer/` package exists and passes the offer-standard coherence audit |
-| `submitted` | operator (tracker edit, stated to `@bidder-review`, or `@bidder-pipeline sent` — which records the operator's own statement, never a platform action) | tracker row notes submission date/platform (`submitted <date>`) |
-| `won` / `lost` / `passed` | operator, reconciled by `@bidder-review weekly` | outcome note in tracker row |
+| `drafted` | `@bidder-offer write` (or `revise`) | at least one `offers/<offer-id>/` package passes the offer-standard coherence audit |
+| `submitted` | operator (record edit, stated to `@bidder-review`, or `@bidder-pipeline sent` — which records the operator's own statement, never a platform action) | record notes hold the submission date/platform (`submitted <date>`) |
+| `won` / `lost` / `passed` | operator, reconciled by `@bidder-review weekly` | outcome reason in the record |
 
-The operator may edit the tracker directly; skills reconcile rather than overwrite. A stale stage is demoted by `@bidder-review status`, never left as-is.
+The operator, or an app acting for them, may edit the records directly; skills reconcile rather than overwrite. `tracker.md` is rebuilt from the records. A stale stage is demoted by `@bidder-review status`, never left as-is.
 
 ## Two-layer enforcement
 
@@ -79,7 +79,7 @@ Every gated skill self-verifies the ledger in its own I0 pre-check, and `bidder-
 | Skill | Gate its I0 enforces | Ungated modes |
 |-------|---------------------|---------------|
 | `bidder-match` | `profiles-ready` (score/decide) | `status` |
-| `bidder-offer` | `profiles-ready` + stage ≥ `qualified` (write); an existing `offer/` package (review/revise); stage `submitted` for followup/interview (`drafted` allowed for interview on `inbound`) | `status` |
+| `bidder-offer` | `profiles-ready` + stage ≥ `qualified` (write); an existing `offers/<offer-id>/` package (review/revise); stage `submitted` for followup/interview (`drafted` allowed for interview on `inbound`) | `status` |
 | `bidder-review` | ≥1 tracker row beyond `captured` (weekly/monthly) | `status` |
 | `bidder-presence` | `profiles-ready` (plan/write/research/sync/review) | `setup`, `live`, `status` |
 | `bidder-intake` | — | all |

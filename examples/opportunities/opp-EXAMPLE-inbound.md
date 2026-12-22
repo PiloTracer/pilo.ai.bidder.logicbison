@@ -2,7 +2,7 @@
 Status: In review (2026-12-20)
 Needs: operator approval, then manual sending on each platform
 
-> Reference example — fabricated but plausible; built from `examples/profiles/profile-EXAMPLE.md`. Shows the `inbound` motion of `skills/bidder-offer/skill.md` § write: a short client-facing reply plus the quote in the platform's structure, with price position and offer score. In a real project each is a package under `opportunities/<opp-id>/offer/`; only the client-facing text, `pricing.md` and the score are shown here. Client names are fictional. Do not copy into a project.
+> Reference example — fabricated but plausible; built from `examples/profiles/profile-EXAMPLE.md`. Shows the `inbound` motion of `skills/bidder-offer/skill.md` § write: a short client-facing reply plus the quote in the platform's structure, with price position and offer score. In a real project each is a package under `opportunities/<opp-id>/offers/<offer-id>/`; only the client-facing text, `pricing.md` and the score are shown here. Client names are fictional. Do not copy into a project.
 
 ## A. Upwork invite — `upwork-20261220-wms-webhooks`
 

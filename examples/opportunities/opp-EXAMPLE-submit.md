@@ -2,7 +2,7 @@
 Status: In review (2026-12-20) — offer score 98/100 (`send`)
 Needs: you submit on Upwork; nothing is sent by Bidder OS
 
-> Reference example — fabricated but plausible. This is the shape of `opportunities/<opp-id>/submit.md` produced by `@bidder-pipeline run` (step 8), built from `opp-EXAMPLE-offer.md`. In a real project the "Paste from" column cites `offer/<file>:L<n>`; here it names the sections of the example file. Do not copy into `.work.bidder/`.
+> Reference example — fabricated but plausible. This is the shape of `opportunities/<opp-id>/offers/<offer-id>/submit.md` produced by `@bidder-pipeline run` (step 8), built from `opp-EXAMPLE-offer.md`. In a real project the "Paste from" column cites `offers/<offer-id>/<file>:L<n>`; here it names the sections of the example file. Do not copy into `.work.bidder/`.
 
 ## Before you submit
 

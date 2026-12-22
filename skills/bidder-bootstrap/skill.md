@@ -62,7 +62,7 @@ profiles/                       (project root — the operator's identity)
 ├── gates.md
 ├── context/HANDOFF.md
 ├── plans/NEXT.md · plans/UNKNOWNS.md
-├── opportunities/tracker.md    (stage ledger)
+├── opportunities/tracker.md    (summary of opportunity records)
 ├── reference/PLATFORM_NOTES.md
 ├── reference/OFFER_PATTERNS.md
 ├── research/research_index.md

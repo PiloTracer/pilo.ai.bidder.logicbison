@@ -32,6 +32,8 @@ if [[ "${1:-}" == "--self-test" ]]; then
   sed -i 's/^## Offer score (binding)/## Score/' "$tmp/fw/standards/20261220-OFFER-STANDARD.md"
   sed -i 's/^## Must not/## Avoid/' "$tmp/fw/examples/scenarios/offer-listing-change.md"
   sed -i '/OFFER_PATTERNS\.md\.template/d' "$tmp/fw/templates/bootstrap.sh"
+  sed -i 's/opportunity-records/records/g' "$tmp/fw/skills/bidder-offer/skill.md"
+  sed -i 's#offers/<offer-id>/#offer/#g' "$tmp/fw/standards/20261220-OFFER-STANDARD.md"
   if bash "$tmp/fw/scripts/framework-verify.sh" >"$tmp/broken.out" 2>&1; then
     echo "self-test: planted defects were NOT caught"; echo "RESULT: FAIL"; exit 1
   fi
@@ -48,7 +50,9 @@ if [[ "${1:-}" == "--self-test" ]]; then
               'bidder-presence missing mode: setup' \
               'offer standard missing: ## Offer score (binding)' \
               'offer-listing-change.md missing section: ## Must not' \
-              'bootstrap.sh does not scaffold reference/OFFER_PATTERNS.md'; do
+              'bootstrap.sh does not scaffold reference/OFFER_PATTERNS.md' \
+              'bidder-offer does not reference opportunity-records' \
+              'old single-offer path: standards/20261220-OFFER-STANDARD.md'; do
     if grep -qF "$want" "$tmp/broken.out"; then echo "  caught: $want"; else echo "  MISSED: $want"; missed=1; fi
   done
   if [[ "$missed" -ne 0 ]]; then echo "RESULT: FAIL"; exit 1; fi
@@ -127,7 +131,7 @@ for f in standards/20261220-BIDDER-CONVENTIONS.md standards/20261220-OFFER-STAND
 done
 
 # 8. Concepts: registry + five concept docs
-for f in concepts/README.md concepts/profile-model/README.md concepts/platform-adaptation/README.md concepts/opportunity-fit/README.md concepts/winning-playbook/README.md concepts/opportunity-flow/README.md; do
+for f in concepts/README.md concepts/profile-model/README.md concepts/platform-adaptation/README.md concepts/opportunity-fit/README.md concepts/winning-playbook/README.md concepts/opportunity-flow/README.md concepts/opportunity-records/README.md; do
   if [[ -f "$f" ]]; then ok "$f exists"; else die "missing concept doc: $f"; fi
 done
 
@@ -288,6 +292,17 @@ for f in examples/scenarios/*.md; do
   done
 done
 if [[ "$n_setup" -ge 3 && "$n_offer" -ge 3 ]]; then ok "scenario fixtures: $n_setup setup, $n_offer offer"; else die "scenario fixtures: need >=3 setup and >=3 offer (have $n_setup, $n_offer)"; fi
+
+# 23. Opportunity records: one format, used by every pipeline skill; no old single-offer path
+rec=concepts/opportunity-records/README.md
+for needle in 'bidder:record opportunity v1' 'bidder:record offer v1' '**Stage:**' '**Board:**' '**Status:**' '**Updated by:**' 'bidder:begin notes' 'bidder:end notes'; do
+  if grep -qF -- "$needle" "$rec" 2>/dev/null; then ok "record format has: $needle"; else die "record format missing: $needle"; fi
+done
+for id in bidder-intake bidder-match bidder-offer bidder-pipeline bidder-review; do
+  if grep -qF 'opportunity-records' "skills/$id/skill.md"; then ok "$id follows opportunity-records"; else die "$id does not reference opportunity-records"; fi
+done
+hits="$(grep -rnE '(`|<opp-id>/)offer/' skills standards templates concepts CONVENTIONS.md START_HERE.md README.md | grep -v '^concepts/opportunity-records/' || true)"
+if [[ -n "$hits" ]]; then die "old single-offer path: ${hits%%$'\n'*}"; else ok "no old single-offer paths"; fi
 
 if [[ "$errors" -gt 0 ]]; then
   echo "RESULT: FAIL ($errors error(s))"
