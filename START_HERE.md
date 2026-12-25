@@ -105,7 +105,7 @@ open each live operating-guide.md          2. sourcing — saved searches / aler
 | Which gates have I passed? | Read `.work.bidder/gates.md`, or run `@bidder-review status` to reconcile it |
 | One-paragraph status (no writes) | `@bidder-session status` |
 | Free-text request / don't know skill | `@bidder-director - <describe what you want>` |
-| Is the app's database connected? | `bin/bidder-data check`, when the project has it (`concepts/opportunity-store/README.md`) |
+| Is the app's database connected? | the MCP tool `bidder_status`, when the project has the Bidder MCP (`concepts/opportunity-store/README.md`) |
 | What opportunities are in flight? | Read `.work.bidder/opportunities/tracker.md` |
 | Which profiles exist and are certified? | `@bidder-profile list` |
 

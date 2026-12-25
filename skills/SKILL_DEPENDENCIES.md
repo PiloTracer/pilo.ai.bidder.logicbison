@@ -46,6 +46,10 @@ bidder-review weekly/monthly   requires ≥1 tracked row beyond captured
 
 `bidder-pipeline` has no gate of its own: it orchestrates intake → match → offer, and each step runs the invoked skill's I0 unchanged. Without `profiles-ready`, a run still captures the job and then stops with the BLOCKED report. Its `today` and `status` modes are read-only.
 
+## Data access
+
+Skills that read or write opportunities reach a companion app only through the Bidder MCP (`concepts/opportunity-store/README.md`). It changes no gate: a stage or `profiles-ready` is promoted by the same skill as before.
+
 ## Global gate ledger
 
 | Gate | Ledger location | Promoted by (only writer) | Evidence required |

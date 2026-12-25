@@ -34,6 +34,9 @@ if [[ "${1:-}" == "--self-test" ]]; then
   sed -i '/OFFER_PATTERNS\.md\.template/d' "$tmp/fw/templates/bootstrap.sh"
   sed -i 's/opportunity-records/records/g' "$tmp/fw/skills/bidder-offer/skill.md"
   sed -i 's#offers/<offer-id>/#offer/#g' "$tmp/fw/standards/20261220-OFFER-STANDARD.md"
+  sed -i '/^| `restore_files` |/d' "$tmp/fw/concepts/opportunity-store/README.md"
+  sed -i 's/`bidder_status`/`bin\/bidder-data check`/' "$tmp/fw/skills/bidder-session/skill.md"
+  sed -i 's/mcp-register\.py/register.py/g' "$tmp/fw/skills/bidder-deploy-basic/skill.md"
   if bash "$tmp/fw/scripts/framework-verify.sh" >"$tmp/broken.out" 2>&1; then
     echo "self-test: planted defects were NOT caught"; echo "RESULT: FAIL"; exit 1
   fi
@@ -52,7 +55,11 @@ if [[ "${1:-}" == "--self-test" ]]; then
               'offer-listing-change.md missing section: ## Must not' \
               'bootstrap.sh does not scaffold reference/OFFER_PATTERNS.md' \
               'bidder-offer does not reference opportunity-records' \
-              'old single-offer path: standards/20261220-OFFER-STANDARD.md'; do
+              'old single-offer path: standards/20261220-OFFER-STANDARD.md' \
+              'Bidder MCP tests failed' \
+              'bidder-session does not start with bidder_status' \
+              'old terminal bridge in skills/bidder-session/skill.md' \
+              'bidder-deploy-basic does not register the Bidder MCP'; do
     if grep -qF "$want" "$tmp/broken.out"; then echo "  caught: $want"; else echo "  MISSED: $want"; missed=1; fi
   done
   if [[ "$missed" -ne 0 ]]; then echo "RESULT: FAIL"; exit 1; fi
@@ -303,6 +310,15 @@ for id in bidder-intake bidder-match bidder-offer bidder-pipeline bidder-review;
 done
 hits="$(grep -rnE '(`|<opp-id>/)offer/' skills standards templates concepts CONVENTIONS.md START_HERE.md README.md | grep -v '^concepts/opportunity-records/' || true)"
 if [[ -n "$hits" ]]; then die "old single-offer path: ${hits%%$'\n'*}"; else ok "no old single-offer paths"; fi
+
+# 24. Bidder MCP: server and registration work, the contract names every tool, and the skills use it
+if out="$(PYTHONDONTWRITEBYTECODE=1 python3 mcp/test_bidder_mcp.py 2>&1)"; then ok "Bidder MCP tests"; else printf '%s\n' "$out" | tail -n 20; die "Bidder MCP tests failed"; fi
+for id in bidder-session bidder-intake bidder-match bidder-offer bidder-pipeline bidder-review; do
+  if grep -qF 'Call `bidder_status`' "skills/$id/skill.md"; then ok "$id starts with bidder_status"; else die "$id does not start with bidder_status"; fi
+done
+hits="$(grep -rnE 'bidder-data`? ?(check|list|sync|context|show|restore)' skills standards templates concepts CONVENTIONS.md START_HERE.md README.md || true)"
+if [[ -n "$hits" ]]; then die "old terminal bridge in ${hits%%$'\n'*}"; else ok "no old terminal bridge"; fi
+if grep -qF 'scripts/mcp-register.py' skills/bidder-deploy-basic/skill.md; then ok "bidder-deploy-basic registers the Bidder MCP"; else die "bidder-deploy-basic does not register the Bidder MCP"; fi
 
 if [[ "$errors" -gt 0 ]]; then
   echo "RESULT: FAIL ($errors error(s))"

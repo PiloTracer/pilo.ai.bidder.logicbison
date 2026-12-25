@@ -23,14 +23,9 @@ Rubric source (binding): `concepts/opportunity-fit/README.md`.
 
 ## I0 — Load and gate pre-check
 
-**Step 0 — load the data. Do this first, before opening any opportunity file.** If the project root has `bin/bidder-data`, the opportunity may also live in an app's database, and the files alone can be out of date or incomplete:
+**Step 0 — load the data. Do this first, before opening any opportunity file.** If the project has the Bidder MCP (a `bidder` entry in `.mcp.json` or `opencode.json`), the opportunity may also live in an app's database, and the files alone can be out of date or incomplete. Call `bidder_status`; with mode `database`, then call `get_opportunity`.
 
-```bash
-bin/bidder-data check
-bin/bidder-data context <opp-id>    # when check says "Mode: database"
-```
-
-Use what only the database holds: team comments, the workspace's platform fee (it replaces the dossier's fee in every floor test), earlier AI results and findings, links, private marks. After writing, run `bin/bidder-data sync <opp-id>` and report any open problem. Rules for every mode and problem: `concepts/opportunity-store/README.md`. No `bin/bidder-data` → work on the files. An app that runs this skill itself has already loaded everything and skips this step. Otherwise every report starts with `Data: database` or `Data: files` (or `stopped` / `unknown` with the reason).
+Use what only the database holds: team comments, the workspace's platform fee (it replaces the dossier's fee in every floor test), earlier AI results and findings, links, private marks. After writing, call `sync` with the id and report any open problem. Rules for every mode, tool and error: `concepts/opportunity-store/README.md`. No `bidder` entry → work on the files. An app that runs this skill itself has already loaded everything and skips this step. Otherwise every report starts with `Data: database` or `Data: files` (or `stopped` / `unknown` with the reason).
 
 Read `.work.bidder/gates.md`. `profiles-ready` counts as met only when its `**Status:**` starts with `PASS`.
 

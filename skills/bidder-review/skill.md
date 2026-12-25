@@ -20,15 +20,9 @@ Honors the **operator handoff contract** (`skills/SKILL_DEPENDENCIES.md`) and th
 
 ## I0 — Load and pre-check
 
-**Step 0 — load the data. Do this first, before opening any opportunity file.** If the project root has `bin/bidder-data`, the opportunity may also live in an app's database, and the files alone can be out of date or incomplete:
+**Step 0 — load the data. Do this first, before opening any opportunity file.** If the project has the Bidder MCP (a `bidder` entry in `.mcp.json` or `opencode.json`), the opportunity may also live in an app's database, and the files alone can be out of date or incomplete. Call `bidder_status`; with mode `database`, then call `sync` and `list_opportunities`.
 
-```bash
-bin/bidder-data check
-bin/bidder-data sync               # when check says "Mode: database"
-bin/bidder-data list
-```
-
-Every mode ends with `sync` when it changed a record. Report open sync problems with the ledger; never settle a conflict here. Team comments (`context <opp-id>`) are evidence for lessons. Rules for every mode and problem: `concepts/opportunity-store/README.md`. No `bin/bidder-data` → work on the files. An app that runs this skill itself has already loaded everything and skips this step. Otherwise every report starts with `Data: database` or `Data: files` (or `stopped` / `unknown` with the reason).
+Every mode ends with `sync` when it changed a record. Report open sync problems with the ledger; never settle a conflict here. Team comments (`get_opportunity`) are evidence for lessons. Rules for every mode, tool and error: `concepts/opportunity-store/README.md`. No `bidder` entry → work on the files. An app that runs this skill itself has already loaded everything and skips this step. Otherwise every report starts with `Data: database` or `Data: files` (or `stopped` / `unknown` with the reason).
 
 `opportunities/tracker.md` must have ≥1 row with stage beyond `captured` (qualified/drafted/submitted/won/lost/passed; outcome stages with an outcome note). Missing → status still runs; weekly/monthly redirect with the reason.
 

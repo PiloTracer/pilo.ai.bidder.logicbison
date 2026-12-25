@@ -26,15 +26,9 @@ Binding references: flow, stop points, input card, capture cards, quick screen, 
 
 ## I0 — Load and pre-check
 
-**Step 0 — load the data. Do this first, before opening any opportunity file.** If the project root has `bin/bidder-data`, the opportunity may also live in an app's database, and the files alone can be out of date or incomplete:
+**Step 0 — load the data. Do this first, before opening any opportunity file.** If the project has the Bidder MCP (a `bidder` entry in `.mcp.json` or `opencode.json`), the opportunity may also live in an app's database, and the files alone can be out of date or incomplete. Call `bidder_status`; with mode `database`, then call `get_opportunity` for `run`, `continue` and `sent`, or `sync` and `list_opportunities` for `today`, `status` and `triage`.
 
-```bash
-bin/bidder-data check
-bin/bidder-data context <opp-id>    # run, continue, sent: when check says "Mode: database"
-bin/bidder-data sync && bin/bidder-data list    # today, status, triage: the same
-```
-
-Syncing is allowed in read-only modes. `run`, `continue`, `triage` and `sent` end with `bin/bidder-data sync`. An open problem on an opportunity stops its run. Load once per call; the skills this one invokes reuse it. Rules for every mode and problem: `concepts/opportunity-store/README.md`. No `bin/bidder-data` → work on the files. An app that runs this skill itself has already loaded everything and skips this step. Otherwise every report starts with `Data: database` or `Data: files` (or `stopped` / `unknown` with the reason).
+Syncing is allowed in read-only modes. `run`, `continue`, `triage` and `sent` end with `sync`. With mode `database`, `review-fixes.md` and `submit.md` are saved with `save_offer`; only `sent` changes the `Status` line in `offer.md` itself, because the operator just reported it. An open problem on an opportunity stops its run. Load once per call; the skills this one invokes reuse it. Rules for every mode, tool and error: `concepts/opportunity-store/README.md`. No `bidder` entry → work on the files. An app that runs this skill itself has already loaded everything and skips this step. Otherwise every report starts with `Data: database` or `Data: files` (or `stopped` / `unknown` with the reason).
 
 1. `.work.bidder/opportunities/tracker.md` missing → `To proceed: @bidder-bootstrap init`.
 2. **No gate of its own.** Every step runs the invoked skill's I0 unchanged: intake is ungated; match `score`/`decide` need `profiles-ready`; offer `write` needs `profiles-ready` and stage ≥ `qualified`. A failing I0 stops the run at that step with that skill's `BLOCKED (prerequisite)` report, plus `Resume: @bidder-pipeline continue <opp-id>` once unblocked.
@@ -126,7 +120,7 @@ Client names and handles never appear in the triage report. Use opp-ids and sign
 
 `@bidder-pipeline today` (read-only; writes nothing)
 
-1. Read the tracker (in `Mode: database`, after `sync`; leave out ids that `list` marks `archived`, and add those marked `no folder`). An AI result waiting for a decision is a note on its opportunity's row. For each open row, read only what the queue order needs: `Response`, stage, motion, and the Notes dates.
+1. Read the tracker (with mode `database`, after `sync`; leave out ids that `list_opportunities` marks `archived`, and add those marked `folder_missing`). An AI result waiting for a decision is a note on its opportunity's row. For each open row, read only what the queue order needs: `Response`, stage, motion, and the Notes dates.
 2. Build the queue in the order of concept §5, oldest first within each rank. Follow-up eligibility: a platform or channel that the dossier **or playbook T13** says doesn't let the freelancer message first gets **no** follow-up row, only a one-line note with the reason. This includes Upwork open posts (T13, `estimated`). Where neither source says, the row reads `follow-up due — check the platform lets you message first (dossier silent)`. Don't assume either way.
 3. Add the **sourcing** row per `live` platform profile: link its `operating-guide.md` § Finding work, and if a profile has no guide, `@bidder-presence write <platform> <profile-id>`.
 4. Output ≤12 rows: `# · item · opp-id · age · command`. Then one line of counts (`captured n · qualified n · drafted n · submitted n`). Close with exactly one `**Next step:**`, the rank-1 command. If the queue is empty, the next step is the top sourcing row.

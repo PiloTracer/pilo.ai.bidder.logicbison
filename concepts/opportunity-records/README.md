@@ -102,7 +102,7 @@ At most one offer per opportunity is `selected` or `sent`. After `sent`, a clien
 
 ## 4. Writing rules
 
-When the project has a database, load and save around these rules as in `concepts/opportunity-store/README.md`.
+When the project has a database, load and save around these rules as in `concepts/opportunity-store/README.md`: offers through the Bidder MCP, other records as files.
 
 1. **The record is the source of truth.** Read the stage from `opportunity.md`. After changing it, refresh that opportunity's row in `tracker.md` in the same step. When the two disagree, the record wins and the difference is reported.
 2. **Change values, not structure.** One label per line, exact spelling, value on the same line. Never remove, rename or translate a label. Keep labels you don't recognise.

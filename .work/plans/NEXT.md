@@ -1,15 +1,16 @@
 # NEXT - engineering backlog
 
-**Updated:** 2026-12-21
+**Updated:** 2026-12-24
 
 ## Active session
 
-None - closed 2026-12-21. Last: Platform eligibility review and expertise refresh for the six operator-requested marketplaces — see `.work/reports/20261221-platform-eligibility-review.md`. Structural checks PASS; targeted Costa Rica plan and Malt business setup PASS; three other baseline scenarios PASS, one partial and five timed out (`.work/reports/20261221-platform-guidance-verification.md`). Contra Costa Rica wallet eligibility and Guru current suitable job supply remain account/live-feed checks.
+None - closed 2026-12-24. Last: Bidder MCP server and registration, opportunity-store contract, consumer managed block updated on `/mnt/data/pilo.ai.bidder.project`. Gates: framework verify PASS, self-test PASS, shell syntax PASS. Earlier: Platform eligibility review and expertise refresh for the six operator-requested marketplaces (`.work/reports/20261221-platform-eligibility-review.md`).
 
 ## Done
 
 | Item | Artifact |
 |------|----------|
+| Bidder MCP server, registration script, opportunity-store contract and skill updates; verifier check 24 | 2026-12-24 — `mcp/bidder_mcp.py`, `scripts/mcp-register.py`, `concepts/opportunity-store/README.md` |
 | Six-platform knowledge, payout and market refresh; presence plan/setup, corrected examples/capture cards and alias | `.work/reports/20261221-platform-eligibility-review.md` and `.work/reports/20261221-platform-guidance-verification.md` |
 | Operator opportunity flow — `bidder-pipeline` + `opportunity-flow` concept (SPEC approve-ready) | 2026-12-20 — `.work/features/operator-opportunity-flow/` |
 | Agent OS thin-client integration | .cursorrules, DOCS_TECH_STACK.md, opencode.json and .work |
@@ -34,7 +35,7 @@ None - closed 2026-12-21. Last: Platform eligibility review and expertise refres
 | Priority | Item | Notes |
 |----------|------|-------|
 | 0a | ~~Protected registrations for `bidder-pipeline`~~ — applied 2026-12-20 (owner "approve all"); verify + self-test PASS | SPEC §12 |
-| 0a1 | ~~Refresh the consumer project's managed block~~ — done 2026-12-20: block refreshed (one row added; content outside the markers untouched), skeleton verified | `/mnt/data/pilo.ai.bidder.project/.cursorrules` |
+| 0a1 | ~~Refresh the consumer project's managed block~~ — done 2026-12-20; refreshed again 2026-12-24 with the Bidder MCP rule, skeleton and MCP verified PASS | `/mnt/data/pilo.ai.bidder.project/.cursorrules` |
 | 0a2 | ~~Run the 3 pipeline fixtures~~ — done 2026-12-20: round 1 1/3 → fixes F5–F7 → round 2 3/3 PASS + targeted review-fix and `sent` runs; SPEC Approved | `.work/reports/20261220-scenarios-pipeline-claude-code.md` |
 | 0a5 | Run `examples/scenarios/pipeline-run-upwork.md` against an agent with the new opportunity records (already committed) | `concepts/opportunity-records/README.md` |
 | 0a4 | Try organized-text input on a real sample | `@bidder-pipeline triage - <text file>` in the consumer project; rules: `concepts/opportunity-flow/README.md` §2 |

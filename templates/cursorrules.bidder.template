@@ -13,6 +13,8 @@
   `profiles/platforms/<platform>/<id>/` (index: `profiles/platforms/README.md`).
   Every claim on any platform or in any offer traces to a core profile.
 - Pipeline memory lives in `.work.bidder/`. Write both trees through `bidder-*` skills only.
+- When the project has a companion app, offers are read and saved through the Bidder MCP
+  (`bidder` in `.mcp.json` / `opencode.json`; rules: `concepts/opportunity-store/README.md`).
 - Legacy layout (`.work.bidder/profiles/` or `.work.bidder/platforms/` holding real
   profiles): stop and run `@bidder-profile migrate` before any profile work.
 - Never hand-promote a gate or stage: `profiles-ready` in `gates.md` is written
@@ -30,7 +32,7 @@ BIDDER_SOURCE=REPLACE_BIDDER_SOURCE
    from the **local** project, in every mode.
 2. **Thin-client** (`BIDDER_SOURCE` set and readable as a directory): read every
    other framework path — `skills/<id>/skill.md`, `skills/SKILL_DEPENDENCIES.md`,
-   `standards/**`, `concepts/**`, `scripts/**`, `templates/**` — from
+   `standards/**`, `concepts/**`, `mcp/**`, `scripts/**`, `templates/**` — from
    `$BIDDER_SOURCE/<path>`. Never assume a local framework copy exists.
 3. **Thin-client + unreachable source:** if `BIDDER_SOURCE` is set but the
    directory does not exist or `skills/README.md` is unreadable, **stop** and
@@ -43,7 +45,7 @@ BIDDER_SOURCE=REPLACE_BIDDER_SOURCE
 |-------|---------|---------------------|
 | `@bidder-session` | Session open/close, context, status, scoped git ops | none |
 | `@bidder-bootstrap` | Scaffold `.work.bidder/` skeleton | none |
-| `@bidder-deploy-basic` | Thin-client deploy / update / status | none |
+| `@bidder-deploy-basic` | Thin-client deploy / update / status; registers the Bidder MCP | none |
 | `@bidder-profile` | Create/update/list/audit profiles | none (audit *promotes* `profiles-ready`) |
 | `@bidder-presence` | Plan platforms; build/sync platform profiles (copy, listings, setup, operating guide), graded by a setup score; research what ranks from pasted data; guided setup to go-live; record live | `profiles-ready` (plan/write/research/sync/review) |
 | `@bidder-intake` | Ingest an opportunity (text/image/PDF/URL) into a brief | none |

@@ -114,7 +114,10 @@ Run the profile-standard checklist against each profile (or the named one):
 
 ### status
 
-Read-only: gate state, per-profile audit state, last audit dates, open evidence gaps.
+Read-only: gate state, per-profile audit state, last audit dates, open evidence gaps. It also reports two kinds of old text, and changes neither:
+
+1. **Evidence copies.** When `profiles/README.md` names a source of truth outside the project, compare each file in `profiles/<id>/evidence/source/` with the file of the same name in that folder (`cmp`). List those that differ, and those without a source of that name. Suggest `@bidder-profile update <id> - <source>`. A source folder that cannot be read is reported, not guessed.
+2. **Offers.** When the project has the Bidder MCP and its mode is `database`, call `get_profiles` and list the unsent offers written from an older profile (`concepts/opportunity-store/README.md` §6).
 
 ---
 

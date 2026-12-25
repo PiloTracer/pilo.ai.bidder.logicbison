@@ -2,6 +2,8 @@
 
 ## Session status
 
+**Closed:** 2026-12-24 - goal: Bidder MCP, registration and consumer update. Outcome: `mcp/bidder_mcp.py` with tests, `scripts/mcp-register.py`, rewritten `concepts/opportunity-store/README.md`, Step 0 and saving in the opportunity skills, `bidder-deploy-basic` step 4b, `bidder-profile` status. The owner approved the changes to the protected verifier, managed block template and `SKILL_DEPENDENCIES.md`; check 24 in the verifier replaces `.work/plans/proposals/20261221-verifier-check-24.patch`. `@bidder-deploy-basic update` on `/mnt/data/pilo.ai.bidder.project` refreshed the managed block to the MCP template; skeleton and MCP verified PASS. Gates: `framework-verify.sh` PASS, `--self-test` PASS, shell syntax PASS. Claude Code ran `offer revise` and `profile status` through the MCP on invented data; other clients not run. Whole tree committed on "close commit push full".
+
 **2026-12-21 (uncommitted, from the Bidder project session):** opportunity skills load and save through a companion app's database when `bin/bidder-data` exists: `concepts/opportunity-store/README.md`, Step 0 in six skills, routing in `bidder-director`. Verify and self-test PASS. Agent runs: `offer review` and `intake` in database mode, `offer review` and `pipeline today` in files mode. Needs the owner: approve `.work/plans/proposals/20261221-verifier-check-24.patch` (protected verifier; `git apply` it).
 
 **Closed:** 2026-12-21 - goal: six-platform eligibility and expertise refresh; then organized-text opportunity input. Outcome: six dossiers, kits and presence planning updated; session-control alias collision fixed; intake, pipeline and director read labelled text (not JSON). Verify and self-test PASS. Not run: organized-text input against an agent; five baseline scenarios timed out earlier. Whole tree committed on "close commit push full".
@@ -10,9 +12,9 @@
 
 **Earlier — Closed:** 2026-12-20 (third close) - goal: rerun the 4 failed M4-T4 fixtures. Outcome: 4/4 PASS after F1–F3, so 7 of 7 scenario fixtures pass in Claude Code; F4 tightened in `bidder-presence` (strongest proof = best niche match) and `bidder-offer` (`listing` motion asks exactly one question). Earlier this day: all-platform examples, dossier official resources, F1–F3 (af01882).
 
-**Updated:** 2026-12-21
+**Updated:** 2026-12-24
 
-**Repository state:** main at 4b57c75 after the first close (pushed); this close commits the all-platform work and F1–F3. Earlier: main at 88bc666 (v0.4.0, committed and pushed) at the 2026-12-20 verify session start; this close commits a1/a2, the improvement review and the partial M4-T4 report. Agent OS thin-client adoption. No local task registry or approved master plan was present. No task ref was assigned to this exploratory integration.
+**Repository state:** main at 376fe83; this close commits the Bidder MCP work (MCP server, registration script, opportunity-store contract and skill updates) and the `.work/` records. Earlier: main at 4b57c75 after the first close (pushed); 88bc666 (v0.4.0, committed and pushed); Agent OS thin-client adoption. No local task registry or approved master plan was present. No task ref was assigned to this exploratory integration.
 
 **Brownfield-aligned:** 2026-12-20 — `@plan-repair brownfield` synthesized foundation docs 01/04 (Draft), ADRs 001–003 and the master plan, now **Approved** (v1.1); M1–M3, M4-T1 and M4-T2 implemented (CHANGELOG v0.4.0, uncommitted).
 
@@ -44,6 +46,10 @@ Operator decision: opportunity input is organized, labelled text, not JSON. Read
 
 `@bidder-deploy-basic update` on `/mnt/data/pilo.ai.bidder.project`: managed block identical to the template, skeleton complete, all verify checks PASS, no file changed. That project has its own uncommitted Agent OS files, left as they were. Session closed.
 
+## 2026-12-24 Bidder MCP consumer update check
+
+`@bidder-deploy-basic update` on `/mnt/data/pilo.ai.bidder.project`: managed block refreshed from the template (now carries the Bidder MCP rule and `mcp/**` in the source-resolution path); skeleton complete, Bidder MCP registered (`.mcp.json`, `opencode.json`, app `/mnt/data/pilo.ai.bidder.app`), all verify checks PASS. Target working tree already had unrelated dirty changes, left as they were.
+
 ## Fresh start - what the next session should do first
 
 1. Read root .cursorrules and resolve the Agent OS source.
@@ -64,6 +70,7 @@ Operator decision: opportunity input is organized, labelled text, not JSON. Read
 
 | Date | Session | Artifacts |
 |------|---------|-----------|
+| 2026-12-24 | Bidder MCP + consumer update | `mcp/bidder_mcp.py` + tests, `scripts/mcp-register.py`, `concepts/opportunity-store/README.md`, Step 0/saving in opportunity skills, `bidder-deploy-basic` MCP registration, `bidder-profile` status, verifier check 24; consumer block refreshed on `/mnt/data/pilo.ai.bidder.project`; verify + self-test + syntax PASS |
 | 2026-12-20 | Live Agent OS adoption | Rules, engineering memory, scope gates, stack document and OpenCode skill paths |
 | 2026-12-20 | Verification | Agent OS deploy/status PASS; repeat update byte-identical; Bidder verifier and seven-defect self-test PASS; downstream bootstrap preserved 12 files; scope PASS; blast radius high-risk scoped warning |
 | 2026-12-20 | plan-repair brownfield | Foundation 01/04, ADRs 001–003, Draft master plan (G1 setup, G2 offers; M1–M4), registries R6–R9/A4–A6/U4, `templates/profiles/**` protected |

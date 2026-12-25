@@ -1,18 +1,24 @@
 {
   "ref": "",
-  "updated": "2026-12-21",
-  "goal": "Owner request 2026-12-21: skills detect a companion app's database and use it together with the opportunity files",
+  "updated": "2026-12-24",
+  "goal": "Bidder MCP: server, registration, contract and skills. Owner approved the plan and SPEC on 2026-12-24, including the protected verifier, template and SKILL_DEPENDENCIES",
   "allowed_paths": [
     "CHANGELOG.md",
     "CONVENTIONS.md",
     "START_HERE.md",
-    "concepts/README.md"
+    "concepts/README.md",
+    "DOCS_TECH_STACK.md",
+    "skills/SKILL_DEPENDENCIES.md",
+    "scripts/framework-verify.sh",
+    "scripts/mcp-register.py",
+    "templates/cursorrules.bidder.template"
   ],
   "allowed_patterns": [
     ".work/**",
     "concepts/opportunity-records/**",
     "concepts/opportunity-store/**",
     "skills/**",
-    "examples/**"
+    "examples/**",
+    "mcp/**"
   ]
 }
